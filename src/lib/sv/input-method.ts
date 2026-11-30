@@ -4,6 +4,7 @@
 import type { KeyInput, TextComposition, TextInputMethod } from '@legitminh/keyflow';
 import { TouchAction, KeyFlags, type DocumentOperation, type DocumentSnapshot } from './core/bridge';
 import { core } from './core/core.svelte';
+import { doubleShiftSeconds } from './keyboard-picker';
 
 const graphemes = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
 const context = 4096;
@@ -48,9 +49,13 @@ function apply(composition: TextComposition, operations: DocumentOperation[]) {
 
 export class CoreInputMethod implements TextInputMethod {
   private consumed = new Set<string>();
+  /** The last Shift tap: when it switched, and the keyboard it left. A double tap returns there. */
+  private lastSwitch: { at: number; from: string } | null = null;
 
-  /** `onkeyboard` follows a Shift tap: the core moved to another keyboard in the list. */
-  constructor(private onkeyboard: (id: string) => void) {}
+  /** `onkeyboard` follows a Shift tap: the core moved to another keyboard in the list.
+   * `onpicker` follows a double Shift tap (when `pickerEnabled`): return to `from` and list every keyboard. */
+  constructor(private onkeyboard: (id: string) => void, private onpicker?: (from: string) => void,
+    private pickerEnabled: () => boolean = () => false) {}
 
   private after() {
     core.refresh();
@@ -69,10 +74,18 @@ export class CoreInputMethod implements TextInputMethod {
     if (input.key === 'Shift' || input.key === 'Control' || input.key === 'Meta' || input.key === 'Alt') {
       if (input.repeat) return false;
       // A left Shift tap finishes the syllable and moves to the next keyboard, as on every platform.
+      if (input.key !== 'Shift' && type === 'keydown') this.lastSwitch = null;
+      const before = core.state?.keyboard;
       instance.document(snapshot(composition));
       const { switched, operations } = instance.modifier(input.key === 'Shift', input.code !== 'ShiftRight', type === 'keydown', command, seconds);
       apply(composition, operations);
-      if (switched) this.after();
+      if (switched) {
+        const last = this.lastSwitch;
+        const double = !!last && this.pickerEnabled() && !!this.onpicker && seconds - last.at >= 0 && seconds - last.at < doubleShiftSeconds;
+        this.lastSwitch = double || !before ? null : { at: seconds, from: before };
+        this.after();
+        if (double) this.onpicker!(last!.from);
+      }
       return false;
     }
     if (type === 'keyup') {
@@ -80,6 +93,7 @@ export class CoreInputMethod implements TextInputMethod {
       return this.consumed.delete(id);
     }
     if (input.source === 'virtual') return false;
+    this.lastSwitch = null;
     const event = input as KeyInput & { getModifierState?: (key: string) => boolean };
     const flags = (input.shiftKey ? KeyFlags.shift : 0) | (event.getModifierState?.('CapsLock') ? KeyFlags.capsLock : 0) |
       (command ? KeyFlags.command : 0) | (input.repeat ? KeyFlags.repeat : 0);

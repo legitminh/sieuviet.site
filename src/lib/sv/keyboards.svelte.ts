@@ -28,6 +28,10 @@ export interface KeyboardState {
   shiftTapSeconds: number;
   /** How many recently used keyboards a Shift tap cycles over; 0 is all. */
   shiftShuffleRange: number;
+  /** Mobile: hold Shift and drag out of it to pick from every keyboard. On by default. */
+  keyboardDragSelection: boolean;
+  /** Computers: a double left-Shift tap lists every keyboard to pick from (see keyboard-picker.ts). */
+  shiftPicker: boolean;
 }
 
 /** Each keyboard language allows its own input layouts and outputs; the first is the default. */
@@ -64,6 +68,10 @@ export function shiftNext(current: number, count: number, recent: number[], rang
   const position = list.indexOf(Math.min(Math.max(current, 0), count - 1));
   return position < 0 ? (list[0] ?? 0) : list[(position + 1) % list.length];
 }
+/** Hosts whose touch keyboard offers keyboard drag selection: the testing ground and iOS. */
+export const dragSelectionPlatforms = ['web', 'ios'];
+/** Hosts whose physical keyboard opens the keyboard picker on a double Shift tap. */
+export const pickerPlatforms = ['web', 'macos'];
 
 interface NativeBridge { postMessage(message: unknown): void }
 declare global {
@@ -96,7 +104,8 @@ export function makeProfile(language: KeyboardLanguage, name: string): KeyboardP
 function defaults(): KeyboardState {
   const vietnamese = makeProfile('vi', 'Default keyboard');
   return { profiles: [vietnamese, makeProfile('en', 'English')], activeID: vietnamese.id,
-    interfaceLanguage: 'vi', shiftTapSeconds: defaultShiftTapSeconds, shiftShuffleRange: defaultShiftShuffleRange };
+    interfaceLanguage: 'vi', shiftTapSeconds: defaultShiftTapSeconds, shiftShuffleRange: defaultShiftShuffleRange,
+    keyboardDragSelection: true, shiftPicker: true };
 }
 /** Repair any saved or native state into an allowed combination. */
 function normalize(value: Partial<KeyboardState> | null | undefined, base = defaults()): KeyboardState {
@@ -123,7 +132,9 @@ function normalize(value: Partial<KeyboardState> | null | undefined, base = defa
     activeID: profiles.some((profile) => profile.id === value?.activeID) ? String(value?.activeID) : profiles[0].id,
     interfaceLanguage: value?.interfaceLanguage === 'en' || value?.interfaceLanguage === 'vi' || value?.interfaceLanguage === 'zh' ? value.interfaceLanguage : base.interfaceLanguage,
     shiftTapSeconds: Number.isFinite(seconds) && seconds >= shiftTapRange[0] && seconds <= shiftTapRange[1] ? seconds : defaultShiftTapSeconds,
-    shiftShuffleRange: validShuffleRange(range) ? range : defaultShiftShuffleRange
+    shiftShuffleRange: validShuffleRange(range) ? range : defaultShiftShuffleRange,
+    keyboardDragSelection: value?.keyboardDragSelection !== false,
+    shiftPicker: value?.shiftPicker !== false
   };
 }
 
@@ -227,6 +238,10 @@ class KeyboardStore {
     this.save();
     return true;
   }
+  setKeyboardDragSelection(on: boolean) { this.state.keyboardDragSelection = on; this.save(); }
+  setShiftPicker(on: boolean) { this.state.shiftPicker = on; this.save(); }
+  /** The keyboards a Shift tap cycles over under the Shift shuffle range; the picker draws them bold and underlined. */
+  shiftBound(): Set<string> { return new Set(this.state.profiles.filter((profile) => this.inShiftRange(profile)).map((profile) => profile.id)); }
   setShiftTapSeconds(seconds: number) {
     if (!Number.isFinite(seconds) || seconds < shiftTapRange[0] || seconds > shiftTapRange[1]) return false;
     this.state.shiftTapSeconds = seconds;
