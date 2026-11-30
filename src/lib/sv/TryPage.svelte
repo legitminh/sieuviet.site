@@ -166,7 +166,7 @@
   .picker button { display: flex; gap: 1.2ch; width: 100%; text-align: left; font: inherit; font-size: 16px; color: inherit; cursor: pointer;
     background: transparent; border: 1px solid transparent; border-radius: 4px; padding: .35rem .6rem; }
   .picker button.highlighted { border-color: var(--primary); }
-  .picker-key { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; opacity: .65; min-width: 1ch; }
+  .picker-key { font-family: var(--keyflow-keypath-font, var(--font-mono)); opacity: .65; min-width: 1ch; }
   .in-bound { font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
   .picker-title { margin: .2rem 0; font-size: 12px; opacity: .65; }
   .dock :global(.touch-keyboard) { max-width: 46rem; margin: 0 auto; }

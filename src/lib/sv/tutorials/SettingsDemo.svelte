@@ -36,6 +36,6 @@
   .button.down { background: var(--primary); color: var(--background); }
   .keypath { position: absolute; left: .2rem; top: -.1rem; font-size: 11px; opacity: .45; transition: opacity .4s; }
   .keypath.gone { opacity: 0; }
-  .typed { font-family: ui-monospace, monospace; opacity: .8; }
+  .typed { font-family: var(--font-mono); opacity: .8; }
   .box { display: flex; align-items: center; justify-content: center; border: 1px solid var(--primary); border-radius: 4px; font-size: 12px; }
 </style>
