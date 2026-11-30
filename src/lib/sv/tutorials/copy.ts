@@ -189,16 +189,6 @@ const copy = {
   },
 
   // Settings page.
-  languageLines: {
-    vi: 'ngôn ngữ của chữ trên màn hình cài đặt và bàn phím. không đổi cách gõ hay cách viết tiếng việt.',
-    en: 'the language of the words in settings and on the keyboard. it never changes how vietnamese is typed or written.',
-    zh: '设置和键盘上文字的语言。不会改变越南语的输入或输出。'
-  },
-  themeLines: {
-    vi: 'màu của toàn bộ giao diện. "theo hệ thống" đi theo chế độ sáng/tối của máy.',
-    en: 'the colors of the whole interface. "system" follows your device\'s light or dark mode.',
-    zh: '整个界面的颜色。“跟随系统”会随设备的浅色或深色模式变化。'
-  },
   keypathLines: {
     vi: 'mỗi nút có một phím tắt, hiện thành chữ mờ trên nút. ẩn đi thì giao diện gọn hơn; phím tắt vẫn hoạt động.',
     en: 'every button has a keyboard shortcut, shown as a faint letter on it. hide them for a cleaner look; the shortcuts keep working.',
