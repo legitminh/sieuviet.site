@@ -104,9 +104,9 @@ const copy = {
     zh: '开启后，键盘上方会显示词或短语的剩余部分。按 tab 或轻点接受建议。空格从不接受建议，所以不会意外改字。'
   },
   suggestionsPick: {
-    vi: 'trên máy tính, phím số 1–9 chọn gợi ý có số đó. xem "chọn bằng số" để gõ chữ số thay vì chọn.',
-    en: 'on a computer, 1–9 pick the suggestion with that number. see "pick by number" to type a digit instead.',
-    zh: '在电脑上，1–9 选择对应编号的建议。想输入数字，请看“用数字选择”。'
+    vi: 'trên máy tính, phím số 1–9 chọn gợi ý có số đó. bấm - rồi một số để gõ chính số đó ("-2" ra "2"), bấm - hai lần để gõ dấu gạch ngang ("- -" ra "-").',
+    en: 'on a computer, 1–9 pick the suggestion with that number. press - then a number to type the number itself ("-2" types "2"), and - twice to type a dash ("- -" types "-").',
+    zh: '在电脑上，1–9 选择对应编号的建议。先按 - 再按数字可输入数字本身（"-2" 输入 "2"），按两次 - 输入短横线（"- -" 输入 "-"）。'
   },
 
   // On-screen keyboard and its space bar.
