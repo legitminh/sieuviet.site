@@ -30,6 +30,8 @@ export interface KeyboardState {
   shiftShuffleRange: number;
   /** Mobile: hold Shift and drag out of it to pick from every keyboard. On by default. */
   keyboardDragSelection: boolean;
+  /** Computers: a double left-Shift tap lists every keyboard to pick from (see keyboard-picker.ts). */
+  shiftPicker: boolean;
 }
 
 /** Each keyboard language allows its own input layouts and outputs; the first is the default. */
@@ -68,6 +70,8 @@ export function shiftNext(current: number, count: number, recent: number[], rang
 }
 /** Hosts whose touch keyboard offers keyboard drag selection: the testing ground and iOS. */
 export const dragSelectionPlatforms = ['web', 'ios'];
+/** Hosts whose physical keyboard opens the keyboard picker on a double Shift tap. */
+export const pickerPlatforms = ['web', 'macos'];
 
 interface NativeBridge { postMessage(message: unknown): void }
 declare global {
@@ -101,7 +105,7 @@ function defaults(): KeyboardState {
   const vietnamese = makeProfile('vi', 'Default keyboard');
   return { profiles: [vietnamese, makeProfile('en', 'English')], activeID: vietnamese.id,
     interfaceLanguage: 'vi', shiftTapSeconds: defaultShiftTapSeconds, shiftShuffleRange: defaultShiftShuffleRange,
-    keyboardDragSelection: true };
+    keyboardDragSelection: true, shiftPicker: true };
 }
 /** Repair any saved or native state into an allowed combination. */
 function normalize(value: Partial<KeyboardState> | null | undefined, base = defaults()): KeyboardState {
@@ -129,7 +133,8 @@ function normalize(value: Partial<KeyboardState> | null | undefined, base = defa
     interfaceLanguage: value?.interfaceLanguage === 'en' || value?.interfaceLanguage === 'vi' || value?.interfaceLanguage === 'zh' ? value.interfaceLanguage : base.interfaceLanguage,
     shiftTapSeconds: Number.isFinite(seconds) && seconds >= shiftTapRange[0] && seconds <= shiftTapRange[1] ? seconds : defaultShiftTapSeconds,
     shiftShuffleRange: validShuffleRange(range) ? range : defaultShiftShuffleRange,
-    keyboardDragSelection: value?.keyboardDragSelection !== false
+    keyboardDragSelection: value?.keyboardDragSelection !== false,
+    shiftPicker: value?.shiftPicker !== false
   };
 }
 
@@ -234,6 +239,9 @@ class KeyboardStore {
     return true;
   }
   setKeyboardDragSelection(on: boolean) { this.state.keyboardDragSelection = on; this.save(); }
+  setShiftPicker(on: boolean) { this.state.shiftPicker = on; this.save(); }
+  /** The keyboards a Shift tap cycles over under the Shift shuffle range; the picker draws them bold and underlined. */
+  shiftBound(): Set<string> { return new Set(this.state.profiles.filter((profile) => this.inShiftRange(profile)).map((profile) => profile.id)); }
   setShiftTapSeconds(seconds: number) {
     if (!Number.isFinite(seconds) || seconds < shiftTapRange[0] || seconds > shiftTapRange[1]) return false;
     this.state.shiftTapSeconds = seconds;

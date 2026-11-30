@@ -2,7 +2,7 @@
   // Keyboard management, matching the Mac settings window: the list switched
   // by a Shift tap, each keyboard's language, input and output, and the tap limit.
   import { Button, LineText, NumberBox, SubKeyframe, type SubKeyframeItem } from '@legitminh/keyflow';
-  import { keyboards, paradigms, defaultShiftTapSeconds, dragSelectionPlatforms, shiftTapRange, defaultShiftShuffleRange, shiftShuffleLimits, type InputMode, type KeyboardLanguage, type OutputType } from './keyboards.svelte';
+  import { keyboards, paradigms, defaultShiftTapSeconds, dragSelectionPlatforms, pickerPlatforms, shiftTapRange, defaultShiftShuffleRange, shiftShuffleLimits, type InputMode, type KeyboardLanguage, type OutputType } from './keyboards.svelte';
   import { t, ui } from './copy.svelte';
 
   const languageName = (language: KeyboardLanguage) => t(language === 'vi' ? 'vietnamese' : language === 'en' ? 'english' : 'keyboardLanguage.chinese');
@@ -137,6 +137,15 @@
       </Button>
     </div>
     <LineText><p class="muted">{t('keyboardDragSelectionHelp')}</p></LineText>
+  {/if}
+  {#if pickerPlatforms.includes(keyboards.platform)}
+    <div class="field" role="group" aria-label={t('shiftPicker')}>
+      <span class="label">{t('shiftPicker')}</span>
+      <Button on_close={() => keyboards.setShiftPicker(!keyboards.state.shiftPicker)}>
+        <span class:chosen={keyboards.state.shiftPicker}>{onOff(keyboards.state.shiftPicker)}</span>
+      </Button>
+    </div>
+    <LineText><p class="muted">{t('shiftPickerHelp')}</p></LineText>
   {/if}
 </section>
 
