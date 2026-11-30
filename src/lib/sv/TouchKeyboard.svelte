@@ -26,6 +26,16 @@
     ? (view.symbols[view.page - 1] ?? []).map((row) => [...row].map((character) => ({ position: character, code: -1, title: character as string | null })))
     : view.rows);
   const seconds = () => performance.now() / 1000;
+  // Name the keyboard in the space bar when it appears and after Shift switches to it, as on iOS.
+  let switched = $state<{ text: string } | null>(null);
+  let lastKeyboard: string | undefined;
+  $effect(() => {
+    const id = view?.keyboard;
+    if (!id || id === lastKeyboard) return;
+    const profile = keyboards.state.profiles.find((entry) => entry.id === id);
+    if (profile) switched = { text: keyboards.displayName(profile) };
+    lastKeyboard = id;
+  });
 
   function keyDown(event: PointerEvent, position: string) {
     event.preventDefault();
@@ -77,7 +87,7 @@
         onpointerdown={(event) => { event.preventDefault(); page(TouchAction.pageDown, 2); }} onpointerup={() => page(TouchAction.pageUp, 2)}>#+=</button>
       <MobileSpaceKey onpress={() => send(TouchAction.space)} ondragstart={() => send(TouchAction.cursorStart)}
         onmove={(steps) => send(TouchAction.cursorMove, steps)} onlines={(lines) => send(TouchAction.cursorLines, lines)}
-        ondragend={() => send(TouchAction.cursorEnd)} pressed={pressed.has('Space')} label={t('space')} />
+        ondragend={() => send(TouchAction.cursorEnd)} pressed={pressed.has('Space')} label={t('space')} name={switched} />
       {#if grid}
         <MobileDeleteKey ondelete={() => send(TouchAction.backspace)} pressed={pressed.has('Backspace')} label={t('backspace')} />
         <button type="button" class="key" class:pressed={pressed.has('Enter')} aria-label={t('return')}
