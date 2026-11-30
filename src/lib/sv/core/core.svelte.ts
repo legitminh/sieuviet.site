@@ -42,7 +42,7 @@ class CoreStore {
     const core = this.instance;
     if (!core) return;
     core.configure(keyboards.profiles, keyboards.activeID, keyboards.interfaceLanguage, keyboards.shiftTapSeconds,
-      keyboards.shiftShuffleRange, keyboards.shiftAnchorID);
+      keyboards.shiftShuffleRange);
     if (keyboards.profiles.some((profile) => profile.language === 'zh')) this.fetchDictionary('zh');
     if (keyboards.profiles.some((profile) => profile.language === 'en' && profile.suggestionsEnabled)) this.fetchDictionary('en');
     this.refresh();

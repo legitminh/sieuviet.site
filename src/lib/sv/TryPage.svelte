@@ -18,8 +18,8 @@
   let pressed = $state(new Set<string>());
   const touch = typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches;
 
-  // A Shift tap moves the core to another keyboard; the list follows it, keeping the Shift window.
-  const method = new CoreInputMethod((id) => { if (id !== keyboards.state.activeID) keyboards.follow(id); });
+  // A Shift tap moves the core to another keyboard; the list follows it.
+  const method = new CoreInputMethod((id) => { if (id !== keyboards.state.activeID) keyboards.select(id); });
   const send = (action: TouchAction, argument = 0, value = '') =>
     editor?.edit((composition) => method.touch(composition, action, argument, value));
 
