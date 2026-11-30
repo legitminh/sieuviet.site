@@ -138,6 +138,13 @@ class KeyboardStore {
     if (profile.name === 'English') return t('englishKeyboard');
     return profile.name;
   }
+  /** The keyboard's language, numbered by list order when several keyboards share it ("tiếng anh 2").
+   * The space bar shows it after a switch; keyboard pickers use the same label. */
+  languageLabel(profile: KeyboardProfile) {
+    const name = t(profile.language === 'vi' ? 'keyboardLanguage.vietnamese' : profile.language === 'en' ? 'keyboardLanguage.english' : 'keyboardLanguage.chinese');
+    const same = this.state.profiles.filter((entry) => entry.language === profile.language);
+    return same.length > 1 ? `${name} ${same.findIndex((entry) => entry.id === profile.id) + 1}` : name;
+  }
   add(language: KeyboardLanguage = 'vi') {
     let number = 2;
     const names = new Set(this.state.profiles.map((profile) => profile.name));

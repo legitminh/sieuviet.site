@@ -33,7 +33,7 @@
     const id = view?.keyboard;
     if (!id || id === lastKeyboard) return;
     const profile = keyboards.state.profiles.find((entry) => entry.id === id);
-    if (profile) switched = { text: keyboards.displayName(profile) };
+    if (profile) switched = { text: keyboards.languageLabel(profile) };
     lastKeyboard = id;
   });
 
