@@ -10,6 +10,7 @@
   import { keyboards } from './keyboards.svelte';
   import { t } from './copy.svelte';
   import TouchKeyboard from './TouchKeyboard.svelte';
+  import { KeyboardPicker, pickerKeys } from './keyboard-picker';
 
   let { nav }: { nav: import('svelte').Snippet<[(() => void)?]> } = $props();
   let editing = $state(false);
@@ -18,8 +19,47 @@
   let pressed = $state(new Set<string>());
   const touch = typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches;
 
-  // A Shift tap moves the core to another keyboard; the list follows it.
-  const method = new CoreInputMethod((id) => { if (id !== keyboards.state.activeID) keyboards.select(id); });
+  // A Shift tap moves the core to another keyboard; the list follows it. On a computer, a double
+  // tap returns to where it started and lists every keyboard in place of the on-screen keyboard.
+  const method = new CoreInputMethod((id) => { if (id !== keyboards.state.activeID) keyboards.select(id); },
+    (from) => openPicker(from), () => !touch && keyboards.state.shiftPicker);
+  let picker = $state.raw<KeyboardPicker | null>(null);
+  let highlighted = $state(0);
+  function openPicker(from: string) {
+    if (from !== keyboards.state.activeID) keyboards.select(from);
+    const bound = keyboards.shiftBound();
+    picker = new KeyboardPicker(keyboards.state.profiles.map((profile, index) => ({ id: profile.id,
+      key: pickerKeys[index] ?? null,
+      name: keyboards.languageLabel(profile), inBound: bound.has(profile.id) })), from);
+    highlighted = picker.highlighted;
+  }
+  function choose(id: string) {
+    picker = null;
+    if (id !== keyboards.state.activeID) keyboards.select(id);
+  }
+  /** Keys swallowed while the picker is open, whose releases are swallowed too. */
+  const swallowed = new Set<string>();
+  function pickerKey(event: KeyboardEvent) {
+    const id = event.code || event.key;
+    if (event.type === 'keyup') {
+      if (!swallowed.delete(id)) return;
+      // A Shift tap while the list is open closes it, staying on the current keyboard.
+      if (event.key === 'Shift' && picker) picker = null;
+    } else {
+      if (!picker) return;
+      if (event.key === 'Shift') swallowed.add(id);
+      else {
+        const action = event.ctrlKey || event.metaKey || event.altKey ? { kind: 'passThrough' as const } : picker.press(event.key);
+        if (action.kind === 'passThrough') { picker = null; return; }
+        swallowed.add(id);
+        if (action.kind === 'choose') choose(action.id);
+        else if (action.kind === 'close') picker = null;
+        else highlighted = picker.highlighted;
+      }
+    }
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }
   const send = (action: TouchAction, argument = 0, value = '') =>
     editor?.edit((composition) => method.touch(composition, action, argument, value));
 
@@ -51,8 +91,11 @@
     addEventListener('keydown', down, true);
     addEventListener('keyup', up, true);
     addEventListener('blur', clear);
+    addEventListener('keydown', pickerKey, true);
+    addEventListener('keyup', pickerKey, true);
     void tick().then(() => editor?.enter());
-    return () => { removeEventListener('keydown', down, true); removeEventListener('keyup', up, true); removeEventListener('blur', clear); };
+    return () => { removeEventListener('keydown', down, true); removeEventListener('keyup', up, true); removeEventListener('blur', clear);
+      removeEventListener('keydown', pickerKey, true); removeEventListener('keyup', pickerKey, true); };
   });
 </script>
 
@@ -76,7 +119,20 @@
     enterTrigger="t" rows={6} class="try-editor" spellcheck={false} autocomplete="off" autocapitalize="off"
     inputmode={touch ? 'none' : undefined}
     onenter={() => (editing = true)} onexit={() => (editing = false)} />
-  {#if showKeyboard}
+  {#if picker}
+    <!-- The keyboard picker replaces the on-screen keyboard. Keyboards inside the Shift cycle are bold and underlined. -->
+    <div class="dock picker" data-keyflow-textbox-keep-open role="listbox" aria-label={t('keyboardPicker')}>
+      <p class="picker-title">{t('keyboardPicker')}</p>
+      <ol>
+        {#each picker.entries as entry, index (entry.id)}
+          <li><button type="button" role="option" aria-selected={index === highlighted} class:highlighted={index === highlighted}
+            onpointerdown={(event) => event.preventDefault()} onclick={() => choose(entry.id)}>
+            <span class="picker-key">{entry.key ?? ''}</span><span class:in-bound={entry.inBound}>{entry.name}</span></button></li>
+        {/each}
+      </ol>
+      <p class="picker-title">{t('keyboardPickerHint')}</p>
+    </div>
+  {:else if showKeyboard}
     <div class="dock" data-keyflow-textbox-keep-open><TouchKeyboard {send} {pressed} /></div>
   {/if}
 </div>
@@ -105,5 +161,13 @@
   .suggestions .escaping { flex: 0 0 auto; font-weight: 700; padding: 0 .35rem; }
   .dock { flex: 0 0 auto; border-top: 1px solid color-mix(in srgb, var(--primary) 25%, transparent);
     padding-bottom: env(safe-area-inset-bottom, 0); }
+  .picker { max-width: 46rem; width: 100%; margin: 0 auto; box-sizing: border-box; padding: .4rem calc(var(--min-box) / 4) .6rem; }
+  .picker ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .2rem; }
+  .picker button { display: flex; gap: 1.2ch; width: 100%; text-align: left; font: inherit; font-size: 16px; color: inherit; cursor: pointer;
+    background: transparent; border: 1px solid transparent; border-radius: 4px; padding: .35rem .6rem; }
+  .picker button.highlighted { border-color: var(--primary); }
+  .picker-key { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; opacity: .65; min-width: 1ch; }
+  .in-bound { font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+  .picker-title { margin: .2rem 0; font-size: 12px; opacity: .65; }
   .dock :global(.touch-keyboard) { max-width: 46rem; margin: 0 auto; }
 </style>

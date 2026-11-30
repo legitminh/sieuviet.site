@@ -116,9 +116,9 @@ const copy = {
     zh: '在电脑上，输入时键盘提示会显示每个键的标签。熟悉按键后可以关闭，按键照常输入。触屏上键盘总是显示。'
   },
   spaceLines: {
-    vi: 'trên bàn phím cảm ứng, giữ dấu cách rồi kéo sang trái hoặc phải để di chuyển con trỏ, thả ra để gõ tiếp.',
-    en: 'on the touch keyboard, hold space and drag left or right to move the cursor, then let go to keep typing.',
-    zh: '在触屏键盘上，按住空格并左右拖动来移动光标，松开后继续输入。'
+    vi: 'trên bàn phím cảm ứng, giữ dấu cách rồi kéo: sang trái hoặc phải để di chuyển con trỏ từng chữ, lên hoặc xuống để đi từng dòng, kể cả dòng tự xuống. thả ra để gõ tiếp.',
+    en: 'on the touch keyboard, hold space and drag: left or right moves the cursor a letter at a time, up or down moves it a line at a time, following wrapped lines. let go to keep typing.',
+    zh: '在触屏键盘上，按住空格并拖动：左右拖动按字母移动光标，上下拖动按行移动（包括自动换行）。松开后继续输入。'
   },
   spaceLabel: { vi: 'dấu cách', en: 'space', zh: '空格' },
 
@@ -128,6 +128,22 @@ const copy = {
     en: 'siêu việt manages this list of keyboards. tap left shift on its own to move to the next one; after the last it wraps to the first.',
     zh: 'siêu việt 管理这个键盘列表。单独轻点左 shift 切换到下一个键盘；到最后一个后回到第一个。'
   },
+  nameFlash: {
+    vi: 'sau mỗi lần đổi, phím cách hiện tên bàn phím mới trong giây lát.',
+    en: 'after each switch, the space bar names the new keyboard for a moment.',
+    zh: '每次切换后，空格键会短暂显示新键盘的名称。'
+  },
+  pickerLines: {
+    vi: 'trên máy tính, nhấn nhanh shift trái hai lần: danh sách mọi bàn phím hiện ra thay cho bàn phím ảo, kể cả bàn phím ngoài vòng shift. bàn phím in đậm, gạch chân là bàn phím một lần chạm shift tới được.',
+    en: 'on a computer, tap left shift twice quickly: a list of every keyboard replaces the on-screen keyboard, including ones outside the shift loop. bold, underlined keyboards are the ones a single shift tap reaches.',
+    zh: '在电脑上，快速连按两次左 shift：所有键盘的列表会取代屏幕键盘，包括 shift 轮换之外的键盘。加粗并带下划线的键盘是轻点一次 shift 就能到达的。'
+  },
+  pickerKeys: {
+    vi: 'nhấn số hoặc chữ bên cạnh bàn phím để chọn nó, hoặc dùng mũi tên lên/xuống rồi enter. esc hoặc thêm một lần chạm shift thì đóng danh sách và giữ bàn phím hiện tại.',
+    en: 'press the number or letter beside a keyboard to pick it, or use the up/down arrows and enter. esc, or one more shift tap, closes the list and keeps the current keyboard.',
+    zh: '按键盘旁边的数字或字母即可选择，或用上下方向键再按 enter。按 esc 或再轻点一次 shift 会关闭列表并保留当前键盘。'
+  },
+  rangeExample: { vi: 'phạm vi {range}', en: 'range {range}', zh: '范围 {range}' },
   shiftLines: {
     vi: 'thời gian này quyết định một lần nhấn shift là "chạm" hay "giữ". nhả ra trước vạch thì đổi bàn phím; giữ qua vạch, hoặc gõ phím khác trong lúc giữ, thì là shift bình thường để viết hoa.',
     en: 'this time decides whether a shift press is a tap or a hold. let go before the line and the keyboard switches; hold past it, or press another key while holding, and it is a normal shift for capitals.',

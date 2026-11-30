@@ -1,6 +1,8 @@
 <script lang="ts">
-  let { onpress, ondragstart, onmove, onlines, ondragend, pressed = false, label = "space" }: {
+  let { onpress, ondragstart, onmove, onlines, ondragend, pressed = false, label = "space", name = null }: {
     label?: string;
+    /** The keyboard just switched to; the space bar names it for a moment, then fades back. */
+    name?: { text: string } | null;
     onpress: () => void;
     ondragstart: () => void;
     /** Horizontal drag: move the caret by characters. */
@@ -18,6 +20,19 @@
   let remainder = 0;
   let vertical = 0;
   let pointer = -1;
+  let shownName = $state('');
+  let showing = $state(false);
+  let fade: ReturnType<typeof setTimeout> | undefined;
+
+  // A new object each switch, so switching back to the same keyboard shows it again.
+  $effect(() => {
+    if (!name) return;
+    shownName = name.text;
+    showing = true;
+    clearTimeout(fade);
+    fade = setTimeout(() => { showing = false; }, 1200);
+    return () => clearTimeout(fade);
+  });
 
   function reset() {
     if (timer) clearTimeout(timer);
@@ -31,6 +46,7 @@
 
   function down(event: PointerEvent) {
     event.preventDefault();
+    showing = false;
     pointer = event.pointerId;
     lastX = event.clientX;
     lastY = event.clientY;
@@ -77,7 +93,7 @@
   onpointermove={move}
   onpointerup={up}
   onpointercancel={reset}
-></button>
+><span class="name" class:showing aria-hidden="true">{shownName}</span></button>
 
 <style>
   button {
@@ -91,6 +107,11 @@
     background: var(--keyboard-key-background, transparent);
     touch-action: none;
   }
+  .name {
+    display: block; overflow: hidden; padding: 0 6px; font-size: 13px; text-overflow: ellipsis; white-space: nowrap;
+    opacity: 0; transition: opacity .4s ease;
+  }
+  .name.showing { opacity: 1; transition: none; }
   button:active, button.pressed {
     background: var(--space-color, currentColor);
   }

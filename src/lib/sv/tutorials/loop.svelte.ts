@@ -22,7 +22,8 @@ export class Loop {
   }
   /** Begin on mount; returns the cleanup for an $effect or onMount. */
   start() {
-    if (!prefersReducedMotion()) this.play();
+    // Played from the start; the paused frame is only for readers who asked for reduced motion.
+    if (!prefersReducedMotion()) { this.time = 0; this.play(); }
     return () => this.pause();
   }
   play() {

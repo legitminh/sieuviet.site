@@ -2,7 +2,7 @@
   // Keyboard management, matching the Mac settings window: the list switched
   // by a Shift tap, each keyboard's language, input and output, and the tap limit.
   import { Button, LineText, NumberBox, SubKeyframe, type SubKeyframeItem } from '@legitminh/keyflow';
-  import { keyboards, paradigms, defaultShiftTapSeconds, shiftTapRange, type InputMode, type KeyboardLanguage, type OutputType } from './keyboards.svelte';
+  import { keyboards, paradigms, defaultShiftTapSeconds, dragSelectionPlatforms, pickerPlatforms, shiftTapRange, defaultShiftShuffleRange, shiftShuffleLimits, type InputMode, type KeyboardLanguage, type OutputType } from './keyboards.svelte';
   import { t, ui } from './copy.svelte';
   import Tutorial from './tutorials/Tutorial.svelte';
   import TypingDemo from './tutorials/TypingDemo.svelte';
@@ -10,6 +10,9 @@
   import KeyboardListDemo from './tutorials/KeyboardListDemo.svelte';
   import SuggestionsDemo from './tutorials/SuggestionsDemo.svelte';
   import GuideDemo from './tutorials/GuideDemo.svelte';
+  import RangeDemo from './tutorials/RangeDemo.svelte';
+  import DragPickerDemo from './tutorials/DragPickerDemo.svelte';
+  import DoubleShiftDemo from './tutorials/DoubleShiftDemo.svelte';
   import SpaceCursorDemo from './tutorials/SpaceCursorDemo.svelte';
   import { greeting, quoc, tired } from './tutorials/scripts';
   import { tt } from './tutorials/copy';
@@ -31,16 +34,21 @@
     tt(profile.inputMode === 'quốc ngữ' ? 'modeQuocNgu' : 'modeSieuviet'),
     tt(profile.outputType === 'quốc ngữ' ? 'outputQuocNgu' : 'outputSieuviet'), tt('typingEmpty')];
   let names = $derived(keyboards.state.profiles.map((profile) => keyboards.displayName(profile)));
+  /** Pickers and the space bar name keyboards by language ("tiếng anh 2"); the demos do too. */
+  let labels = $derived(keyboards.state.profiles.map((profile) => keyboards.languageLabel(profile)));
+  let inRange = $derived(keyboards.state.profiles.map((profile) => keyboards.inShiftRange(profile)));
   let activeIndex = $derived(Math.max(0, keyboards.state.profiles.findIndex((profile) => profile.id === keyboards.state.activeID)));
   let seconds = $state(keyboards.state.shiftTapSeconds);
   $effect(() => { seconds = keyboards.state.shiftTapSeconds; });
+  let shuffleRange = $state(keyboards.state.shiftShuffleRange);
+  $effect(() => { shuffleRange = keyboards.state.shiftShuffleRange; });
 </script>
 
 <section class="keyboards" aria-label={t('keyboardsHeading')}>
   <div class="heading-row">
     <span class="title-row"><LineText><h2>{t('keyboardsHeading')}</h2></LineText>
-      <Tutorial name={t('keyboardsHeading')} lines={[tt('listLines')]}>
-        {#snippet demo()}<KeyboardListDemo {names} active={activeIndex} />{/snippet}
+      <Tutorial name={t('keyboardsHeading')} lines={[tt('listLines'), tt('nameFlash')]}>
+        {#snippet demo()}<KeyboardListDemo {names} {labels} active={activeIndex} />{/snippet}
       </Tutorial></span>
     <Button on_close={() => keyboards.add()}>+ {t('addKeyboard')}</Button>
   </div>
@@ -187,6 +195,37 @@
     <span>{t('seconds')}</span>
     <Button on_close={() => keyboards.setShiftTapSeconds(defaultShiftTapSeconds)}>{t('reset')}</Button>
   </div>
+  <div class="field" role="group" aria-label={t('shiftShuffleRange')}>
+    <span class="label">{t('shiftShuffleRange')}</span>
+    <Tutorial name={t('shiftShuffleRange')} lines={[tt('rangeLines')]}>
+      {#snippet demo()}<RangeDemo names={labels} range={keyboards.state.shiftShuffleRange} active={activeIndex} />{/snippet}
+    </Tutorial>
+    <NumberBox bind:value={shuffleRange} min={shiftShuffleLimits[0]} max={shiftShuffleLimits[1]} step={1} label={t('shiftShuffleRange')}
+      onchange={(value) => keyboards.setShiftShuffleRange(value)} />
+    <Button on_close={() => keyboards.setShiftShuffleRange(defaultShiftShuffleRange)}>{t('reset')}</Button>
+  </div>
+  {#if dragSelectionPlatforms.includes(keyboards.platform)}
+    <div class="field" role="group" aria-label={t('keyboardDragSelection')}>
+      <span class="label">{t('keyboardDragSelection')}</span>
+      <Tutorial name={t('keyboardDragSelection')} lines={[tt('dragLines'), tt('dragStill')]}>
+        {#snippet demo()}<DragPickerDemo names={labels} {inRange} active={activeIndex} />{/snippet}
+      </Tutorial>
+      <Button on_close={() => keyboards.setKeyboardDragSelection(!keyboards.state.keyboardDragSelection)}>
+        <span class:chosen={keyboards.state.keyboardDragSelection}>{onOff(keyboards.state.keyboardDragSelection)}</span>
+      </Button>
+    </div>
+  {/if}
+  {#if pickerPlatforms.includes(keyboards.platform)}
+    <div class="field" role="group" aria-label={t('shiftPicker')}>
+      <span class="label">{t('shiftPicker')}</span>
+      <Tutorial name={t('shiftPicker')} lines={[tt('pickerLines'), tt('pickerKeys')]}>
+        {#snippet demo()}<DoubleShiftDemo names={labels} {inRange} active={activeIndex} />{/snippet}
+      </Tutorial>
+      <Button on_close={() => keyboards.setShiftPicker(!keyboards.state.shiftPicker)}>
+        <span class:chosen={keyboards.state.shiftPicker}>{onOff(keyboards.state.shiftPicker)}</span>
+      </Button>
+    </div>
+  {/if}
 </section>
 
 <style>
