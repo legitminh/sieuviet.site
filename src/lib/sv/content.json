@@ -733,5 +733,20 @@
     "vi": "sau một khối tiếng việt, , . ? ! ; : thay khoảng trắng tự động rồi thêm một khoảng trắng: \"mệt quá \" + \"!\" → \"mệt quá! \".",
     "en": "after a vietnamese block, , . ? ! ; : replace its automatic space and then add one: \"mệt quá \" + \"!\" → \"mệt quá! \".",
     "zh": "在越南语音节块之后，, . ? ! ; : 会替换自动空格并在后面加一个空格：\"mệt quá \" + \"!\" → \"mệt quá! \"。"
+  },
+  "keyboardDragSelection": {
+    "vi": "chọn bàn phím bằng cách kéo",
+    "en": "keyboard drag selection",
+    "zh": "拖动选择键盘"
+  },
+  "keyboardDragSelectionHelp": {
+    "vi": "trên màn hình cảm ứng, giữ shift rồi kéo ra khỏi phím để xem mọi bàn phím, kể cả bàn phím ngoài vòng shift. thả ngón tay trên bàn phím muốn dùng. bàn phím in đậm, gạch chân là bàn phím chạm shift cũng tới được.",
+    "en": "on touch screens, hold shift and drag out of it to see every keyboard, even ones outside the shift range. let go on the keyboard you want. bold, underlined keyboards are the ones a shift tap also reaches.",
+    "zh": "在触屏上，按住 shift 并拖出该键，即可看到所有键盘，包括 shift 轮换范围之外的键盘。在想用的键盘上松开手指。加粗并带下划线的键盘也可以通过轻点 shift 到达。"
+  },
+  "dragToKeyboard": {
+    "vi": "kéo tới bàn phím rồi thả",
+    "en": "drag to a keyboard, then let go",
+    "zh": "拖到一个键盘后松开"
   }
 }
