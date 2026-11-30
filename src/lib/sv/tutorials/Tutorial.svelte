@@ -33,6 +33,7 @@
   {#snippet children()}
     <div class="tutorial">
       <!-- Focus lands here on open, so the overlay starts at the demo, not at Back. -->
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
       {#if demo}<figure class="demo" tabindex="0" aria-label={label}>{@render demo()}</figure>{/if}
       {#each lines as line}<LineText><p>{line}</p></LineText>{/each}
       {@render more?.()}
