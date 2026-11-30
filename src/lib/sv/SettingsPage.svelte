@@ -5,6 +5,9 @@
     type ThemeId } from '@legitminh/keyflow';
   import { t, ui, languages, languageNames } from './copy.svelte';
   import { keyboards } from './keyboards.svelte';
+  import Tutorial from './tutorials/Tutorial.svelte';
+  import SettingsDemo from './tutorials/SettingsDemo.svelte';
+  import { tt } from './tutorials/copy';
   let languageItems = $derived<SubKeyframeItem[]>(languages.map((language) => ({
     id: language, label: `${ui.language === language ? '✓ ' : ''}${languageNames[language]}`,
     on_select: () => keyboards.setInterfaceLanguage(language)
@@ -24,6 +27,7 @@
 
   <div class="field" role="group" aria-label={t('language')}>
     <span class="label">{t('language')}</span>
+    <Tutorial name={t('language')} lines={[tt('languageLines')]}>{#snippet demo()}<SettingsDemo kind="language" />{/snippet}</Tutorial>
     <SubKeyframe label={t('language')} items={languageItems} backLabel={t('back')} presentation="overlay">
       {#snippet triggerContent()}<span class="chosen">{languageNames[ui.language]}</span> ▾{/snippet}
     </SubKeyframe>
@@ -31,6 +35,7 @@
 
   <div class="field" role="group" aria-label={t('theme')}>
     <span class="label">{t('theme')}</span>
+    <Tutorial name={t('theme')} lines={[tt('themeLines')]}>{#snippet demo()}<SettingsDemo kind="theme" />{/snippet}</Tutorial>
     {#each themeIds as id}
       <Button on_close={() => set_theme_id(id)}><span class:chosen={state_theme.theme_id === id}>{themeName(id)}</span></Button>
     {/each}
@@ -38,26 +43,25 @@
 
   <div class="field" role="group" aria-label={t('keypaths')}>
     <span class="label">{t('keypaths')}</span>
+    <Tutorial name={t('keypaths')} lines={[tt('keypathLines')]}>{#snippet demo()}<SettingsDemo kind="keypaths" />{/snippet}</Tutorial>
     <Button on_close={() => keypath_visibility.set(true)}><span class:chosen={keypath_visibility.visible}>{t('keypathsShown')}</span></Button>
     <Button on_close={() => keypath_visibility.set(false)}><span class:chosen={!keypath_visibility.visible}>{t('keypathsHidden')}</span></Button>
   </div>
-  <LineText><p class="muted">{t('keypathsHelp')}</p></LineText>
 
   <div class="field" role="group" aria-label={t('boxSize')}>
     <span class="label">{t('boxSize')}</span>
+    <Tutorial name={t('boxSize')} lines={[tt('boxLines', { size: String(defaultBox) })]}>{#snippet demo()}<SettingsDemo kind="boxSize" />{/snippet}</Tutorial>
     <Button on_close={() => setBox(min_box.value * 0.75)}>× 0.75</Button>
     <span class="value" aria-live="polite">{min_box.value} px</span>
     <Button on_close={() => setBox(min_box.value * 1.25)}>× 1.25</Button>
     <Button on_close={() => setBox(defaultBox)}>{t('reset')}</Button>
   </div>
-  <LineText><p class="muted">{t('boxSizeHelp', { size: String(defaultBox) })}</p></LineText>
 </section>
 
 <style>
   .settings { width: min(100%, 46rem); margin: 0 auto; padding: 0 calc(var(--min-box) / 2) calc(var(--min-box) * 2); box-sizing: border-box; }
   .field { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .5rem; min-height: var(--min-box); }
   .label { min-width: 14ch; font-size: .8em; opacity: .65; }
-  .muted { opacity: .65; font-size: .9em; }
   .value { min-width: 6ch; text-align: center; }
   .chosen { font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
 </style>
