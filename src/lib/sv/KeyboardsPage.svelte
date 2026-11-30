@@ -2,7 +2,7 @@
   // Keyboard management, matching the Mac settings window: the list switched
   // by a Shift tap, each keyboard's language, input and output, and the tap limit.
   import { Button, LineText, NumberBox, SubKeyframe, type SubKeyframeItem } from '@legitminh/keyflow';
-  import { keyboards, paradigms, defaultShiftTapSeconds, dragSelectionPlatforms, pickerPlatforms, shiftTapRange, defaultShiftShuffleRange, shiftShuffleLimits, type InputMode, type KeyboardLanguage, type OutputType } from './keyboards.svelte';
+  import { keyboards, paradigms, defaultShiftTapSeconds, dragSelectionPlatforms, pickerPlatforms, shiftTapRange, defaultShiftShuffleRange, shiftShuffleLimits, type InputMode, type InputType, type KeyboardLanguage, type OutputType } from './keyboards.svelte';
   import { t, ui } from './copy.svelte';
   import Tutorial from './tutorials/Tutorial.svelte';
   import TypingDemo from './tutorials/TypingDemo.svelte';
@@ -14,12 +14,15 @@
   import DragPickerDemo from './tutorials/DragPickerDemo.svelte';
   import DoubleShiftDemo from './tutorials/DoubleShiftDemo.svelte';
   import SpaceCursorDemo from './tutorials/SpaceCursorDemo.svelte';
+  import PinyinDemo from './tutorials/PinyinDemo.svelte';
   import { greeting, quoc, tired } from './tutorials/scripts';
   import { tt } from './tutorials/copy';
 
   const languageName = (language: KeyboardLanguage) => t(language === 'vi' ? 'vietnamese' : language === 'en' ? 'english' : 'keyboardLanguage.chinese');
   const outputName = (output: OutputType) => output === 'literal' ? t('literalOutput') : output === 'sieuviet' ? 'siêu việt'
     : output === 'Simplified Chinese' ? t('simplifiedChinese') : output;
+  /** Chinese inputs are named for what they are: standard pinyin or shuangpin. */
+  const inputName = (input: InputType) => input === 'Pinyin' ? t('pinyinInput') : input === 'Microsoft Shuangpin' ? t('shuangpinInput') : input;
   const modeName = (mode: InputMode) => mode === 'sieuviet' ? 'siêu việt' : mode;
   /** Each keyboard's language is a dropdown of the languages this app offers. */
   const languageItems = (id: string, current: KeyboardLanguage): SubKeyframeItem[] => keyboards.languages.map((language) => ({
@@ -82,17 +85,29 @@
         {#if paradigms[profile.language].inputs.length > 1}
           <div class="field" role="group" aria-label={t('inputProfile', { name })}>
             <span class="label">{t('inputLabel')}</span>
-            <Tutorial name={t('inputLabel')} lines={[tt('layoutAscii'), tt('layoutGrid')]}>
-              {#snippet demo()}<p class="tutorial-note">{tt('layoutCompare')}</p>
-                <div class="tutorial-compare">
-                  {#each paradigms[profile.language].inputs as inputType}
-                    <TypingDemo title={inputType} keyboard={{ ...profile, inputType }} script={quoc(profile.inputMode)} />
-                  {/each}
-                </div>{/snippet}
-            </Tutorial>
+            {#if profile.language === 'zh'}
+              <!-- Both Chinese inputs type 中国: every letter of the pinyin, or two keys a syllable. -->
+              <Tutorial name={t('inputLabel')} lines={[tt('pinyinStandard'), tt('pinyinShuangpin')]}>
+                {#snippet demo()}<p class="tutorial-note">{tt('pinyinCompare')}</p>
+                  <div class="tutorial-compare">
+                    {#each paradigms.zh.inputs as inputType}
+                      <PinyinDemo title={inputName(inputType)} shuangpin={inputType === 'Microsoft Shuangpin'} />
+                    {/each}
+                  </div>{/snippet}
+              </Tutorial>
+            {:else}
+              <Tutorial name={t('inputLabel')} lines={[tt('layoutAscii'), tt('layoutGrid')]}>
+                {#snippet demo()}<p class="tutorial-note">{tt('layoutCompare')}</p>
+                  <div class="tutorial-compare">
+                    {#each paradigms[profile.language].inputs as inputType}
+                      <TypingDemo title={inputType} keyboard={{ ...profile, inputType }} script={quoc(profile.inputMode)} />
+                    {/each}
+                  </div>{/snippet}
+              </Tutorial>
+            {/if}
             {#each paradigms[profile.language].inputs as inputType}
               <Button on_close={() => keyboards.update(profile.id, { inputType })}>
-                <span class:chosen={profile.inputType === inputType}>{inputType}</span>
+                <span class:chosen={profile.inputType === inputType}>{inputName(inputType)}</span>
               </Button>
             {/each}
           </div>

@@ -72,6 +72,21 @@ const copy = {
 
   // Input layout, input mode and output: two keyboards side by side.
   layoutTitle: { vi: 'bố cục phím', en: 'input layout', zh: '输入布局' },
+  pinyinStandard: {
+    vi: 'pinyin chuẩn dùng bàn phím tiếng anh: gõ đủ mọi chữ của pinyin (zhongguo), dấu nháy tách âm tiết (xi\'an). dấu cách chọn từ đầu tiên, phím số chọn từ khác. chọn từ chỉ cho vài âm tiết đầu thì phần còn lại vẫn chờ để chọn tiếp. return viết ra đúng các chữ đã gõ.',
+    en: 'standard pinyin uses the english keyboard: type every letter of the pinyin (zhongguo), with an apostrophe to split syllables (xi\'an). space picks the first word, a number picks another. pick a word for only the first syllables and the rest waits for the next pick. return types the letters as they are.',
+    zh: '全拼使用英文键盘：输入拼音的每个字母（zhongguo），用撇号分隔音节（xi\'an）。空格选第一个词，数字键选其他词。只选了前几个音节的词时，其余拼音会留着继续选。回车直接输出所打的字母。'
+  },
+  pinyinShuangpin: {
+    vi: 'shuangpin (微软双拼) gõ mỗi âm tiết bằng hai phím: một phím cho thanh mẫu, một phím cho vận mẫu (vsgo → zhongguo). nhãn trên phím cho biết phím đó gõ gì lúc này.',
+    en: 'shuangpin (microsoft 双拼) types each syllable with two keys: one for the initial, one for the final (vsgo → zhongguo). the label on a key says what it types right now.',
+    zh: '双拼（微软双拼）每个音节只按两个键：一个声母键，一个韵母键（vsgo → zhongguo）。键上的标签显示它此刻输入什么。'
+  },
+  pinyinCompare: {
+    vi: 'cùng một từ 中国, hai cách gõ.',
+    en: 'the same word, 中国, both ways.',
+    zh: '同一个词“中国”，两种输入方式。'
+  },
   layoutCompare: {
     vi: 'cùng một từ, hai bố cục. chọn bố cục nào thì bàn phím của bạn trông như vậy.',
     en: 'the same word on both layouts. the one you pick is how your keyboard looks.',

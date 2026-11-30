@@ -3,7 +3,7 @@
 import { t, ui, type Language } from './copy.svelte';
 
 export type KeyboardLanguage = 'vi' | 'en' | 'zh';
-export type InputType = 'ascii+' | 'grid4x8' | 'qwerty' | 'Microsoft Shuangpin';
+export type InputType = 'ascii+' | 'grid4x8' | 'qwerty' | 'Pinyin' | 'Microsoft Shuangpin';
 export type OutputType = 'sieuviet' | 'quốc ngữ' | 'literal' | 'Simplified Chinese';
 /** What the keys spell: siêu việt's own choices or quốc ngữ's. Vietnamese keyboards only. */
 export type InputMode = 'sieuviet' | 'quốc ngữ';
@@ -38,9 +38,9 @@ export interface KeyboardState {
 export const paradigms: Record<KeyboardLanguage, { inputs: InputType[]; modes: InputMode[]; outputs: OutputType[] }> = {
   vi: { inputs: ['ascii+', 'grid4x8'], modes: ['sieuviet', 'quốc ngữ'], outputs: ['sieuviet', 'quốc ngữ'] },
   en: { inputs: ['qwerty'], modes: ['sieuviet'], outputs: ['literal'] },
-  zh: { inputs: ['Microsoft Shuangpin'], modes: ['sieuviet'], outputs: ['Simplified Chinese'] }
+  zh: { inputs: ['Pinyin', 'Microsoft Shuangpin'], modes: ['sieuviet'], outputs: ['Simplified Chinese'] }
 };
-/** Chinese (Microsoft Shuangpin with the offline pinyin dictionary) is typed by the Mac and iOS keyboards and the web demo. */
+/** Chinese (standard pinyin or Microsoft Shuangpin, with the offline pinyin dictionary) is typed by the Mac and iOS keyboards and the web demo. */
 const chinesePlatforms = ['web', 'macos', 'ios'];
 export const defaultShiftTapSeconds = 0.2;
 export const shiftTapRange = [0.01, 5] as const;
