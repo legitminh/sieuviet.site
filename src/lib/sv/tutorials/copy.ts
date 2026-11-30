@@ -1,0 +1,205 @@
+// Tutorial copy, kept apart from the shared content.json so the tutorials can grow
+// without touching the catalog every app reads. Same three languages, same rules:
+// lowercase, short sentences, the interface language picks the text.
+import { ui, type Language } from '../copy.svelte';
+
+const copy = {
+  tutorial: { vi: 'hướng dẫn', en: 'tutorial', zh: '教程' },
+  tutorialFor: { vi: 'hướng dẫn: {name}', en: 'tutorial: {name}', zh: '教程：{name}' },
+  play: { vi: 'phát', en: 'play', zh: '播放' },
+  pause: { vi: 'dừng', en: 'pause', zh: '暂停' },
+  restart: { vi: 'từ đầu', en: 'restart', zh: '重新开始' },
+  step: { vi: 'bước tiếp', en: 'next step', zh: '下一步' },
+  loading: { vi: 'đang tải bàn phím…', en: 'loading the keyboard…', zh: '正在加载键盘…' },
+  failed: { vi: 'không tải được bản minh họa.', en: 'the demo could not load.', zh: '演示无法加载。' },
+  typed: { vi: 'văn bản', en: 'text', zh: '文本' },
+
+  // Phases of a Vietnamese syllable, as the demo captions them.
+  phase0: { vi: 'âm đầu', en: 'initial', zh: '声母' },
+  phase1: { vi: 'nguyên âm', en: 'vowel', zh: '元音' },
+  phase2: { vi: 'âm cuối', en: 'final', zh: '韵尾' },
+  phase3: { vi: 'thanh', en: 'tone', zh: '声调' },
+  pressSpace: { vi: 'dấu cách', en: 'space', zh: '空格' },
+  pressMark: { vi: 'dấu câu', en: 'punctuation', zh: '标点' },
+
+  // Per-keyboard typing tutorial.
+  typingTitle: { vi: 'cách gõ với {name}', en: 'typing with {name}', zh: '用 {name} 输入' },
+  typingFlow: {
+    vi: 'mỗi âm tiết là bốn lựa chọn: âm đầu → nguyên âm → âm cuối → thanh. sau mỗi lựa chọn, nhãn trên phím đổi sang các lựa chọn tiếp theo. chọn thanh xong, âm tiết được viết ra kèm một dấu cách.',
+    en: 'each syllable is four choices: initial → vowel → final → tone. after each choice, the labels on the keys change to the next set of choices. once you pick the tone, the syllable is written with a space after it.',
+    zh: '每个音节有四次选择：声母 → 元音 → 韵尾 → 声调。每次选择后，键上的标签会换成下一组选择。选好声调后，音节连同一个空格一起写出。'
+  },
+  typingEmpty: {
+    vi: '∅ nghĩa là "không có": dùng khi âm tiết không có âm đầu, âm cuối, hoặc mang thanh ngang.',
+    en: '∅ means "none": use it when a syllable has no initial, no final, or the level tone.',
+    zh: '∅ 表示“没有”：音节没有声母、没有韵尾或是平声时使用。'
+  },
+  layoutAscii: {
+    vi: 'bố cục ascii+ giữ phím ở đúng chỗ của bàn phím qwerty. nhãn trên phím cho biết phím đó chọn gì lúc này.',
+    en: 'the ascii+ layout keeps every key where a qwerty keyboard has it. the label on a key says what it chooses right now.',
+    zh: 'ascii+ 布局让每个键都留在 qwerty 键盘上的位置。键上的标签显示它此刻选择什么。'
+  },
+  layoutGrid: {
+    vi: 'bố cục lưới 4×8 xếp mọi lựa chọn vào 32 ô cố định, kể cả hàng số. thanh được viết đầy đủ: sắc, huyền, hỏi, ngã, nặng.',
+    en: 'the 4×8 grid puts every choice in 32 fixed boxes, number row included. tones are spelled out: sắc, huyền, hỏi, ngã, nặng.',
+    zh: '4×8 网格把所有选择放进 32 个固定格子，包括数字行。声调用全名显示：sắc、huyền、hỏi、ngã、nặng。'
+  },
+  modeSieuviet: {
+    vi: 'kiểu nhập siêu việt chọn theo âm: mỗi âm một lựa chọn, nên "quốc" là k · uô · c · sắc.',
+    en: 'siêu việt input picks by sound: one choice per sound, so "quốc" is k · uô · c · sắc.',
+    zh: 'siêu việt 输入按读音选择：每个音一次选择，所以 “quốc” 是 k · uô · c · sắc。'
+  },
+  modeQuocNgu: {
+    vi: 'kiểu nhập quốc ngữ chọn theo chữ viết chuẩn: "quốc" là q · uô · c · sắc.',
+    en: 'quốc ngữ input picks by standard spelling: "quốc" is q · uô · c · sắc.',
+    zh: 'quốc ngữ 输入按标准拼写选择：“quốc” 是 q · uô · c · sắc。'
+  },
+  outputSieuviet: {
+    vi: 'cách viết siêu việt viết đúng những âm bạn chọn: k · uô · c · sắc → kuốc.',
+    en: 'siêu việt output writes the sounds as you chose them: k · uô · c · sắc → kuốc.',
+    zh: 'siêu việt 输出按你选择的读音书写：k · uô · c · sắc → kuốc。'
+  },
+  outputQuocNgu: {
+    vi: 'cách viết quốc ngữ đổi mỗi từ đã xong sang chính tả chuẩn: k · uô · c · sắc → quốc. phần chưa xong vẫn hiện theo âm.',
+    en: 'quốc ngữ output turns each finished word into standard spelling: k · uô · c · sắc → quốc. unfinished text stays phonetic.',
+    zh: 'quốc ngữ 输出把每个完成的词转换为标准拼写：k · uô · c · sắc → quốc。未完成的部分仍按读音显示。'
+  },
+  typingDemoCaption: {
+    vi: 'bàn phím này gõ "xin chào việt nam", từng phím một, đúng như khi bạn gõ.',
+    en: 'this keyboard typing "xin chào việt nam", one key at a time, exactly as it does for you.',
+    zh: '这个键盘逐键输入 “xin chào việt nam”，和你输入时完全一样。'
+  },
+
+  // Input layout, input mode and output: two keyboards side by side.
+  layoutTitle: { vi: 'bố cục phím', en: 'input layout', zh: '输入布局' },
+  layoutCompare: {
+    vi: 'cùng một từ, hai bố cục. chọn bố cục nào thì bàn phím của bạn trông như vậy.',
+    en: 'the same word on both layouts. the one you pick is how your keyboard looks.',
+    zh: '同一个词，两种布局。你选的布局就是你键盘的样子。'
+  },
+  modeCompare: {
+    vi: 'cùng từ "quốc", hai kiểu nhập: chỉ âm đầu khác nhau.',
+    en: 'the word "quốc" with both kinds of input: only the initial differs.',
+    zh: '同一个词 “quốc”，两种输入方式：只有声母不同。'
+  },
+  outputCompare: {
+    vi: 'cùng các phím, hai cách viết: siêu việt giữ âm, quốc ngữ đổi sang chính tả chuẩn.',
+    en: 'the same keys, two outputs: siêu việt keeps the sounds, quốc ngữ writes standard spelling.',
+    zh: '同样的按键，两种输出：siêu việt 保留读音，quốc ngữ 写成标准拼写。'
+  },
+
+  // Adaptive punctuation.
+  punctuationLines: {
+    vi: 'mỗi âm tiết tự thêm một dấu cách. khi bật, dấu , . ? ! ; : gõ ngay sau đó sẽ thay dấu cách ấy rồi thêm một dấu cách mới, nên dấu câu dính vào từ.',
+    en: 'every syllable adds its own space. when this is on, a , . ? ! ; : typed right after takes that space\'s place and adds a new one, so the mark sits against the word.',
+    zh: '每个音节都会自动加一个空格。开启后，紧接着输入的 , . ? ! ; : 会取代那个空格，然后再加一个新空格，使标点紧贴在词后。'
+  },
+  punctuationOn: { vi: 'bật', en: 'on', zh: '开' },
+  punctuationOff: { vi: 'tắt', en: 'off', zh: '关' },
+
+  // Suggestions.
+  suggestionsLines: {
+    vi: 'khi bật, phần còn lại của từ hoặc cụm từ hiện phía trên bàn phím. tab hoặc chạm để nhận gợi ý. dấu cách không bao giờ nhận gợi ý, nên bạn không bị đổi chữ ngoài ý muốn.',
+    en: 'when on, the rest of a word or phrase shows above the keyboard. tab or a tap accepts it. space never accepts a suggestion, so nothing changes unless you ask.',
+    zh: '开启后，键盘上方会显示词或短语的剩余部分。按 tab 或轻点接受建议。空格从不接受建议，所以不会意外改字。'
+  },
+  suggestionsPick: {
+    vi: 'trên máy tính, phím số 1–9 chọn gợi ý có số đó. xem "chọn bằng số" để gõ chữ số thay vì chọn.',
+    en: 'on a computer, 1–9 pick the suggestion with that number. see "pick by number" to type a digit instead.',
+    zh: '在电脑上，1–9 选择对应编号的建议。想输入数字，请看“用数字选择”。'
+  },
+
+  // On-screen keyboard and its space bar.
+  guideLines: {
+    vi: 'trên máy tính, bảng phím hiện nhãn của từng phím khi bạn gõ. tắt nếu bạn đã thuộc phím; phím vẫn gõ như cũ. trên màn hình cảm ứng, bàn phím luôn hiện.',
+    en: 'on a computer, the guide shows each key\'s label while you type. turn it off once you know the keys; they type the same. touch screens always show the keyboard.',
+    zh: '在电脑上，输入时键盘提示会显示每个键的标签。熟悉按键后可以关闭，按键照常输入。触屏上键盘总是显示。'
+  },
+  spaceLines: {
+    vi: 'trên bàn phím cảm ứng, giữ dấu cách rồi kéo: sang trái hoặc phải để di chuyển con trỏ từng chữ, lên hoặc xuống để đi từng dòng, kể cả dòng tự xuống. thả ra để gõ tiếp.',
+    en: 'on the touch keyboard, hold space and drag: left or right moves the cursor a letter at a time, up or down moves it a line at a time, following wrapped lines. let go to keep typing.',
+    zh: '在触屏键盘上，按住空格并拖动：左右拖动按字母移动光标，上下拖动按行移动（包括自动换行）。松开后继续输入。'
+  },
+  spaceLabel: { vi: 'dấu cách', en: 'space', zh: '空格' },
+
+  // Keyboard list and the left Shift tap.
+  listLines: {
+    vi: 'siêu việt quản lý danh sách bàn phím này. chạm shift trái một mình để sang bàn phím tiếp theo; tới cuối danh sách thì quay về đầu.',
+    en: 'siêu việt manages this list of keyboards. tap left shift on its own to move to the next one; after the last it wraps to the first.',
+    zh: 'siêu việt 管理这个键盘列表。单独轻点左 shift 切换到下一个键盘；到最后一个后回到第一个。'
+  },
+  nameFlash: {
+    vi: 'sau mỗi lần đổi, phím cách hiện tên bàn phím mới trong giây lát.',
+    en: 'after each switch, the space bar names the new keyboard for a moment.',
+    zh: '每次切换后，空格键会短暂显示新键盘的名称。'
+  },
+  pickerLines: {
+    vi: 'trên máy tính, nhấn nhanh shift trái hai lần: danh sách mọi bàn phím hiện ra thay cho bàn phím ảo, kể cả bàn phím ngoài vòng shift. bàn phím in đậm, gạch chân là bàn phím một lần chạm shift tới được.',
+    en: 'on a computer, tap left shift twice quickly: a list of every keyboard replaces the on-screen keyboard, including ones outside the shift loop. bold, underlined keyboards are the ones a single shift tap reaches.',
+    zh: '在电脑上，快速连按两次左 shift：所有键盘的列表会取代屏幕键盘，包括 shift 轮换之外的键盘。加粗并带下划线的键盘是轻点一次 shift 就能到达的。'
+  },
+  pickerKeys: {
+    vi: 'nhấn số hoặc chữ bên cạnh bàn phím để chọn nó, hoặc dùng mũi tên lên/xuống rồi enter. esc hoặc thêm một lần chạm shift thì đóng danh sách và giữ bàn phím hiện tại.',
+    en: 'press the number or letter beside a keyboard to pick it, or use the up/down arrows and enter. esc, or one more shift tap, closes the list and keeps the current keyboard.',
+    zh: '按键盘旁边的数字或字母即可选择，或用上下方向键再按 enter。按 esc 或再轻点一次 shift 会关闭列表并保留当前键盘。'
+  },
+  rangeExample: { vi: 'phạm vi {range}', en: 'range {range}', zh: '范围 {range}' },
+  shiftLines: {
+    vi: 'thời gian này quyết định một lần nhấn shift là "chạm" hay "giữ". nhả ra trước vạch thì đổi bàn phím; giữ qua vạch, hoặc gõ phím khác trong lúc giữ, thì là shift bình thường để viết hoa.',
+    en: 'this time decides whether a shift press is a tap or a hold. let go before the line and the keyboard switches; hold past it, or press another key while holding, and it is a normal shift for capitals.',
+    zh: '这个时间决定一次 shift 是“轻点”还是“按住”。在线之前松开就切换键盘；按过这条线，或按住时按下其他键，就是普通 shift，用于大写。'
+  },
+  shiftTap: { vi: 'chạm: đổi bàn phím', en: 'tap: next keyboard', zh: '轻点：下一个键盘' },
+  shiftHold: { vi: 'giữ: viết hoa', en: 'hold: capitals', zh: '按住：大写' },
+  limit: { vi: 'giới hạn {seconds} giây', en: 'limit {seconds} s', zh: '上限 {seconds} 秒' },
+
+  // Shift shuffle range (wired once that setting is on main).
+  rangeLines: {
+    vi: 'một lần chạm shift chỉ chuyển giữa từng ấy bàn phím bạn dùng gần đây nhất. bàn phím ít dùng vẫn ở trong danh sách, chỉ không nằm trong vòng shift. 0 là tất cả bàn phím.',
+    en: 'a shift tap only moves among this many of your most recently used keyboards. the others stay in the list, just outside the shift loop. 0 means every keyboard.',
+    zh: '轻点 shift 只在最近使用的这么多个键盘之间切换。其他键盘仍在列表中，只是不在 shift 轮换内。0 表示所有键盘。'
+  },
+  rangeRecent: { vi: 'gần đây', en: 'recent', zh: '最近' },
+
+  // Keyboard drag selection (wired once that setting is on main).
+  dragLines: {
+    vi: 'trên màn hình cảm ứng, giữ shift rồi kéo ra khỏi phím: danh sách mọi bàn phím hiện lên. kéo tới bàn phím bạn muốn rồi thả tay. bàn phím in đậm, gạch chân là bàn phím chạm shift cũng tới được.',
+    en: 'on touch screens, hold shift and drag out of the key: a list of every keyboard appears. slide to the one you want and let go. bold, underlined keyboards are the ones a shift tap also reaches.',
+    zh: '在触屏上，按住 shift 并拖出该键：会出现所有键盘的列表。滑到想要的键盘后松开。加粗并带下划线的键盘也可以通过轻点 shift 到达。'
+  },
+  dragStill: {
+    vi: 'nếu bạn chỉ chạm rồi thả trên shift, shift vẫn hoạt động như cũ.',
+    en: 'a plain tap or hold on shift still works as before.',
+    zh: '在 shift 上普通轻点或按住，仍和以前一样。'
+  },
+
+  // Settings page.
+  languageLines: {
+    vi: 'ngôn ngữ của chữ trên màn hình cài đặt và bàn phím. không đổi cách gõ hay cách viết tiếng việt.',
+    en: 'the language of the words in settings and on the keyboard. it never changes how vietnamese is typed or written.',
+    zh: '设置和键盘上文字的语言。不会改变越南语的输入或输出。'
+  },
+  themeLines: {
+    vi: 'màu của toàn bộ giao diện. "theo hệ thống" đi theo chế độ sáng/tối của máy.',
+    en: 'the colors of the whole interface. "system" follows your device\'s light or dark mode.',
+    zh: '整个界面的颜色。“跟随系统”会随设备的浅色或深色模式变化。'
+  },
+  keypathLines: {
+    vi: 'mỗi nút có một phím tắt, hiện thành chữ mờ trên nút. ẩn đi thì giao diện gọn hơn; phím tắt vẫn hoạt động.',
+    en: 'every button has a keyboard shortcut, shown as a faint letter on it. hide them for a cleaner look; the shortcuts keep working.',
+    zh: '每个按钮都有一个快捷键，以淡色字母显示在按钮上。隐藏后界面更简洁，快捷键仍然有效。'
+  },
+  boxLines: {
+    vi: 'phóng to hoặc thu nhỏ mọi nút và khoảng cách cùng lúc. mỗi lần bấm nhân cỡ hiện tại, nên bước nào cũng đều tay. mặc định {size} px.',
+    en: 'scales every button and gap together. each press multiplies the current size, so every step feels the same. default {size} px.',
+    zh: '同时缩放所有按钮和间距。每次按下都按当前大小相乘，所以每一步感觉一样。默认 {size} px。'
+  }
+} satisfies Record<string, Record<Language, string>>;
+
+export type TutorialKey = keyof typeof copy;
+
+/** Tutorial text in the interface language, with {name} values filled in. */
+export function tt(key: TutorialKey, values: Record<string, string> = {}) {
+  const entry: Record<Language, string> = copy[key];
+  return (entry[ui.language] ?? entry.en).replace(/\{(\w+)\}/g, (_, name: string) => values[name] ?? `{${name}}`);
+}
