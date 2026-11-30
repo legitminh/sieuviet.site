@@ -142,10 +142,11 @@ export class SieuvietCore {
     return result;
   }
 
-  /** The keyboard list, the selected keyboard and the Shift tap time. */
-  configure(profiles: CoreProfile[], activeID: string, interfaceLanguage: string, shiftTapSeconds: number) {
+  /** The keyboard list, the selected keyboard, the Shift tap time and the Shift window. */
+  configure(profiles: CoreProfile[], activeID: string, interfaceLanguage: string, shiftTapSeconds: number,
+            shiftShuffleRange = 0, shiftAnchorID = activeID) {
     const clean = (value: string) => value.replace(/[\t\n\0]/g, ' ');
-    const lines = [[activeID, interfaceLanguage, String(shiftTapSeconds)].join('\t'),
+    const lines = [[activeID, interfaceLanguage, String(shiftTapSeconds), String(shiftShuffleRange), shiftAnchorID].join('\t'),
       ...profiles.map((profile) => [profile.id, profile.language, profile.inputType, profile.outputType, profile.inputMode ?? 'sieuviet',
         profile.suggestionsEnabled ? '1' : '0', clean(profile.name), profile.adaptivePunctuation === false ? '0' : '1'].join('\t'))];
     this.wasm.sv_configure(this.write(lines.join('\n')));

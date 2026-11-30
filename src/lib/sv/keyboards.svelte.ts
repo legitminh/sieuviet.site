@@ -26,6 +26,10 @@ export interface KeyboardState {
   activeID: string;
   interfaceLanguage: Language;
   shiftTapSeconds: number;
+  /** How many keyboards a Shift tap cycles over, starting at shiftAnchorID and wrapping; 0 is all. */
+  shiftShuffleRange: number;
+  /** The keyboard last selected here, where the Shift window starts. A Shift tap moves activeID only. */
+  shiftAnchorID: string;
 }
 
 /** Each keyboard language allows its own input layouts and outputs; the first is the default. */
@@ -38,6 +42,23 @@ export const paradigms: Record<KeyboardLanguage, { inputs: InputType[]; modes: I
 const chinesePlatforms = ['web', 'macos', 'ios'];
 export const defaultShiftTapSeconds = 0.2;
 export const shiftTapRange = [0.01, 5] as const;
+export const defaultShiftShuffleRange = 0;
+export const shiftShuffleLimits = [0, 99] as const;
+const validShuffleRange = (value: number) => Number.isInteger(value) && value >= shiftShuffleLimits[0] && value <= shiftShuffleLimits[1];
+/** List indices a Shift tap cycles over: `range` keyboards from the anchor, wrapping past the end
+ *  (0, or a range covering the list, is every keyboard). Mirrors ShiftShuffle in the native core. */
+export function shiftWindow(count: number, anchor: number, range: number): number[] {
+  if (count <= 0) return [];
+  const start = Math.min(Math.max(anchor, 0), count - 1);
+  const size = range <= 0 ? count : Math.min(range, count);
+  return Array.from({ length: size }, (_, offset) => (start + offset) % count);
+}
+/** The index a Shift tap moves to; outside the window, the anchor. */
+export function shiftNext(current: number, count: number, anchor: number, range: number): number {
+  const list = shiftWindow(count, anchor, range);
+  const position = list.indexOf(current);
+  return position < 0 ? (list[0] ?? 0) : list[(position + 1) % list.length];
+}
 
 interface NativeBridge { postMessage(message: unknown): void }
 declare global {
@@ -70,7 +91,7 @@ export function makeProfile(language: KeyboardLanguage, name: string): KeyboardP
 function defaults(): KeyboardState {
   const vietnamese = makeProfile('vi', 'Default keyboard');
   return { profiles: [vietnamese, makeProfile('en', 'English')], activeID: vietnamese.id,
-    interfaceLanguage: 'vi', shiftTapSeconds: defaultShiftTapSeconds };
+    interfaceLanguage: 'vi', shiftTapSeconds: defaultShiftTapSeconds, shiftShuffleRange: defaultShiftShuffleRange, shiftAnchorID: vietnamese.id };
 }
 /** Repair any saved or native state into an allowed combination. */
 function normalize(value: Partial<KeyboardState> | null | undefined, base = defaults()): KeyboardState {
@@ -91,11 +112,15 @@ function normalize(value: Partial<KeyboardState> | null | undefined, base = defa
   });
   if (!profiles.length) profiles.push(...base.profiles);
   const seconds = Number(value?.shiftTapSeconds);
+  const range = Number(value?.shiftShuffleRange);
+  const activeID = profiles.some((profile) => profile.id === value?.activeID) ? String(value?.activeID) : profiles[0].id;
   return {
     profiles,
-    activeID: profiles.some((profile) => profile.id === value?.activeID) ? String(value?.activeID) : profiles[0].id,
+    activeID,
     interfaceLanguage: value?.interfaceLanguage === 'en' || value?.interfaceLanguage === 'vi' || value?.interfaceLanguage === 'zh' ? value.interfaceLanguage : base.interfaceLanguage,
-    shiftTapSeconds: Number.isFinite(seconds) && seconds >= shiftTapRange[0] && seconds <= shiftTapRange[1] ? seconds : defaultShiftTapSeconds
+    shiftTapSeconds: Number.isFinite(seconds) && seconds >= shiftTapRange[0] && seconds <= shiftTapRange[1] ? seconds : defaultShiftTapSeconds,
+    shiftShuffleRange: validShuffleRange(range) ? range : defaultShiftShuffleRange,
+    shiftAnchorID: profiles.some((profile) => profile.id === value?.shiftAnchorID) ? String(value?.shiftAnchorID) : activeID
   };
 }
 
@@ -151,17 +176,28 @@ class KeyboardStore {
     if (this.state.profiles.length <= 1) return;
     this.state.profiles = this.state.profiles.filter((profile) => profile.id !== id);
     if (this.state.activeID === id) this.state.activeID = this.state.profiles[0].id;
+    if (this.state.shiftAnchorID === id) this.state.shiftAnchorID = this.state.activeID;
     this.save();
   }
+  /** Choose a keyboard; the Shift window starts here. */
   select(id: string) {
+    if (!this.state.profiles.some((profile) => profile.id === id)) return;
+    this.state.activeID = id;
+    this.state.shiftAnchorID = id;
+    this.save();
+  }
+  /** Follow a Shift tap: the keyboard changes, the Shift window does not. */
+  follow(id: string) {
     if (!this.state.profiles.some((profile) => profile.id === id)) return;
     this.state.activeID = id;
     this.save();
   }
-  /** A Shift tap moves to the next keyboard in the list, wrapping around. */
+  /** A Shift tap moves to the next keyboard of the Shift window, wrapping within it. */
   next() {
-    const index = this.state.profiles.findIndex((profile) => profile.id === this.state.activeID);
-    this.select(this.state.profiles[(index + 1) % this.state.profiles.length].id);
+    const list = this.state.profiles;
+    const index = list.findIndex((profile) => profile.id === this.state.activeID);
+    const anchor = list.findIndex((profile) => profile.id === this.state.shiftAnchorID);
+    this.follow(list[shiftNext(index, list.length, anchor < 0 ? index : anchor, this.state.shiftShuffleRange)].id);
   }
   update(id: string, change: Partial<Omit<KeyboardProfile, 'id'>>) {
     const profile = this.state.profiles.find((item) => item.id === id);
@@ -174,6 +210,12 @@ class KeyboardStore {
     this.save();
   }
   setInterfaceLanguage(language: Language) { this.state.interfaceLanguage = language; this.save(); }
+  setShiftShuffleRange(range: number) {
+    if (!validShuffleRange(range)) return false;
+    this.state.shiftShuffleRange = range;
+    this.save();
+    return true;
+  }
   setShiftTapSeconds(seconds: number) {
     if (!Number.isFinite(seconds) || seconds < shiftTapRange[0] || seconds > shiftTapRange[1]) return false;
     this.state.shiftTapSeconds = seconds;
