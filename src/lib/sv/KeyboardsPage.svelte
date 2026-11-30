@@ -2,7 +2,7 @@
   // Keyboard management, matching the Mac settings window: the list switched
   // by a Shift tap, each keyboard's language, input and output, and the tap limit.
   import { Button, LineText, NumberBox, SubKeyframe, type SubKeyframeItem } from '@legitminh/keyflow';
-  import { keyboards, paradigms, defaultShiftTapSeconds, shiftTapRange, type InputMode, type KeyboardLanguage, type OutputType } from './keyboards.svelte';
+  import { keyboards, paradigms, defaultShiftTapSeconds, shiftTapRange, defaultShiftShuffleRange, shiftShuffleLimits, type InputMode, type KeyboardLanguage, type OutputType } from './keyboards.svelte';
   import { t, ui } from './copy.svelte';
 
   const languageName = (language: KeyboardLanguage) => t(language === 'vi' ? 'vietnamese' : language === 'en' ? 'english' : 'keyboardLanguage.chinese');
@@ -18,6 +18,8 @@
   const onOff = (value: boolean) => value ? `✓ ${t('on')}` : `○ ${t('off')}`;
   let seconds = $state(keyboards.state.shiftTapSeconds);
   $effect(() => { seconds = keyboards.state.shiftTapSeconds; });
+  let shuffleRange = $state(keyboards.state.shiftShuffleRange);
+  $effect(() => { shuffleRange = keyboards.state.shiftShuffleRange; });
 </script>
 
 <section class="keyboards" aria-label={t('keyboardsHeading')}>
@@ -120,6 +122,13 @@
     <Button on_close={() => keyboards.setShiftTapSeconds(defaultShiftTapSeconds)}>{t('reset')}</Button>
   </div>
   <LineText><p class="muted">{t('shiftLimitHelp')}</p></LineText>
+  <div class="field" role="group" aria-label={t('shiftShuffleRange')}>
+    <span class="label">{t('shiftShuffleRange')}</span>
+    <NumberBox bind:value={shuffleRange} min={shiftShuffleLimits[0]} max={shiftShuffleLimits[1]} step={1} label={t('shiftShuffleRange')}
+      onchange={(value) => keyboards.setShiftShuffleRange(value)} />
+    <Button on_close={() => keyboards.setShiftShuffleRange(defaultShiftShuffleRange)}>{t('reset')}</Button>
+  </div>
+  <LineText><p class="muted">{t('shiftShuffleRangeHelp')}</p></LineText>
 </section>
 
 <style>

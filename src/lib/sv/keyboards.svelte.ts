@@ -26,6 +26,8 @@ export interface KeyboardState {
   activeID: string;
   interfaceLanguage: Language;
   shiftTapSeconds: number;
+  /** How many recently used keyboards a Shift tap cycles over; 0 is all. */
+  shiftShuffleRange: number;
 }
 
 /** Each keyboard language allows its own input layouts and outputs; the first is the default. */
@@ -38,6 +40,30 @@ export const paradigms: Record<KeyboardLanguage, { inputs: InputType[]; modes: I
 const chinesePlatforms = ['web', 'macos', 'ios'];
 export const defaultShiftTapSeconds = 0.2;
 export const shiftTapRange = [0.01, 5] as const;
+export const defaultShiftShuffleRange = 0;
+export const shiftShuffleLimits = [0, 99] as const;
+const validShuffleRange = (value: number) => Number.isInteger(value) && value >= shiftShuffleLimits[0] && value <= shiftShuffleLimits[1];
+/** List indices a Shift tap cycles over, in list order: with a range N, the N most recently used
+ *  keyboards (`recent`, most recent first; the current one always among them), filled in by the
+ *  keyboards after the current one while fewer have been used. 0, or a range covering the list,
+ *  is every keyboard. Mirrors ShiftShuffle in the native core. */
+export function shiftKeyboards(current: number, count: number, recent: number[], range: number): number[] {
+  if (count <= 0) return [];
+  if (range <= 0 || range >= count) return Array.from({ length: count }, (_, index) => index);
+  const start = Math.min(Math.max(current, 0), count - 1);
+  const chosen: number[] = [];
+  for (const index of [start, ...recent, ...Array.from({ length: count - 1 }, (_, offset) => (start + offset + 1) % count)]) {
+    if (index >= 0 && index < count && !chosen.includes(index)) chosen.push(index);
+    if (chosen.length === range) break;
+  }
+  return chosen.sort((a, b) => a - b);
+}
+/** The index a Shift tap moves to. */
+export function shiftNext(current: number, count: number, recent: number[], range: number): number {
+  const list = shiftKeyboards(current, count, recent, range);
+  const position = list.indexOf(Math.min(Math.max(current, 0), count - 1));
+  return position < 0 ? (list[0] ?? 0) : list[(position + 1) % list.length];
+}
 
 interface NativeBridge { postMessage(message: unknown): void }
 declare global {
@@ -70,7 +96,7 @@ export function makeProfile(language: KeyboardLanguage, name: string): KeyboardP
 function defaults(): KeyboardState {
   const vietnamese = makeProfile('vi', 'Default keyboard');
   return { profiles: [vietnamese, makeProfile('en', 'English')], activeID: vietnamese.id,
-    interfaceLanguage: 'vi', shiftTapSeconds: defaultShiftTapSeconds };
+    interfaceLanguage: 'vi', shiftTapSeconds: defaultShiftTapSeconds, shiftShuffleRange: defaultShiftShuffleRange };
 }
 /** Repair any saved or native state into an allowed combination. */
 function normalize(value: Partial<KeyboardState> | null | undefined, base = defaults()): KeyboardState {
@@ -91,11 +117,13 @@ function normalize(value: Partial<KeyboardState> | null | undefined, base = defa
   });
   if (!profiles.length) profiles.push(...base.profiles);
   const seconds = Number(value?.shiftTapSeconds);
+  const range = Number(value?.shiftShuffleRange);
   return {
     profiles,
     activeID: profiles.some((profile) => profile.id === value?.activeID) ? String(value?.activeID) : profiles[0].id,
     interfaceLanguage: value?.interfaceLanguage === 'en' || value?.interfaceLanguage === 'vi' || value?.interfaceLanguage === 'zh' ? value.interfaceLanguage : base.interfaceLanguage,
-    shiftTapSeconds: Number.isFinite(seconds) && seconds >= shiftTapRange[0] && seconds <= shiftTapRange[1] ? seconds : defaultShiftTapSeconds
+    shiftTapSeconds: Number.isFinite(seconds) && seconds >= shiftTapRange[0] && seconds <= shiftTapRange[1] ? seconds : defaultShiftTapSeconds,
+    shiftShuffleRange: validShuffleRange(range) ? range : defaultShiftShuffleRange
   };
 }
 
@@ -160,15 +188,27 @@ class KeyboardStore {
     if (this.state.activeID === id) this.state.activeID = this.state.profiles[0].id;
     this.save();
   }
+  /** Keyboard ids most recently used first (this page only; native hosts keep their own). */
+  private recent = $state<string[]>([]);
   select(id: string) {
     if (!this.state.profiles.some((profile) => profile.id === id)) return;
+    this.recent = [id, ...this.recent.filter((item) => item !== id)];
     this.state.activeID = id;
     this.save();
   }
-  /** A Shift tap moves to the next keyboard in the list, wrapping around. */
+  /** Whether a Shift tap can reach this keyboard: one of the most recently used within the shift shuffle range (0: all). */
+  inShiftRange(profile: KeyboardProfile) {
+    const list = this.state.profiles;
+    const index = list.findIndex((item) => item.id === this.state.activeID);
+    const recent = this.recent.map((id) => list.findIndex((item) => item.id === id)).filter((item) => item >= 0);
+    return shiftKeyboards(index, list.length, recent, this.state.shiftShuffleRange).some((item) => list[item]?.id === profile.id);
+  }
+  /** A Shift tap moves to the next keyboard, or the next of the most recently used (shift shuffle range). */
   next() {
-    const index = this.state.profiles.findIndex((profile) => profile.id === this.state.activeID);
-    this.select(this.state.profiles[(index + 1) % this.state.profiles.length].id);
+    const list = this.state.profiles;
+    const index = list.findIndex((profile) => profile.id === this.state.activeID);
+    const recent = this.recent.map((id) => list.findIndex((profile) => profile.id === id)).filter((item) => item >= 0);
+    this.select(list[shiftNext(index, list.length, recent, this.state.shiftShuffleRange)].id);
   }
   update(id: string, change: Partial<Omit<KeyboardProfile, 'id'>>) {
     const profile = this.state.profiles.find((item) => item.id === id);
@@ -181,6 +221,12 @@ class KeyboardStore {
     this.save();
   }
   setInterfaceLanguage(language: Language) { this.state.interfaceLanguage = language; this.save(); }
+  setShiftShuffleRange(range: number) {
+    if (!validShuffleRange(range)) return false;
+    this.state.shiftShuffleRange = range;
+    this.save();
+    return true;
+  }
   setShiftTapSeconds(seconds: number) {
     if (!Number.isFinite(seconds) || seconds < shiftTapRange[0] || seconds > shiftTapRange[1]) return false;
     this.state.shiftTapSeconds = seconds;
