@@ -27,7 +27,6 @@
 
   <div class="field" role="group" aria-label={t('language')}>
     <span class="label">{t('language')}</span>
-    <Tutorial name={t('language')} lines={[tt('languageLines')]}>{#snippet demo()}<SettingsDemo kind="language" />{/snippet}</Tutorial>
     <SubKeyframe label={t('language')} items={languageItems} backLabel={t('back')} presentation="overlay">
       {#snippet triggerContent()}<span class="chosen">{languageNames[ui.language]}</span> ▾{/snippet}
     </SubKeyframe>
@@ -35,7 +34,6 @@
 
   <div class="field" role="group" aria-label={t('theme')}>
     <span class="label">{t('theme')}</span>
-    <Tutorial name={t('theme')} lines={[tt('themeLines')]}>{#snippet demo()}<SettingsDemo kind="theme" />{/snippet}</Tutorial>
     {#each themeIds as id}
       <Button on_close={() => set_theme_id(id)}><span class:chosen={state_theme.theme_id === id}>{themeName(id)}</span></Button>
     {/each}
