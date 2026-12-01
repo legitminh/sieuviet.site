@@ -19,8 +19,8 @@ const bytes = readFileSync(join(root, 'static/core/sieuviet.wasm'));
 
 const quocNgu = 'quốc ngữ';
 const setups = [];
-for (const inputType of ['ascii+', 'grid4x8']) for (const inputMode of ['sieuviet', quocNgu]) for (const outputType of ['sieuviet', quocNgu])
-  setups.push({ inputType, inputMode, outputType });
+for (const inputType of ['ascii+', 'grid4x8']) for (const inputMode of ['sieuviet', quocNgu, 'telex', 'VNI']) for (const outputType of ['sieuviet', quocNgu])
+  if (inputType === 'ascii+' || !['telex', 'VNI'].includes(inputMode)) setups.push({ inputType, inputMode, outputType });
 
 let failures = 0;
 async function expect(keyboard, script, wanted, name) {
@@ -34,7 +34,7 @@ async function expect(keyboard, script, wanted, name) {
 }
 for (const keyboard of setups) {
   const qn = keyboard.outputType === quocNgu;
-  await expect(keyboard, greeting, 'xin chào việt nam ', 'greeting');
+  await expect(keyboard, greeting(keyboard.inputMode), 'xin chào việt nam ', 'greeting');
   await expect(keyboard, quoc(keyboard.inputMode), qn ? 'quốc ' : 'kuốc ', 'quoc');
   await expect(keyboard, tired(keyboard.inputMode), qn ? 'mệt quá! ' : 'mệt kwá! ', 'tired');
   await expect({ ...keyboard, adaptivePunctuation: false }, tired(keyboard.inputMode), qn ? 'mệt quá !' : 'mệt kwá !', 'tired');

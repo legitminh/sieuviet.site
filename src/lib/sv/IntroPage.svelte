@@ -9,9 +9,9 @@
       try: 'thử bàn phím', keyboards: 'quản lý bàn phím', install: 'cài đặt', guide: 'cách hoạt động',
       flow: 'mỗi âm tiết có bốn lựa chọn. nhãn trên cùng một phím đổi theo lựa chọn hiện tại.',
       example: 'quốc → k · uô · c · sắc',
-      manage: 'siêu việt quản lý một danh sách bàn phím. mỗi bàn phím có ngôn ngữ, bố cục và cách viết riêng. chạm shift để chuyển sang bàn phím tiếp theo.',
+      manage: 'siêo việt quản lý một danh sách bàn phím. mỗi bàn phím có ngôn ngữ, bố cục và cách viết riêng. chạm shift để chuyển sang bàn phím tiếp theo.',
       cursor: 'trên điện thoại, giữ dấu cách rồi kéo để di chuyển con trỏ. giữ shift để viết hoa, chạm hai lần để khóa chữ hoa.',
-      modes: 'siêu việt là cách viết mặc định. quốc ngữ đổi từ đã hoàn tất sang chính tả chuẩn với cùng quy trình bốn lựa chọn.',
+      modes: 'siêo việt là cách viết mặc định. quốc ngữ đổi từ đã hoàn tất sang chính tả chuẩn với cùng quy trình bốn lựa chọn.',
       download: 'mã nguồn và bản phát hành', source: 'mã nguồn', portfolio: 'minh.website'
     },
     en: {
@@ -19,9 +19,9 @@
       try: 'try the keyboard', keyboards: 'manage keyboards', install: 'install', guide: 'how it works',
       flow: 'each syllable takes four choices. the label on each physical key changes with the current choice.',
       example: 'quốc → k · uô · c · sắc',
-      manage: 'siêu việt manages a list of keyboards. each keyboard has its own language, layout and output. tap shift to move to the next keyboard.',
+      manage: 'siêo việt manages a list of keyboards. each keyboard has its own language, layout and output. tap shift to move to the next keyboard.',
       cursor: 'on phones, hold space and drag to move the cursor. hold shift for capitals; double tap for caps lock.',
-      modes: 'siêu việt is the default output. quốc ngữ turns completed words into standard spelling with the same four-choice flow.',
+      modes: 'siêo việt is the default output. quốc ngữ turns completed words into standard spelling with the same four-choice flow.',
       download: 'source and releases', source: 'source', portfolio: 'minh.website'
     },
     zh: {
@@ -29,9 +29,9 @@
       try: '试用键盘', keyboards: '管理键盘', install: '安装', guide: '工作原理',
       flow: '每个音节需要四次选择。每个实体键上的标签会随当前选择而变化。',
       example: 'quốc → k · uô · c · sắc',
-      manage: 'siêu việt 管理一个键盘列表。每个键盘都有自己的语言、布局和输出。轻点 shift 切换到下一个键盘。',
+      manage: 'siêo việt 管理一个键盘列表。每个键盘都有自己的语言、布局和输出。轻点 shift 切换到下一个键盘。',
       cursor: '在手机上，按住空格并拖动来移动光标。按住 shift 输入大写；连按两次锁定大写。',
-      modes: 'siêu việt 是默认输出。quốc ngữ 用同样的四步流程把完成的词转换为标准拼写。',
+      modes: 'siêo việt 是默认输出。quốc ngữ 用同样的四步流程把完成的词转换为标准拼写。',
       download: '源代码和发行版', source: '源代码', portfolio: 'minh.website'
     }
   } as const;
@@ -40,7 +40,7 @@
 
 <main class="intro">
   <header class="hero">
-    <LineText><p class="eyebrow">★ siêu việt</p></LineText>
+    <LineText><p class="eyebrow">★ siêo việt</p></LineText>
     <LineText><h1>{c.intro}</h1></LineText>
     <div class="flow-line">
       <Button on_close={() => go('try')}>{c.try} →</Button> ·
@@ -54,7 +54,7 @@
     <div class="guide-grid">
       <article><LineText><h3>1 → 2 → 3 → 4</h3></LineText><LineText><p>{c.flow}</p></LineText><LineText><p><code>{c.example}</code></p></LineText></article>
       <article><LineText><h3>⇧ → ⌨</h3></LineText><LineText><p>{c.manage}</p></LineText><LineText><p>{c.cursor}</p></LineText></article>
-      <article><LineText><h3>siêu việt / quốc ngữ</h3></LineText><LineText><p>{c.modes}</p></LineText>
+      <article><LineText><h3>siêo việt / quốc ngữ</h3></LineText><LineText><p>{c.modes}</p></LineText>
         <div class="flow-line"><Button on_close={() => go('try')}>{c.try} →</Button></div></article>
     </div>
   </section>

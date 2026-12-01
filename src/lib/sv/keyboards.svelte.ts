@@ -5,8 +5,10 @@ import { t, ui, type Language } from './copy.svelte';
 export type KeyboardLanguage = 'vi' | 'en' | 'zh';
 export type InputType = 'ascii+' | 'grid4x8' | 'qwerty' | 'Pinyin' | 'Microsoft Shuangpin';
 export type OutputType = 'sieuviet' | 'quốc ngữ' | 'literal' | 'Simplified Chinese';
-/** What the keys spell: siêu việt's own choices or quốc ngữ's. Vietnamese keyboards only. */
-export type InputMode = 'sieuviet' | 'quốc ngữ';
+/** What the keys spell: siêo việt's own choices or quốc ngữ's. Vietnamese keyboards only. */
+export type InputMode = 'sieuviet' | 'quốc ngữ' | 'telex' | 'VNI';
+/** Telex and VNI type written letters, so they need a full keyboard, not the 4×8 grid. */
+export const typedModes: InputMode[] = ['telex', 'VNI'];
 
 export interface KeyboardProfile {
   id: string;
@@ -36,7 +38,7 @@ export interface KeyboardState {
 
 /** Each keyboard language allows its own input layouts and outputs; the first is the default. */
 export const paradigms: Record<KeyboardLanguage, { inputs: InputType[]; modes: InputMode[]; outputs: OutputType[] }> = {
-  vi: { inputs: ['ascii+', 'grid4x8'], modes: ['sieuviet', 'quốc ngữ'], outputs: ['sieuviet', 'quốc ngữ'] },
+  vi: { inputs: ['ascii+', 'grid4x8'], modes: ['sieuviet', 'quốc ngữ', 'telex', 'VNI'], outputs: ['sieuviet', 'quốc ngữ'] },
   en: { inputs: ['qwerty'], modes: ['sieuviet'], outputs: ['literal'] },
   zh: { inputs: ['Pinyin', 'Microsoft Shuangpin'], modes: ['sieuviet'], outputs: ['Simplified Chinese'] }
 };
@@ -108,6 +110,10 @@ function defaults(): KeyboardState {
     keyboardDragSelection: true, shiftPicker: true };
 }
 /** Repair any saved or native state into an allowed combination. */
+/** The input modes a layout can type. */
+export function modesFor(language: KeyboardLanguage, inputType: InputType) {
+  return paradigms[language].modes.filter((mode) => inputType !== 'grid4x8' || !typedModes.includes(mode));
+}
 function normalize(value: Partial<KeyboardState> | null | undefined, base = defaults()): KeyboardState {
   const profiles = (value?.profiles ?? base.profiles).filter((profile) => profile && profile.id).map((profile) => {
     const language: KeyboardLanguage = profile.language === 'en' || profile.language === 'zh' ? profile.language : 'vi';
@@ -117,7 +123,7 @@ function normalize(value: Partial<KeyboardState> | null | undefined, base = defa
       ...profile,
       id: String(profile.id), name: String(profile.name ?? ''), language,
       inputType: allowed.inputs.includes(profile.inputType) ? profile.inputType : allowed.inputs[0],
-      inputMode: allowed.modes.includes(profile.inputMode) ? profile.inputMode : allowed.modes[0],
+      inputMode: modesFor(language, profile.inputType).includes(profile.inputMode) ? profile.inputMode : allowed.modes[0],
       outputType: allowed.outputs.includes(profile.outputType) ? profile.outputType : allowed.outputs[0],
       showVirtualKeyboard: profile.showVirtualKeyboard !== false,
       suggestionsEnabled: profile.suggestionsEnabled !== false,
@@ -227,7 +233,7 @@ class KeyboardStore {
     Object.assign(profile, change);
     const allowed = paradigms[profile.language];
     if (!allowed.inputs.includes(profile.inputType)) profile.inputType = allowed.inputs[0];
-    if (!allowed.modes.includes(profile.inputMode)) profile.inputMode = allowed.modes[0];
+    if (!modesFor(profile.language, profile.inputType).includes(profile.inputMode)) profile.inputMode = allowed.modes[0];
     if (!allowed.outputs.includes(profile.outputType)) profile.outputType = allowed.outputs[0];
     this.save();
   }
