@@ -35,8 +35,8 @@
 </script>
 
 <svelte:head>
-  <title>siêu việt · gõ tiếng việt bằng âm thanh</title>
-  <meta name="description" content="siêu việt manages your keyboards and types vietnamese by sound in four choices. try every configured keyboard in your browser." />
+  <title>siêo việt · gõ tiếng việt bằng âm thanh</title>
+  <meta name="description" content="siêo việt manages your keyboards and types vietnamese by sound in four choices. try every configured keyboard in your browser." />
 </svelte:head>
 
 {#snippet nav(exit?: () => void)}<Nav {page} {go} {exit} />{/snippet}

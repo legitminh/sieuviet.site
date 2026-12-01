@@ -7,7 +7,7 @@
   const names = { intro: 'pageIntro', keyboards: 'pageKeyboards', try: 'pageTry', settings: 'pageSettings' } as const;
 </script>
 
-<nav class="sv-nav" aria-label="siêu việt">
+<nav class="sv-nav" aria-label="siêo việt">
   {#each pages as item, index}
     <Button priority={index} on_close={() => go(item)}>
       <span class:current={page === item} aria-current={page === item ? 'page' : undefined}>{t(names[item])}</span>

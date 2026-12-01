@@ -9,7 +9,7 @@
   const word = 'xin chào ';
   let shown = $derived(loop.time < 4);
   let typed = $derived(word.slice(0, Math.min(word.length, Math.floor((loop.time % 4) / .35))));
-  const rows = [['q', 'nh', 'tr', 'r', 't', 'd', 'th', 'kh', '∅', 'p'], ['ng', 's', 'đ', 'f', 'g', 'h', 'ch', 'k', 'l'], ['z', 'x', 'c', 'v', 'b', 'n', 'm']];
+  const rows = [['q', 'nh', 'tr', 'r', 't', 'd', 'th', 'kh', '∅', 'p'], ['ng', 's', 'đ', 'f', 'g', 'h', 'ch', 'k', 'l'], ['z', 'x', '', 'v', 'b', 'n', 'm']];
 </script>
 
 <div class="demo">

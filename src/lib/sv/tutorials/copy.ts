@@ -45,9 +45,9 @@ const copy = {
     zh: '4×8 网格把所有选择放进 32 个固定格子，包括数字行。声调用全名显示：sắc、huyền、hỏi、ngã、nặng。'
   },
   modeSieuviet: {
-    vi: 'kiểu nhập siêu việt chọn theo âm: mỗi âm một lựa chọn, nên "quốc" là k · uô · c · sắc.',
-    en: 'siêu việt input picks by sound: one choice per sound, so "quốc" is k · uô · c · sắc.',
-    zh: 'siêu việt 输入按读音选择：每个音一次选择，所以 “quốc” 是 k · uô · c · sắc。'
+    vi: 'kiểu nhập siêo việt chọn theo âm: mỗi âm một lựa chọn, nên "quốc" là k · uô · c · sắc.',
+    en: 'siêo việt input picks by sound: one choice per sound, so "quốc" is k · uô · c · sắc.',
+    zh: 'siêo việt 输入按读音选择：每个音一次选择，所以 “quốc” 是 k · uô · c · sắc。'
   },
   modeQuocNgu: {
     vi: 'kiểu nhập quốc ngữ chọn theo chữ viết chuẩn: "quốc" là q · uô · c · sắc.',
@@ -55,9 +55,9 @@ const copy = {
     zh: 'quốc ngữ 输入按标准拼写选择：“quốc” 是 q · uô · c · sắc。'
   },
   outputSieuviet: {
-    vi: 'cách viết siêu việt viết đúng những âm bạn chọn: k · uô · c · sắc → kuốc.',
-    en: 'siêu việt output writes the sounds as you chose them: k · uô · c · sắc → kuốc.',
-    zh: 'siêu việt 输出按你选择的读音书写：k · uô · c · sắc → kuốc。'
+    vi: 'cách viết siêo việt viết đúng những âm bạn chọn: k · uô · c · sắc → kuốc.',
+    en: 'siêo việt output writes the sounds as you chose them: k · uô · c · sắc → kuốc.',
+    zh: 'siêo việt 输出按你选择的读音书写：k · uô · c · sắc → kuốc。'
   },
   outputQuocNgu: {
     vi: 'cách viết quốc ngữ đổi mỗi từ đã xong sang chính tả chuẩn: k · uô · c · sắc → quốc. phần chưa xong vẫn hiện theo âm.',
@@ -93,14 +93,24 @@ const copy = {
     zh: '同一个词，两种布局。你选的布局就是你键盘的样子。'
   },
   modeCompare: {
-    vi: 'cùng từ "quốc", hai kiểu nhập: chỉ âm đầu khác nhau.',
-    en: 'the word "quốc" with both kinds of input: only the initial differs.',
-    zh: '同一个词 “quốc”，两种输入方式：只有声母不同。'
+    vi: 'cùng từ "quốc" với mỗi kiểu nhập.',
+    en: 'the word "quốc" with each kind of input.',
+    zh: '同一个词 “quốc”，每种输入方式。'
+  },
+  modeTelex: {
+    vi: 'telex gõ chữ viết tự do: aa → â, aw → ă, ow → ơ, uw → ư, dd → đ, rồi s f r x j cho dấu, z bỏ dấu. "quốc" là quoocs. vẫn viết ra siêo việt hoặc quốc ngữ.',
+    en: 'telex types written letters freely: aa → â, aw → ă, ow → ơ, uw → ư, dd → đ, then s f r x j for tones and z to remove one. "quốc" is quoocs. it still writes siêo việt or quốc ngữ.',
+    zh: 'telex 自由输入书写字母：aa → â，aw → ă，ow → ơ，uw → ư，dd → đ，再用 s f r x j 加声调，z 去掉。“quốc” 是 quoocs。仍可输出 siêo việt 或 quốc ngữ。'
+  },
+  modeVni: {
+    vi: 'VNI dùng số: 6 → â ê ô, 7 → ơ ư, 8 → ă, 9 → đ, 1–5 là sắc huyền hỏi ngã nặng, 0 bỏ dấu. "quốc" là quo61c. vẫn viết ra siêo việt hoặc quốc ngữ.',
+    en: 'VNI uses digits: 6 → â ê ô, 7 → ơ ư, 8 → ă, 9 → đ, 1–5 for sắc huyền hỏi ngã nặng, 0 to remove a tone. "quốc" is quo61c. it still writes siêo việt or quốc ngữ.',
+    zh: 'VNI 用数字：6 → â ê ô，7 → ơ ư，8 → ă，9 → đ，1–5 为 sắc huyền hỏi ngã nặng，0 去掉声调。“quốc” 是 quo61c。仍可输出 siêo việt 或 quốc ngữ。'
   },
   outputCompare: {
-    vi: 'cùng các phím, hai cách viết: siêu việt giữ âm, quốc ngữ đổi sang chính tả chuẩn.',
-    en: 'the same keys, two outputs: siêu việt keeps the sounds, quốc ngữ writes standard spelling.',
-    zh: '同样的按键，两种输出：siêu việt 保留读音，quốc ngữ 写成标准拼写。'
+    vi: 'cùng các phím, hai cách viết: siêo việt giữ âm, quốc ngữ đổi sang chính tả chuẩn.',
+    en: 'the same keys, two outputs: siêo việt keeps the sounds, quốc ngữ writes standard spelling.',
+    zh: '同样的按键，两种输出：siêo việt 保留读音，quốc ngữ 写成标准拼写。'
   },
 
   // Adaptive punctuation.
@@ -139,9 +149,9 @@ const copy = {
 
   // Keyboard list and the left Shift tap.
   listLines: {
-    vi: 'siêu việt quản lý danh sách bàn phím này. chạm shift trái một mình để sang bàn phím tiếp theo; tới cuối danh sách thì quay về đầu.',
-    en: 'siêu việt manages this list of keyboards. tap left shift on its own to move to the next one; after the last it wraps to the first.',
-    zh: 'siêu việt 管理这个键盘列表。单独轻点左 shift 切换到下一个键盘；到最后一个后回到第一个。'
+    vi: 'siêo việt quản lý danh sách bàn phím này. chạm shift trái một mình để sang bàn phím tiếp theo; tới cuối danh sách thì quay về đầu.',
+    en: 'siêo việt manages this list of keyboards. tap left shift on its own to move to the next one; after the last it wraps to the first.',
+    zh: 'siêo việt 管理这个键盘列表。单独轻点左 shift 切换到下一个键盘；到最后一个后回到第一个。'
   },
   nameFlash: {
     vi: 'sau mỗi lần đổi, phím cách hiện tên bàn phím mới trong giây lát.',
