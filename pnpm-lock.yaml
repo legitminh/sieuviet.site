@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@legitminh/keyflow':
-        specifier: file:vendor/legitminh-keyflow-0.18.0.tgz
-        version: file:vendor/legitminh-keyflow-0.18.0.tgz(svelte@5.59.1)
+        specifier: file:vendor/legitminh-keyflow-0.19.0.tgz
+        version: file:vendor/legitminh-keyflow-0.19.0.tgz(svelte@5.59.1)
     devDependencies:
       '@sveltejs/adapter-static':
         specifier: ^3.0.10
@@ -64,9 +64,9 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@legitminh/keyflow@file:vendor/legitminh-keyflow-0.18.0.tgz':
-    resolution: {integrity: sha512-DrHJvUdPXRf6AO5lQDybdj5i0/Kj9vpsftJtRRe+q77U2hcdIpcu4lIF9x3QOgwiMj+OYxPVfiffVvxre6G4TQ==, tarball: file:vendor/legitminh-keyflow-0.18.0.tgz}
-    version: 0.18.0
+  '@legitminh/keyflow@file:vendor/legitminh-keyflow-0.19.0.tgz':
+    resolution: {integrity: sha512-ra6tcBBXHYYbUCNACIRFzNKVXSfQxjh0lKRJBqwdwAVkVhkltXZjMsH4cEprZO3SMfQcMeuLglMj9hFbAA5cVw==, tarball: file:vendor/legitminh-keyflow-0.19.0.tgz}
+    version: 0.19.0
     engines: {node: '>=22'}
     peerDependencies:
       svelte: ^5.56.10
@@ -562,7 +562,7 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@legitminh/keyflow@file:vendor/legitminh-keyflow-0.18.0.tgz(svelte@5.59.1)':
+  '@legitminh/keyflow@file:vendor/legitminh-keyflow-0.19.0.tgz(svelte@5.59.1)':
     dependencies:
       svelte: 5.59.1
 
