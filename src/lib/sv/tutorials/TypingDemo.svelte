@@ -33,6 +33,13 @@
   const keys = new Map<string, HTMLElement>();
 
   const mark = $derived(script.find((step): step is { literal: string } => 'literal' in step)?.literal);
+  /** Each row's indent in key units: none in aligned columns; staggered rows sit like Apple's Telex layout
+   *  (a…l half a key in, z…m after Shift and its gap). VNI's digit row stays at the edge. */
+  const indent = (rowIndex: number, count: number) => {
+    if (view?.arrangement !== 'staggered') return 0;
+    const letter = rowIndex - (count - 3);
+    return letter === 1 ? view.staggered.rowInsets[1] : letter === 2 ? view.staggered.units.shift + view.staggered.sideGap : 0;
+  };
   const tones = new Set(['∅', '´', '`', '̉', '~', '.', 'ngang', 'sắc', 'huyền', 'hỏi', 'ngã', 'nặng']);
   /** The tone marks alone are hard to read; show them on a dotted circle. */
   const label = (key: CoreKey) => key.title === null ? '' : key.title.length === 1 && /\p{M}/u.test(key.title) ? `◌${key.title}`
@@ -140,9 +147,9 @@
   {:else}
     <p class="text" aria-label={tt('typed')}>{text}<u>{marked}</u><span class="caret"></span></p>
     <p class="caption" aria-live="off">{aim?.caption ?? ' '}</p>
-    <div class="board" bind:this={board} data-layout={view.input}>
-      {#each view.rows as row}
-        <div class="row">
+    <div class="board" bind:this={board} data-layout={view.input} data-arrangement={view.arrangement}>
+      {#each view.rows as row, rowIndex}
+        <div class="row keys" style:--indent={indent(rowIndex, view.rows.length)}>
           {#each row as key (key.position)}
             {#if key.code === 56}
               <span class="key shift" use:register={key.position}>⇧</span>
@@ -179,7 +186,9 @@
   .key { flex: 1 1 0; min-width: 0; height: 34px; display: flex; align-items: center; justify-content: center; overflow: hidden; white-space: nowrap;
     border: 1px solid color-mix(in srgb, var(--primary) 45%, transparent); border-radius: 4px; background: var(--background);
     transition: background .12s, color .12s, box-shadow .2s; }
-  .board[data-layout='grid4x8'] .key { font-size: 13px; }
+  /* Letter rows: every key one unit of a 10-unit row, so columns line up (or stagger by --indent units). */
+  .row.keys .key { box-sizing: border-box; --unit: calc((100% - 9 * var(--gap, 4px)) / 10); flex: 0 0 var(--unit); }
+  .row.keys .key:first-child { margin-left: calc(var(--indent, 0) * (var(--unit) + var(--gap, 4px))); }
   .key.tone { font-size: 1.05em; }
   .key.off { opacity: .25; }
   .key.shift { flex-grow: 1.6; opacity: .6; }
@@ -191,5 +200,5 @@
     transition: left .4s cubic-bezier(.3,.7,.2,1), top .4s cubic-bezier(.3,.7,.2,1); }
   @keyframes blink { 50% { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .finger { transition: none; } .caret { animation: none; } }
-  @media (max-width: 430px) { .key { height: 30px; font-size: 12px; } .row, .board { gap: 3px; } }
+  @media (max-width: 430px) { .key { height: 30px; font-size: 12px; } .row, .board { gap: 3px; --gap: 3px; } }
 </style>

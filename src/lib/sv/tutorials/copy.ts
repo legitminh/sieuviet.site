@@ -39,30 +39,20 @@ const copy = {
     en: 'the ascii+ layout keeps every key where a qwerty keyboard has it. the label on a key says what it chooses right now.',
     zh: 'ascii+ 布局让每个键都留在 qwerty 键盘上的位置。键上的标签显示它此刻选择什么。'
   },
-  layoutGrid: {
-    vi: 'bố cục lưới 4×8 xếp mọi lựa chọn vào 32 ô cố định, kể cả hàng số. thanh được viết đầy đủ: sắc, huyền, hỏi, ngã, nặng.',
-    en: 'the 4×8 grid puts every choice in 32 fixed boxes, number row included. tones are spelled out: sắc, huyền, hỏi, ngã, nặng.',
-    zh: '4×8 网格把所有选择放进 32 个固定格子，包括数字行。声调用全名显示：sắc、huyền、hỏi、ngã、nặng。'
-  },
   modeSieuviet: {
-    vi: 'kiểu nhập siêo việt chọn theo âm: mỗi âm một lựa chọn, nên "quốc" là k · uô · c · sắc.',
-    en: 'siêo việt input picks by sound: one choice per sound, so "quốc" is k · uô · c · sắc.',
-    zh: 'siêo việt 输入按读音选择：每个音一次选择，所以 “quốc” 是 k · uô · c · sắc。'
-  },
-  modeQuocNgu: {
-    vi: 'kiểu nhập quốc ngữ chọn theo chữ viết chuẩn: "quốc" là q · uô · c · sắc.',
-    en: 'quốc ngữ input picks by standard spelling: "quốc" is q · uô · c · sắc.',
-    zh: 'quốc ngữ 输入按标准拼写选择：“quốc” 是 q · uô · c · sắc。'
+    vi: 'kiểu nhập siêw việt chọn theo âm: mỗi âm một lựa chọn. "quốc" là c · uô · c; khi viết ra quốc ngữ, dấu cách chọn "quốc" (các phím thanh vẫn viết cuốc, cuộc…).',
+    en: 'siêw việt input picks by sound: one choice per sound. "quốc" is c · uô · c; when writing quốc ngữ, space chooses "quốc" (the tone keys still write cuốc, cuộc…).',
+    zh: 'siêw việt 输入按读音选择：每个音一次选择。“quốc” 是 c · uô · c；输出 quốc ngữ 时，空格选择 “quốc”（声调键仍写出 cuốc、cuộc…）。'
   },
   outputSieuviet: {
-    vi: 'cách viết siêo việt viết đúng những âm bạn chọn: k · uô · c · sắc → kuốc.',
-    en: 'siêo việt output writes the sounds as you chose them: k · uô · c · sắc → kuốc.',
-    zh: 'siêo việt 输出按你选择的读音书写：k · uô · c · sắc → kuốc。'
+    vi: 'cách viết siêw việt viết đúng những âm bạn chọn: c · uô · c · sắc → cuốc, c · ua · ∅ · sắc → cuá, ch · a · w · huyền → chàw.',
+    en: 'siêw việt output writes the sounds as you chose them: c · uô · c · sắc → cuốc, c · ua · ∅ · sắc → cuá, ch · a · w · huyền → chàw.',
+    zh: 'siêw việt 输出按你选择的读音书写：c · uô · c · sắc → cuốc，c · ua · ∅ · sắc → cuá，ch · a · w · huyền → chàw。'
   },
   outputQuocNgu: {
-    vi: 'cách viết quốc ngữ đổi mỗi từ đã xong sang chính tả chuẩn: k · uô · c · sắc → quốc. phần chưa xong vẫn hiện theo âm.',
-    en: 'quốc ngữ output turns each finished word into standard spelling: k · uô · c · sắc → quốc. unfinished text stays phonetic.',
-    zh: 'quốc ngữ 输出把每个完成的词转换为标准拼写：k · uô · c · sắc → quốc。未完成的部分仍按读音显示。'
+    vi: 'cách viết quốc ngữ đổi mỗi từ đã xong sang chính tả chuẩn: c · ua · ∅ · sắc → quá, ch · a · w · huyền → chào. riêng "quốc" là ngoại lệ: sau c · uô · c, dấu cách chọn "quốc". phần chưa xong vẫn hiện theo âm.',
+    en: 'quốc ngữ output turns each finished word into standard spelling: c · ua · ∅ · sắc → quá, ch · a · w · huyền → chào. "quốc" is the exception: after c · uô · c, space chooses "quốc". unfinished text stays phonetic.',
+    zh: 'quốc ngữ 输出把每个完成的词转换为标准拼写：c · ua · ∅ · sắc → quá，ch · a · w · huyền → chào。“quốc” 是例外：在 c · uô · c 之后，空格选择 “quốc”。未完成的部分仍按读音显示。'
   },
   typingDemoCaption: {
     vi: 'bàn phím này gõ "xin chào việt nam", từng phím một, đúng như khi bạn gõ.',
@@ -87,10 +77,15 @@ const copy = {
     en: 'the same word, 中国, both ways.',
     zh: '同一个词“中国”，两种输入方式。'
   },
-  layoutCompare: {
-    vi: 'cùng một từ, hai bố cục. chọn bố cục nào thì bàn phím của bạn trông như vậy.',
-    en: 'the same word on both layouts. the one you pick is how your keyboard looks.',
-    zh: '同一个词，两种布局。你选的布局就是你键盘的样子。'
+  arrangementCompare: {
+    vi: 'cùng các phím, hai cách xếp. chọn cách nào thì bàn phím của bạn trông như vậy; phím nào vẫn gõ như cũ.',
+    en: 'the same keys, two arrangements. the one you pick is how your keyboard looks; every key types the same.',
+    zh: '同样的按键，两种排列。你选的排列就是你键盘的样子；每个键的输入都不变。'
+  },
+  arrangementLines: {
+    vi: 'trên máy tính, bảng phím so le lệch từng hàng như bàn phím thật: hàng a lệch một phần tư phím, hàng z ba phần tư. trên điện thoại, so le là bố cục telex của apple, có quả địa cầu thay cho phím emoji và các trang 123 và #+= của apple.',
+    en: 'on a computer, the staggered guide offsets each row like a real keyboard: the a row a quarter key, the z row three quarters. on phones, staggered is apple\'s telex layout, with the globe in place of the emoji key and apple\'s 123 and #+= pages.',
+    zh: '在电脑上，错列的键盘提示像真实键盘一样逐行错开：a 行错开四分之一键，z 行四分之三键。在手机上，错列就是 apple 的 telex 布局，用地球键代替表情键，并有 apple 的 123 和 #+= 页。'
   },
   modeCompare: {
     vi: 'cùng từ "quốc" với mỗi kiểu nhập.',
@@ -98,19 +93,19 @@ const copy = {
     zh: '同一个词 “quốc”，每种输入方式。'
   },
   modeTelex: {
-    vi: 'telex gõ chữ viết tự do: aa → â, aw → ă, ow → ơ, uw → ư, dd → đ, rồi s f r x j cho dấu, z bỏ dấu. "quốc" là quoocs. vẫn viết ra siêo việt hoặc quốc ngữ.',
-    en: 'telex types written letters freely: aa → â, aw → ă, ow → ơ, uw → ư, dd → đ, then s f r x j for tones and z to remove one. "quốc" is quoocs. it still writes siêo việt or quốc ngữ.',
-    zh: 'telex 自由输入书写字母：aa → â，aw → ă，ow → ơ，uw → ư，dd → đ，再用 s f r x j 加声调，z 去掉。“quốc” 是 quoocs。仍可输出 siêo việt 或 quốc ngữ。'
+    vi: 'telex gõ chữ viết tự do: aa → â, aw → ă, ow → ơ, uw → ư, dd → đ, rồi s f r x j cho dấu, z bỏ dấu. "quốc" là quoocs. vẫn viết ra siêw việt hoặc quốc ngữ.',
+    en: 'telex types written letters freely: aa → â, aw → ă, ow → ơ, uw → ư, dd → đ, then s f r x j for tones and z to remove one. "quốc" is quoocs. it still writes siêw việt or quốc ngữ.',
+    zh: 'telex 自由输入书写字母：aa → â，aw → ă，ow → ơ，uw → ư，dd → đ，再用 s f r x j 加声调，z 去掉。“quốc” 是 quoocs。仍可输出 siêw việt 或 quốc ngữ。'
   },
   modeVni: {
-    vi: 'VNI dùng số: 6 → â ê ô, 7 → ơ ư, 8 → ă, 9 → đ, 1–5 là sắc huyền hỏi ngã nặng, 0 bỏ dấu. "quốc" là quo61c. vẫn viết ra siêo việt hoặc quốc ngữ.',
-    en: 'VNI uses digits: 6 → â ê ô, 7 → ơ ư, 8 → ă, 9 → đ, 1–5 for sắc huyền hỏi ngã nặng, 0 to remove a tone. "quốc" is quo61c. it still writes siêo việt or quốc ngữ.',
-    zh: 'VNI 用数字：6 → â ê ô，7 → ơ ư，8 → ă，9 → đ，1–5 为 sắc huyền hỏi ngã nặng，0 去掉声调。“quốc” 是 quo61c。仍可输出 siêo việt 或 quốc ngữ。'
+    vi: 'VNI dùng số: 6 → â ê ô, 7 → ơ ư, 8 → ă, 9 → đ, 1–5 là sắc huyền hỏi ngã nặng, 0 bỏ dấu. "quốc" là quo61c. vẫn viết ra siêw việt hoặc quốc ngữ.',
+    en: 'VNI uses digits: 6 → â ê ô, 7 → ơ ư, 8 → ă, 9 → đ, 1–5 for sắc huyền hỏi ngã nặng, 0 to remove a tone. "quốc" is quo61c. it still writes siêw việt or quốc ngữ.',
+    zh: 'VNI 用数字：6 → â ê ô，7 → ơ ư，8 → ă，9 → đ，1–5 为 sắc huyền hỏi ngã nặng，0 去掉声调。“quốc” 是 quo61c。仍可输出 siêw việt 或 quốc ngữ。'
   },
   outputCompare: {
-    vi: 'cùng các phím, hai cách viết: siêo việt giữ âm, quốc ngữ đổi sang chính tả chuẩn.',
-    en: 'the same keys, two outputs: siêo việt keeps the sounds, quốc ngữ writes standard spelling.',
-    zh: '同样的按键，两种输出：siêo việt 保留读音，quốc ngữ 写成标准拼写。'
+    vi: 'cùng các phím, hai cách viết: siêw việt giữ âm, quốc ngữ đổi sang chính tả chuẩn.',
+    en: 'the same keys, two outputs: siêw việt keeps the sounds, quốc ngữ writes standard spelling.',
+    zh: '同样的按键，两种输出：siêw việt 保留读音，quốc ngữ 写成标准拼写。'
   },
 
   // Adaptive punctuation.
@@ -149,9 +144,9 @@ const copy = {
 
   // Keyboard list and the switch key (a lone left Shift tap by default).
   listLines: {
-    vi: 'siêo việt quản lý danh sách bàn phím này. trên máy tính, nhấn phím chuyển (mặc định là chạm shift trái một mình) để sang bàn phím tiếp theo; trên màn hình cảm ứng, chạm nút quả địa cầu. tới cuối danh sách thì quay về đầu.',
-    en: 'siêo việt manages this list of keyboards. on a computer, press the switch key (by default, tap left shift on its own) to move to the next one; on a touch screen, tap the globe. after the last it wraps to the first.',
-    zh: 'siêo việt 管理这个键盘列表。在电脑上按切换键（默认为单独轻点左 shift）切换到下一个键盘；在触屏上轻点地球键。到最后一个后回到第一个。'
+    vi: 'siêw việt quản lý danh sách bàn phím này. trên máy tính, nhấn phím chuyển (mặc định là chạm shift trái một mình) để sang bàn phím tiếp theo; trên màn hình cảm ứng, chạm nút quả địa cầu. tới cuối danh sách thì quay về đầu.',
+    en: 'siêw việt manages this list of keyboards. on a computer, press the switch key (by default, tap left shift on its own) to move to the next one; on a touch screen, tap the globe. after the last it wraps to the first.',
+    zh: 'siêw việt 管理这个键盘列表。在电脑上按切换键（默认为单独轻点左 shift）切换到下一个键盘；在触屏上轻点地球键。到最后一个后回到第一个。'
   },
   nameFlash: {
     vi: 'sau mỗi lần đổi, phím cách hiện tên bàn phím mới trong giây lát.',

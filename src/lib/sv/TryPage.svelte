@@ -121,6 +121,11 @@
     <button type="button" class="toggle" onpointerdown={(event) => event.preventDefault()} onclick={toggleSuggestions}>
       {keyboards.active.suggestionsEnabled ? t('suggestionsOn') : t('suggestionsOff')}</button>
     {#if view?.escaping}<span class="escaping" title={t('numberPicksDigit')}>-</span>{/if}
+    {#if view?.spaceChoice && !touch}
+      <!-- A prioritized choice ahead of every suggestion: Space types it ("quốc" after c + uô + c). Touch shows it on the space bar. -->
+      <button type="button" class="space-choice" onpointerdown={(event) => event.preventDefault()}
+        onclick={() => send(TouchAction.space)}>{t('spaceChoice', { word: view.spaceChoice })}</button>
+    {/if}
     {#each suggestions as suggestion, index (index + suggestion)}
       <button type="button" class:first={index === 0} title={index === 0 && view?.language !== 'zh' ? t('acceptSuggestionHelp') : undefined}
         onpointerdown={(event) => event.preventDefault()} onclick={() => send(TouchAction.suggestion, index)}>
@@ -170,6 +175,7 @@
   .suggestions button { flex: 0 0 auto; font: inherit; color: inherit; background: transparent; cursor: pointer; white-space: nowrap;
     border: 1px solid color-mix(in srgb, var(--primary) 25%, transparent); border-radius: 999px; padding: .2rem .65rem; }
   .suggestions button.first { border-color: var(--primary); }
+  .suggestions button.space-choice { border-color: var(--primary); font-weight: 700; }
   .suggestions button.toggle { opacity: .7; }
   .suggestions .escaping { flex: 0 0 auto; font-weight: 700; padding: 0 .35rem; }
   .dock { flex: 0 0 auto; border-top: 1px solid color-mix(in srgb, var(--primary) 25%, transparent);

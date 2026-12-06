@@ -21,6 +21,10 @@ export interface CoreState {
   keyboard: string;
   language: 'vi' | 'en' | 'zh';
   input: string;
+  /** How the keys are arranged: aligned columns (the default) or staggered (Apple's Telex layout on touch). */
+  arrangement: 'ortholinear' | 'staggered';
+  /** What Space chooses now: "quốc" after c + uô + c with quốc ngữ output; "" when nothing. */
+  spaceChoice: string;
   ascii: boolean;
   pending: boolean;
   preview: string;
@@ -33,7 +37,7 @@ export interface CoreState {
   escaping?: boolean;
   uppercase: boolean;
   capsLock: boolean;
-  /** 0 letters, 1 the 123 layer. */
+  /** 0 letters, 1 the 123 layer, 2 the staggered layout's #+= layer. */
   page: number;
   /** The letter layer's comma and period for this keyboard (，。 for Chinese). */
   marks: [string, string];
@@ -42,12 +46,23 @@ export interface CoreState {
   /** The 123 layer: three rows of ten, then the keys after the 123 key. */
   symbolRows: string[];
   symbolBottom: string[];
+  /** The staggered touch layout (StaggeredTouchLayout): letter row insets and key widths in letter-key units,
+   *  and Apple's 123 and #+= layers (each third row sits between the layer key and ⌫). */
+  staggered: {
+    rowInsets: number[];
+    units: Record<'shift' | 'backspace' | 'numbers' | 'symbols' | 'letters' | 'globe' | 'space' | 'enter', number>;
+    sideGap: number;
+    numberRows: string[];
+    symbolRows: string[];
+  };
   /** The short name of the keyboard the globe moves to (ABC, VIỆT, 中). */
   nextKeyboard: string;
-  /** The touch keyboard's letter rows (VNI adds the digit row; the 4×8 grid has its own rows). */
+  /** The touch keyboard's letter rows (VNI adds the digit row). */
   rows: CoreKey[][];
-  /** The computer guide: character keys only, q, a and z in one column, ; below p. */
+  /** The computer guide: character keys only, ; after l (VNI adds the digit row). */
   guide: CoreKey[][];
+  /** Each guide row's offset in key units: all 0 when ortholinear (q, a and z share a column), like a physical keyboard when staggered. */
+  guideOffsets: number[];
   chineseDictionary: boolean;
   englishWords: boolean;
 }
@@ -55,6 +70,7 @@ export interface DocumentSnapshot { before: string; after: string; selected: str
 export interface CoreProfile {
   id: string; name: string; language: string; inputType: string; outputType: string; suggestionsEnabled: boolean; inputMode?: string;
   adaptivePunctuation?: boolean;
+  arrangement?: string;
 }
 
 export const TouchAction = {
@@ -167,7 +183,8 @@ export class SieuvietCore {
     const clean = (value: string) => value.replace(/[\t\n\0]/g, ' ');
     const lines = [[activeID, interfaceLanguage, String(shiftTapSeconds), String(shiftShuffleRange), clean(switchKey)].join('\t'),
       ...profiles.map((profile) => [profile.id, profile.language, profile.inputType, profile.outputType, profile.inputMode ?? 'sieuviet',
-        profile.suggestionsEnabled ? '1' : '0', clean(profile.name), profile.adaptivePunctuation === false ? '0' : '1'].join('\t'))];
+        profile.suggestionsEnabled ? '1' : '0', clean(profile.name), profile.adaptivePunctuation === false ? '0' : '1',
+        profile.arrangement === 'staggered' ? 'staggered' : 'ortholinear'].join('\t'))];
     this.wasm.sv_configure(this.write(lines.join('\n')));
   }
   /** The textbox around the caret, before each event. */

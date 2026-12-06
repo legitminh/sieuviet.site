@@ -3,12 +3,18 @@
   // character, double tap for Caps Lock, hold while typing), the globe and the 123 layer all
   // come from the shared core, as on the iOS keyboard. This view only draws them and reports touches.
   //
-  // Touch screens get the touch layout (every key one unit of a 10-unit row, space two):
+  // Touch screens get the keyboard's arrangement. Ortholinear (every key one unit of a 10-unit row, space two):
   //     q w e r t y u i o p
   //     a s d f g h j k l ⏎
   //     ⇧ z x c v b n m , ⌫
   //     123 🌐 ← → [space] ↓ ↑ [ ]
-  // Computers get the guide: character keys only, q, a and z in one column (no Shift).
+  // Staggered: Apple's Telex keyboard with the globe in place of the emoji key (StaggeredTouchLayout):
+  //     q w e r t y u i o p
+  //      a s d f g h j k l
+  //     ⇧   z x c v b n m   ⌫
+  //     123 🌐 [  space  ] return       (123 and #+= are Apple's own layers)
+  // Computers get the guide: character keys only, q, a and z in one column when ortholinear,
+  // offset row by row like a physical keyboard when staggered (no Shift).
   import { onDestroy } from 'svelte';
   import { TouchAction, type CoreKey, type ShiftedKey } from './core/bridge';
   import { core } from './core/core.svelte';
@@ -27,13 +33,21 @@
   } = $props();
 
   let view = $derived(core.state);
-  let grid = $derived(view?.input === 'grid4x8' && !view.ascii);
-  let symbols = $derived(view?.page === 1);
-  /** The touch letter rows (VNI's digit row first); the 4×8 grid's own rows. */
+  let staggered = $derived(view?.arrangement === 'staggered');
+  /** 0 letters, 1 the 123 layer, 2 the staggered layout's #+= layer. */
+  let page = $derived(view?.page ?? 0);
+  let symbols = $derived(page !== 0);
+  /** The touch letter rows (VNI's digit row first). */
   let letterRows = $derived(view?.rows ?? []);
   /** The z…m row starts with Shift and ends with comma and Backspace; the a…l row ends with Enter. */
   let lastLetterRow = $derived(letterRows.length - 1);
-  let guideColumns = $derived(Math.max(1, ...(view?.guide ?? []).map((row) => row.length)));
+  /** The staggered 123 or #+= layer: two full rows, then the keys between the layer key and ⌫. */
+  let layerRows = $derived(view ? page === 2 ? view.staggered.symbolRows : view.staggered.numberRows : []);
+  /** The guide in quarter-key columns: each row starts at its offset (all 0 when ortholinear). */
+  let guideOffsets = $derived(view?.guide.map((_, index) => view?.guideOffsets?.[index] ?? 0) ?? []);
+  let guideQuarters = $derived(Math.max(4, ...(view?.guide ?? []).map((row, index) => Math.round((guideOffsets[index] + row.length) * 4))));
+  /** What Space chooses now ("quốc"); the space bar shows it. */
+  let spaceChoice = $derived(view?.spaceChoice ?? '');
   // Name the keyboard in the space bar when it appears and after the globe or switch key moves to it, as on iOS.
   let switched = $state<{ text: string } | null>(null);
   let lastKeyboard: string | undefined;
@@ -102,15 +116,18 @@
 
   // The 123 key: tap for the symbol layer (tap again for letters), or press, slide onto a
   // symbol and let go to type it and come straight back to the letters.
+  // The staggered layers: 123 goes to the 123 layer, #+= to the symbols, and ABC (which names the layer it is on) back to the letters.
   let pagePointer = -1;
+  let pageRequested = 1;
   let slideTarget: HTMLElement | null = null;
-  function pageDown(event: PointerEvent) {
+  function pageDown(event: PointerEvent, requested = 1) {
     event.preventDefault();
     if (pull > 0) return;
     (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
     pagePointer = event.pointerId;
+    pageRequested = requested;
     slideTarget = null;
-    send(TouchAction.pageDown, 1);
+    send(TouchAction.pageDown, requested);
   }
   function pageMove(event: PointerEvent) {
     if (event.pointerId !== pagePointer) return;
@@ -127,7 +144,7 @@
     slideTarget = null;
     release();
     if (symbol) send(TouchAction.literal, 0, symbol);
-    send(TouchAction.pageUp, 1);
+    send(TouchAction.pageUp, pageRequested);
   }
 
   // Arrows: one step on touch, then repeats that speed up to a terminal rate (ArrowKeyRepeat in the core).
@@ -281,70 +298,129 @@
     onpointerdown={(event) => event.preventDefault()} onclick={() => send(TouchAction.newline)}><span>⏎</span></button>
 {/snippet}
 
+{#snippet globe()}
+  <button type="button" class="key globe" class:glowing style:--pull={pull}
+    aria-label={`${t('nextKeyboard')}: ${view?.nextKeyboard ?? ''}`}
+    onpointerdown={globeDown} onpointermove={globeMove}
+    onpointerup={(event) => globeUp(event)} onpointercancel={(event) => globeUp(event, true)}>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><ellipse cx="12" cy="12" rx="4" ry="9" />
+      <path d="M3 12h18M4.6 7.5h14.8M4.6 16.5h14.8" /></svg>
+  </button>
+{/snippet}
+
+{#snippet space(span: number)}
+  <MobileSpaceKey onpress={() => send(TouchAction.space)} ondragstart={() => send(TouchAction.cursorStart)}
+    onmove={(steps) => send(TouchAction.cursorMove, steps)} onlines={(lines) => send(TouchAction.cursorLines, lines)}
+    ondragend={() => send(TouchAction.cursorEnd)} pressed={pressed.has('Space')} label={spaceChoice || t('space')} name={switched}
+    choice={spaceChoice} {span} />
+{/snippet}
+
+{#snippet pageKey(label: string, requested: number, name: string)}
+  <button type="button" class="key page" class:pressed={label === '123' && page === 1 && !staggered} aria-label={name}
+    onpointerdown={(event) => pageDown(event, requested)} onpointermove={pageMove} onpointerup={(event) => pageUp(event)}
+    onpointercancel={(event) => pageUp(event, true)}>{label}</button>
+{/snippet}
+
+{#snippet deleteKey()}
+  <MobileDeleteKey ondelete={() => send(TouchAction.backspace)} pressed={pressed.has('Backspace')} label={t('backspace')} />
+{/snippet}
+
 {#snippet bottomRow()}
-  <div class="row bottom" style:--columns={grid && !symbols ? 11 : 10}>
-    <button type="button" class="key page" class:pressed={symbols} aria-label={t('numbersSymbols')}
-      onpointerdown={pageDown} onpointermove={pageMove} onpointerup={(event) => pageUp(event)}
-      onpointercancel={(event) => pageUp(event, true)}>123</button>
+  <div class="row bottom">
+    {@render pageKey('123', 1, t('numbersSymbols'))}
     {#if symbols}
       {#each view?.symbolBottom ?? [] as symbol}
         {@render charKey(`symbol:${symbol}`, symbol, symbol, literal(symbol), pressed.has(symbol), symbol)}
       {/each}
     {:else}
-      <button type="button" class="key globe" class:glowing style:--pull={pull}
-        aria-label={`${t('nextKeyboard')}: ${view?.nextKeyboard ?? ''}`}
-        onpointerdown={globeDown} onpointermove={globeMove}
-        onpointerup={(event) => globeUp(event)} onpointercancel={(event) => globeUp(event, true)}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><ellipse cx="12" cy="12" rx="4" ry="9" />
-          <path d="M3 12h18M4.6 7.5h14.8M4.6 16.5h14.8" /></svg>
-      </button>
+      {@render globe()}
       {@render arrow('ArrowLeft', '←', t('cursorLeft'), TouchAction.arrow, -1)}
       {@render arrow('ArrowRight', '→', t('cursorRight'), TouchAction.arrow, 1)}
-      <MobileSpaceKey onpress={() => send(TouchAction.space)} ondragstart={() => send(TouchAction.cursorStart)}
-        onmove={(steps) => send(TouchAction.cursorMove, steps)} onlines={(lines) => send(TouchAction.cursorLines, lines)}
-        ondragend={() => send(TouchAction.cursorEnd)} pressed={pressed.has('Space')} label={t('space')} name={switched} />
+      {@render space(2)}
       {@render arrow('ArrowDown', '↓', t('cursorDown'), TouchAction.arrowLines, 1)}
       {@render arrow('ArrowUp', '↑', t('cursorUp'), TouchAction.arrowLines, -1)}
-      {#if grid}
-        <!-- The 4×8 grid has no comma row: Backspace and Enter end its bottom row instead of the brackets. -->
-        <MobileDeleteKey ondelete={() => send(TouchAction.backspace)} pressed={pressed.has('Backspace')} label={t('backspace')} />
-        {@render enter()}
-      {:else}
-        {@render charKey('bracketLeft', view?.touchText.bracketLeft ?? '[', view?.touchText.bracketLeft ?? '[', shifted('bracketLeft'), pressed.has('['))}
-        {@render charKey('bracketRight', view?.touchText.bracketRight ?? ']', view?.touchText.bracketRight ?? ']', shifted('bracketRight'), pressed.has(']'))}
-      {/if}
+      {@render charKey('bracketLeft', view?.touchText.bracketLeft ?? '[', view?.touchText.bracketLeft ?? '[', shifted('bracketLeft'), pressed.has('['))}
+      {@render charKey('bracketRight', view?.touchText.bracketRight ?? ']', view?.touchText.bracketRight ?? ']', shifted('bracketRight'), pressed.has(']'))}
     {/if}
+  </div>
+{/snippet}
+
+<!-- Staggered rows (Apple's Telex keyboard). Widths come from the core in letter-key units. -->
+{#snippet staggeredSides(left: import('svelte').Snippet, keys: import('svelte').Snippet, count: number, slot: number, gap: number)}
+  <!-- Each side takes `slot` keys (plus a share of the row gaps, so the letters line up with the rows above): the side key,
+       then `gap` keys of space before the keys between. Letters: Shift and ⌫ 1.25 + a 0.25 gap; 123/#+= layers: 1.5, no gap. -->
+  <div class="row sides" style:--count={count} style:--slot={slot} style:--side-gap="{(100 * gap) / slot}%">
+    <div class="side left">{@render left()}</div>
+    {@render keys()}
+    <div class="side right">{@render deleteKey()}</div>
+  </div>
+{/snippet}
+
+{#snippet staggeredBottom()}
+  {@const units = view!.staggered.units}
+  <div class="row bottom" style:grid-template-columns="{units.numbers}fr {units.globe}fr {units.space}fr {units.enter}fr">
+    {#if page === 0}{@render pageKey('123', 1, t('numbersSymbols'))}
+    {:else}{@render pageKey('ABC', page, 'ABC')}{/if}
+    {@render globe()}
+    {@render space(1)}
+    <button type="button" class="key enter" class:pressed={pressed.has('Enter')} aria-label={t('return')}
+      onpointerdown={(event) => event.preventDefault()} onclick={() => send(TouchAction.newline)}><span>{t('return')}</span></button>
   </div>
 {/snippet}
 
 {#if view}
   {#if computer}
-    <!-- The computer guide: character keys only, in aligned columns (q, a and z share one). -->
-    <section class="touch-keyboard guide" aria-label={t('keyboardsHeading')} style:--columns={guideColumns}
-      data-layout={grid ? 'grid4x8' : view.language === 'vi' ? 'ascii+' : view.language}>
-      {#each view.guide as row}
+    <!-- The computer guide: character keys only, in aligned columns (q, a and z share one), or offset
+         like a physical keyboard when staggered. Columns are quarter keys so rows can start between keys. -->
+    <section class="touch-keyboard guide" aria-label={t('keyboardsHeading')} style:--columns={guideQuarters}
+      data-layout={view.language === 'vi' ? 'ascii+' : view.language} data-arrangement={view.arrangement}>
+      {#each view.guide as row, rowIndex}
         <div class="row">
-          {#each row as key}
-            {#if key.code === 56}<span class="spacer"></span>{:else}{@render coreKey(key)}{/if}
+          {#each row as key, index}
+            <span class="cell" style:grid-column="{Math.round((guideOffsets[rowIndex] + index) * 4) + 1} / span 4">{@render coreKey(key)}</span>
           {/each}
         </div>
       {/each}
     </section>
   {:else}
     <section class="touch-keyboard" aria-label={t('keyboardsHeading')} bind:this={board}
-      data-layout={grid ? 'grid4x8' : view.language === 'vi' ? 'ascii+' : view.language}>
-      {#if symbols}
+      data-layout={view.language === 'vi' ? 'ascii+' : view.language} data-arrangement={view.arrangement}>
+      {#if staggered}
+        {#if page === 0}
+          {#each letterRows as row, rowIndex}
+            {@const letter = rowIndex - (letterRows.length - 3)}
+            {#if letter === 2}
+              {#snippet letters()}{#each row as key}{@render coreKey(key)}{/each}{/snippet}
+              {@render staggeredSides(shiftKey, letters, row.length, view.staggered.units.shift + view.staggered.sideGap, view.staggered.sideGap)}
+            {:else}
+              <div class="row" class:inset={letter === 1} style:--inset={letter === 1 ? view.staggered.rowInsets[1] : 0}
+                style:--columns={row.length}>
+                {#each row as key}{@render coreKey(key)}{/each}
+              </div>
+            {/if}
+          {/each}
+        {:else}
+          {#each layerRows.slice(0, 2) as row}
+            <div class="row">
+              {#each [...row] as symbol}
+                {@render charKey(`symbol:${symbol}`, symbol, symbol, literal(symbol), pressed.has(symbol), symbol)}
+              {/each}
+            </div>
+          {/each}
+          {#snippet layerKey()}{#if page === 2}{@render pageKey('123', 1, t('numbersSymbols'))}{:else}{@render pageKey('#+=', 2, t('numbersSymbols'))}{/if}{/snippet}
+          {#snippet marks()}{#each [...(layerRows[2] ?? '')] as symbol}
+            {@render charKey(`symbol:${symbol}`, symbol, symbol, literal(symbol), pressed.has(symbol), symbol)}
+          {/each}{/snippet}
+          <!-- Apple's layers: #+= (or 123) and ⌫ 1.5 keys each around five 1.4-key marks, filling the 10-key row. -->
+          {@render staggeredSides(layerKey, marks, [...(layerRows[2] ?? '')].length, (10 - 1.4 * [...(layerRows[2] ?? '')].length) / 2, 0)}
+        {/if}
+        {@render staggeredBottom()}
+      {:else if symbols}
         {#each view.symbolRows as row}
           <div class="row">
             {#each [...row] as symbol}
               {@render charKey(`symbol:${symbol}`, symbol, symbol, literal(symbol), pressed.has(symbol), symbol)}
             {/each}
-          </div>
-        {/each}
-      {:else if grid}
-        {#each letterRows as row}
-          <div class="row" style:--columns={row.length}>
-            {#each row as key}{#if key.code === 56}{@render shiftKey()}{:else}{@render coreKey(key)}{/if}{/each}
           </div>
         {/each}
       {:else}
@@ -355,12 +431,12 @@
             {#if rowIndex === lastLetterRow - 1}{@render enter()}{/if}
             {#if rowIndex === lastLetterRow}
               {@render charKey('comma', view.touchText.comma, t('comma'), shifted('comma'), pressed.has(','))}
-              <MobileDeleteKey ondelete={() => send(TouchAction.backspace)} pressed={pressed.has('Backspace')} label={t('backspace')} />
+              {@render deleteKey()}
             {/if}
           </div>
         {/each}
       {/if}
-      {@render bottomRow()}
+      {#if !staggered}{@render bottomRow()}{/if}
       {#if preview}
         <!-- The pressed key, enlarged beside itself (left of keys in the right half, right of the others). -->
         <span class="key preview" aria-hidden="true" style:left="{preview.left}px" style:top="{preview.top}px"
@@ -392,7 +468,21 @@
     --keyboard-key-height: 42px;
   }
   /* Every key is one unit of a 10-unit row; space spans two. Rows that end early leave the rest empty. */
-  .row { display: grid; grid-template-columns: repeat(var(--columns, 10), minmax(0, 1fr)); gap: 5px; min-height: 42px; }
+  .row { --gap: 5px; display: grid; grid-template-columns: repeat(var(--columns, 10), minmax(0, 1fr)); gap: var(--gap); min-height: 42px; }
+  /* Staggered: a…l sits half a key in from each side, so its keys stay one unit wide. */
+  .row.inset { padding-inline: calc(var(--inset) * ((100% - 9 * var(--gap)) / 10 + var(--gap))); }
+  /* Staggered: the side slots take --slot keys each (with their share of the gaps), the keys between share the rest. */
+  .row.sides { --side: calc(var(--slot) * (100% - 9 * var(--gap)) / 10 + (var(--slot) - 1) * var(--gap));
+    grid-template-columns: var(--side) repeat(var(--count), minmax(0, 1fr)) var(--side); }
+  .side { display: flex; min-width: 0; box-sizing: border-box; }
+  .side > :global(*) { flex: 1 1 0; min-width: 0; }
+  .side.left { padding-right: var(--side-gap); }
+  .side.right { padding-left: var(--side-gap); }
+  .enter span { font-size: 14px; }
+  /* The guide: quarter-key columns with no gap of their own; each key keeps a small margin instead. */
+  .guide .row { gap: 5px 0; }
+  .guide .cell { display: flex; min-width: 0; padding: 0 2.5px; }
+  .guide .cell > :global(.key) { flex: 1 1 0; }
   .key {
     min-width: 0; min-height: var(--keyboard-key-height); padding: .15rem; touch-action: none;
     border: 1px solid color-mix(in srgb, var(--primary) 55%, transparent); border-radius: 4px;
@@ -406,10 +496,9 @@
   .key.pressed, .key:not(:disabled):active { background: var(--primary); color: var(--background); }
   .shift, .arrow { font-size: 15px; }
   .page { font-size: 12px; }
-  .spacer { min-height: var(--keyboard-key-height); }
   .globe svg { width: 20px; height: 20px; display: block; margin: auto; fill: none; stroke: currentColor; stroke-width: 1.5; }
   @media (min-width: 601px) { .touch-keyboard { --keyboard-key-height: 36px; } .row { min-height: 36px; } }
-  @media (max-width: 430px) { .touch-keyboard { font-size: 16px; gap: 4px; padding: 4px 3px; } .row { gap: 4px; } .page { font-size: 11px; } }
+  @media (max-width: 430px) { .touch-keyboard { font-size: 16px; gap: 4px; padding: 4px 3px; } .row { --gap: 4px; } .page { font-size: 11px; } }
   /* The pressed-key preview: an enlarged copy of the key, beside it, over the keyboard. */
   .preview {
     position: absolute; z-index: 1; display: flex; align-items: center; justify-content: center; pointer-events: none;

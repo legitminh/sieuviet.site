@@ -4,12 +4,15 @@ import { t, ui, type Language } from './copy.svelte';
 import { defaultSwitchKey, parseSwitchKey } from './switch-key';
 
 export type KeyboardLanguage = 'vi' | 'en' | 'zh';
-export type InputType = 'ascii+' | 'grid4x8' | 'qwerty' | 'Pinyin' | 'Microsoft Shuangpin';
+export type InputType = 'ascii+' | 'qwerty' | 'Pinyin' | 'Microsoft Shuangpin';
 export type OutputType = 'sieuviet' | 'quốc ngữ' | 'literal' | 'Simplified Chinese';
-/** What the keys spell: siêo việt's own choices or quốc ngữ's. Vietnamese keyboards only. */
-export type InputMode = 'sieuviet' | 'quốc ngữ' | 'telex' | 'VNI';
-/** Telex and VNI type written letters, so they need a full keyboard, not the 4×8 grid. */
-export const typedModes: InputMode[] = ['telex', 'VNI'];
+/** How the keys are typed: siêw việt's sound choices, Telex or VNI. Vietnamese keyboards only.
+ *  Stored quốc ngữ input (no longer offered) reads as siêw việt, as KeyboardProfile.normalize does. */
+export type InputMode = 'sieuviet' | 'telex' | 'VNI';
+/** How the keys are arranged: aligned columns (the default) or staggered like a regular keyboard
+ *  (Apple's Telex layout on touch screens). Every keyboard has one. */
+export type Arrangement = 'ortholinear' | 'staggered';
+export const arrangements: Arrangement[] = ['ortholinear', 'staggered'];
 
 export interface KeyboardProfile {
   id: string;
@@ -18,6 +21,7 @@ export interface KeyboardProfile {
   inputType: InputType;
   inputMode: InputMode;
   outputType: OutputType;
+  arrangement: Arrangement;
   showVirtualKeyboard: boolean;
   /** Completion suggestions for this keyboard; Tab or a tap accepts one, Space never does. */
   suggestionsEnabled: boolean;
@@ -42,7 +46,7 @@ export interface KeyboardState {
 
 /** Each keyboard language allows its own input layouts and outputs; the first is the default. */
 export const paradigms: Record<KeyboardLanguage, { inputs: InputType[]; modes: InputMode[]; outputs: OutputType[] }> = {
-  vi: { inputs: ['ascii+', 'grid4x8'], modes: ['sieuviet', 'quốc ngữ', 'telex', 'VNI'], outputs: ['sieuviet', 'quốc ngữ'] },
+  vi: { inputs: ['ascii+'], modes: ['sieuviet', 'telex', 'VNI'], outputs: ['sieuviet', 'quốc ngữ'] },
   en: { inputs: ['qwerty'], modes: ['sieuviet'], outputs: ['literal'] },
   zh: { inputs: ['Pinyin', 'Microsoft Shuangpin'], modes: ['sieuviet'], outputs: ['Simplified Chinese'] }
 };
@@ -80,14 +84,18 @@ export const dragSelectionPlatforms = ['web', 'ios'];
 export const pickerPlatforms = ['web', 'macos'];
 
 interface NativeBridge { postMessage(message: unknown): void }
+/** Whether the operating system can type with siêw việt yet (the Mac app reports it). */
+export interface SetupStatus { enabled: boolean; selected: boolean }
 declare global {
   interface Window {
     /** Injected by the native app before the page loads. */
-    __SIEUVIET_NATIVE__?: { platform: 'macos' | 'ios' | 'android' | 'windows' | 'linux'; state?: Partial<KeyboardState> };
+    __SIEUVIET_NATIVE__?: { platform: 'macos' | 'ios' | 'android' | 'windows' | 'linux'; state?: Partial<KeyboardState>; setup?: SetupStatus };
     webkit?: { messageHandlers?: { sieuviet?: NativeBridge } };
     sieuvietAndroid?: { postMessage(json: string): void; getState(): string; platform(): string };
     /** Called by the native app when its settings change elsewhere (for example a Shift tap). */
     sieuvietReceive?: (state: Partial<KeyboardState>) => void;
+    /** Called by the Mac app when the input source's setup status changes. */
+    sieuvietSetup?: (status: SetupStatus) => void;
   }
 }
 
@@ -105,7 +113,7 @@ function uuid() {
 
 export function makeProfile(language: KeyboardLanguage, name: string): KeyboardProfile {
   return { id: uuid(), name, language, inputType: paradigms[language].inputs[0], inputMode: paradigms[language].modes[0],
-    outputType: paradigms[language].outputs[0], showVirtualKeyboard: true, suggestionsEnabled: true, adaptivePunctuation: true };
+    outputType: paradigms[language].outputs[0], arrangement: 'ortholinear', showVirtualKeyboard: true, suggestionsEnabled: true, adaptivePunctuation: true };
 }
 function defaults(): KeyboardState {
   const vietnamese = makeProfile('vi', 'Default keyboard');
@@ -114,21 +122,21 @@ function defaults(): KeyboardState {
     keyboardDragSelection: true, shiftPicker: true };
 }
 /** Repair any saved or native state into an allowed combination. */
-/** The input modes a layout can type. */
-export function modesFor(language: KeyboardLanguage, inputType: InputType) {
-  return paradigms[language].modes.filter((mode) => inputType !== 'grid4x8' || !typedModes.includes(mode));
-}
 function normalize(value: Partial<KeyboardState> | null | undefined, base = defaults()): KeyboardState {
   const profiles = (value?.profiles ?? base.profiles).filter((profile) => profile && profile.id).map((profile) => {
     const language: KeyboardLanguage = profile.language === 'en' || profile.language === 'zh' ? profile.language : 'vi';
     const allowed = paradigms[language];
+    // The 4×8 grid was removed: a stored grid keyboard becomes ascii+ with the staggered arrangement.
+    const wasGrid = (profile.inputType as string) === 'grid4x8';
+    const arrangement: Arrangement = arrangements.includes(profile.arrangement) ? profile.arrangement : wasGrid ? 'staggered' : 'ortholinear';
     // Keep fields this UI does not edit (for example a native custom ASCII+ keymap), so saving never drops them.
     return {
       ...profile,
       id: String(profile.id), name: String(profile.name ?? ''), language,
       inputType: allowed.inputs.includes(profile.inputType) ? profile.inputType : allowed.inputs[0],
-      inputMode: modesFor(language, profile.inputType).includes(profile.inputMode) ? profile.inputMode : allowed.modes[0],
+      inputMode: allowed.modes.includes(profile.inputMode) ? profile.inputMode : allowed.modes[0],
       outputType: allowed.outputs.includes(profile.outputType) ? profile.outputType : allowed.outputs[0],
+      arrangement,
       showVirtualKeyboard: profile.showVirtualKeyboard !== false,
       suggestionsEnabled: profile.suggestionsEnabled !== false,
       adaptivePunctuation: profile.adaptivePunctuation !== false
@@ -152,6 +160,8 @@ function normalize(value: Partial<KeyboardState> | null | undefined, base = defa
 class KeyboardStore {
   state = $state<KeyboardState>(defaults());
   platform = $state<'web' | 'macos' | 'ios' | 'android' | 'windows' | 'linux'>('web');
+  /** Set only by hosts that report it; null elsewhere. */
+  setup = $state<SetupStatus | null>(null);
   active = $derived(this.state.profiles.find((profile) => profile.id === this.state.activeID) ?? this.state.profiles[0]);
   /** Keyboard languages this host can type. */
   languages = $derived<KeyboardLanguage[]>(chinesePlatforms.includes(this.platform) || this.state.profiles.some((profile) => profile.language === 'zh')
@@ -165,6 +175,8 @@ class KeyboardStore {
     if (native) {
       this.platform = native.platform;
       this.state = normalize(native.state);
+      this.setup = native.setup ?? null;
+      window.sieuvietSetup = (status) => { this.setup = status; };
       window.sieuvietReceive = (state) => { this.state = normalize({ ...this.state, ...state }); ui.language = this.state.interfaceLanguage; };
     } else {
       let saved: Partial<KeyboardState> | null = null;
@@ -182,6 +194,10 @@ class KeyboardStore {
     if (window.webkit?.messageHandlers?.sieuviet) window.webkit.messageHandlers.sieuviet.postMessage(message);
     else if (window.sieuvietAndroid) window.sieuvietAndroid.postMessage(JSON.stringify(message));
     else try { localStorage.setItem(storageKey, JSON.stringify(snapshot)); } catch { /* private mode: keep in memory */ }
+  }
+  /** Ask the native host to do something only it can (open System Settings, select the input source). */
+  action(name: 'openKeyboardSettings' | 'selectInputSource') {
+    window.webkit?.messageHandlers?.sieuviet?.postMessage({ type: 'action', action: name });
   }
   displayName(profile: KeyboardProfile) {
     if (profile.name === 'Default keyboard') return t('defaultKeyboard');
@@ -238,7 +254,8 @@ class KeyboardStore {
     Object.assign(profile, change);
     const allowed = paradigms[profile.language];
     if (!allowed.inputs.includes(profile.inputType)) profile.inputType = allowed.inputs[0];
-    if (!modesFor(profile.language, profile.inputType).includes(profile.inputMode)) profile.inputMode = allowed.modes[0];
+    if (!allowed.modes.includes(profile.inputMode)) profile.inputMode = allowed.modes[0];
+    if (!arrangements.includes(profile.arrangement)) profile.arrangement = 'ortholinear';
     if (!allowed.outputs.includes(profile.outputType)) profile.outputType = allowed.outputs[0];
     this.save();
   }

@@ -9,6 +9,7 @@ export interface DemoKeyboard {
   inputMode: string;
   outputType: string;
   adaptivePunctuation?: boolean;
+  arrangement?: string;
 }
 /** One step: press the key labelled with one of `pick`, or the space bar, or a literal mark. */
 export type DemoStep = { pick: string[] } | { space: true } | { literal: string };
@@ -38,7 +39,8 @@ export class DemoSession {
   }
   configure(keyboard: DemoKeyboard) {
     this.core.configure([{ id: demoID, name: 'demo', language: 'vi', inputType: keyboard.inputType, outputType: keyboard.outputType,
-      inputMode: keyboard.inputMode, suggestionsEnabled: false, adaptivePunctuation: keyboard.adaptivePunctuation !== false }], demoID, 'en', 0.2);
+      inputMode: keyboard.inputMode, suggestionsEnabled: false, adaptivePunctuation: keyboard.adaptivePunctuation !== false,
+      arrangement: keyboard.arrangement }], demoID, 'en', 0.2);
     this.reset();
   }
   reset() {

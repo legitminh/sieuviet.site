@@ -1,8 +1,8 @@
 <script lang="ts">
   // Keyboard management, matching the Mac settings window: the list the switch key (or the globe)
-  // moves through, each keyboard's language, input and output, the switch key and its tap limit.
+  // moves through, each keyboard's language, input, arrangement and output, the switch key and its tap limit.
   import { Button, LineText, NumberBox, SubKeyframe, type SubKeyframeItem } from '@legitminh/keyflow';
-  import { keyboards, paradigms, modesFor, defaultShiftTapSeconds, dragSelectionPlatforms, pickerPlatforms, shiftTapRange, defaultShiftShuffleRange, shiftShuffleLimits, type InputMode, type InputType, type KeyboardLanguage, type OutputType } from './keyboards.svelte';
+  import { keyboards, paradigms, arrangements, defaultShiftTapSeconds, dragSelectionPlatforms, pickerPlatforms, shiftTapRange, defaultShiftShuffleRange, shiftShuffleLimits, type Arrangement, type InputMode, type InputType, type KeyboardLanguage, type OutputType } from './keyboards.svelte';
   import { t, ui } from './copy.svelte';
   import Tutorial from './tutorials/Tutorial.svelte';
   import TypingDemo from './tutorials/TypingDemo.svelte';
@@ -21,11 +21,12 @@
   import { tt } from './tutorials/copy';
 
   const languageName = (language: KeyboardLanguage) => t(language === 'vi' ? 'vietnamese' : language === 'en' ? 'english' : 'keyboardLanguage.chinese');
-  const outputName = (output: OutputType) => output === 'literal' ? t('literalOutput') : output === 'sieuviet' ? 'siêo việt'
+  const outputName = (output: OutputType) => output === 'literal' ? t('literalOutput') : output === 'sieuviet' ? 'siêw việt'
     : output === 'Simplified Chinese' ? t('simplifiedChinese') : output;
   /** Chinese inputs are named for what they are: standard pinyin or shuangpin. */
   const inputName = (input: InputType) => input === 'Pinyin' ? t('pinyinInput') : input === 'Microsoft Shuangpin' ? t('shuangpinInput') : input;
-  const modeName = (mode: InputMode) => mode === 'sieuviet' ? 'siêo việt' : mode === 'telex' ? 'Telex' : mode;
+  const modeName = (mode: InputMode) => mode === 'sieuviet' ? 'siêw việt' : mode === 'telex' ? 'Telex' : mode;
+  const arrangementName = (arrangement: Arrangement) => t(arrangement === 'staggered' ? 'arrangement.staggered' : 'arrangement.ortholinear');
   /** Layout, input and output are menus too, so each can grow to any number of options. */
   const choiceItems = <T extends string>(options: readonly T[], current: T, name: (value: T) => string,
     choose: (value: T) => void): SubKeyframeItem[] => options.map((value) => ({
@@ -39,9 +40,8 @@
   /** The field's label already names the setting; its button only says on or off. */
   const onOff = (value: boolean) => value ? `✓ ${t('on')}` : `○ ${t('off')}`;
   /** The Vietnamese typing tutorial says how this keyboard's layout, input and output behave. */
-  const typingLines = (profile: { inputType: string; inputMode: string; outputType: string }) => [tt('typingFlow'),
-    tt(profile.inputType === 'grid4x8' ? 'layoutGrid' : 'layoutAscii'),
-    tt(profile.inputMode === 'quốc ngữ' ? 'modeQuocNgu' : profile.inputMode === 'telex' ? 'modeTelex' : profile.inputMode === 'VNI' ? 'modeVni' : 'modeSieuviet'),
+  const typingLines = (profile: { inputMode: string; outputType: string }) => [tt('typingFlow'), tt('layoutAscii'),
+    tt(profile.inputMode === 'telex' ? 'modeTelex' : profile.inputMode === 'VNI' ? 'modeVni' : 'modeSieuviet'),
     tt(profile.outputType === 'quốc ngữ' ? 'outputQuocNgu' : 'outputSieuviet'), tt('typingEmpty')];
   let names = $derived(keyboards.state.profiles.map((profile) => keyboards.displayName(profile)));
   /** Pickers and the space bar name keyboards by language ("tiếng anh 2"); the demos do too. */
@@ -107,15 +107,6 @@
                     {/each}
                   </div>{/snippet}
               </Tutorial>
-            {:else}
-              <Tutorial name={t('inputLabel')} lines={[tt('layoutAscii'), tt('layoutGrid')]}>
-                {#snippet demo()}<p class="tutorial-note">{tt('layoutCompare')}</p>
-                  <div class="tutorial-compare">
-                    {#each paradigms[profile.language].inputs as inputType}
-                      <TypingDemo title={inputType} keyboard={{ ...profile, inputType }} script={quoc(profile.inputMode)} />
-                    {/each}
-                  </div>{/snippet}
-              </Tutorial>
             {/if}
             <span class="label">{t('inputLabel')}</span>
             <SubKeyframe label={t('inputProfile', { name })} backLabel={t('back')} presentation="overlay" class="choice-menu"
@@ -126,21 +117,39 @@
         {/if}
         {#if paradigms[profile.language].modes.length > 1}
           <div class="field" role="group" aria-label={t('inputModeProfile', { name })}>
-            <Tutorial name={t('inputModeLabel')} lines={[tt('modeSieuviet'), tt('modeQuocNgu'), tt('modeTelex'), tt('modeVni')]}>
+            <Tutorial name={t('inputModeLabel')} lines={[tt('modeSieuviet'), tt('modeTelex'), tt('modeVni')]}>
               {#snippet demo()}<p class="tutorial-note">{tt('modeCompare')}</p>
                 <div class="tutorial-compare">
-                  {#each modesFor(profile.language, profile.inputType) as inputMode}
-                    <TypingDemo title={modeName(inputMode)} keyboard={{ ...profile, inputMode, outputType: 'quốc ngữ' }} script={quoc(inputMode)} />
+                  {#each paradigms[profile.language].modes as inputMode}
+                    <TypingDemo title={modeName(inputMode)} keyboard={{ ...profile, inputMode, outputType: 'quốc ngữ' }} script={quoc(inputMode, 'quốc ngữ')} />
                   {/each}
                 </div>{/snippet}
             </Tutorial>
             <span class="label">{t('inputModeLabel')}</span>
             <SubKeyframe label={t('inputModeProfile', { name })} backLabel={t('back')} presentation="overlay" class="choice-menu"
-              items={choiceItems(modesFor(profile.language, profile.inputType), profile.inputMode, modeName, (inputMode) => keyboards.update(profile.id, { inputMode }))}>
+              items={choiceItems(paradigms[profile.language].modes, profile.inputMode, modeName, (inputMode) => keyboards.update(profile.id, { inputMode }))}>
               {#snippet triggerContent()}<span class="chosen">{modeName(profile.inputMode)}</span> ▾{/snippet}
             </SubKeyframe>
           </div>
         {/if}
+        <!-- Every keyboard: keys in straight columns, or staggered like a regular keyboard (Apple's Telex layout on phones). -->
+        <div class="field" role="group" aria-label={t('arrangementProfile', { name })}>
+          <Tutorial name={t('arrangementLabel')} lines={[t('arrangementHelp'), tt('arrangementLines')]}>
+            {#snippet demo()}<p class="tutorial-note">{tt('arrangementCompare')}</p>
+              <div class="tutorial-compare">
+                {#each arrangements as arrangement}
+                  <TypingDemo title={arrangementName(arrangement)} keyboard={{ ...profile, inputType: 'ascii+',
+                    inputMode: profile.language === 'vi' ? profile.inputMode : 'sieuviet', outputType: profile.language === 'vi' ? profile.outputType : 'sieuviet', arrangement }}
+                    script={greeting(profile.language === 'vi' ? profile.inputMode : 'sieuviet')} />
+                {/each}
+              </div>{/snippet}
+          </Tutorial>
+          <span class="label">{t('arrangementLabel')}</span>
+          <SubKeyframe label={t('arrangementProfile', { name })} backLabel={t('back')} presentation="overlay" class="choice-menu"
+            items={choiceItems(arrangements, profile.arrangement, arrangementName, (arrangement) => keyboards.update(profile.id, { arrangement }))}>
+            {#snippet triggerContent()}<span class="chosen">{arrangementName(profile.arrangement)}</span> ▾{/snippet}
+          </SubKeyframe>
+        </div>
         {#if paradigms[profile.language].outputs.length > 1}
           <div class="field" role="group" aria-label={t('outputProfile', { name })}>
             {#if profile.language === 'vi'}
@@ -148,7 +157,7 @@
                 {#snippet demo()}<p class="tutorial-note">{tt('outputCompare')}</p>
                   <div class="tutorial-compare">
                     {#each paradigms[profile.language].outputs as outputType}
-                      <TypingDemo title={outputName(outputType)} keyboard={{ ...profile, inputMode: 'sieuviet', outputType }} script={quoc('sieuviet')} />
+                      <TypingDemo title={outputName(outputType)} keyboard={{ ...profile, inputMode: 'sieuviet', outputType }} script={quoc('sieuviet', outputType)} />
                     {/each}
                   </div>{/snippet}
               </Tutorial>
@@ -200,7 +209,6 @@
                 <LineText><p>{t('numberPicksHelp')}</p></LineText>
                 <LineText><p>{t('numberPicksDigit')}</p></LineText>
                 <LineText><p>{t('numberPicksMinus')}</p></LineText>
-                <LineText><p class="muted">{t('numberPicksGrid')}</p></LineText>
               {/snippet}
             </SubKeyframe>
           {/if}
