@@ -1,6 +1,6 @@
 <script lang="ts">
-  // Keyboard management, matching the Mac settings window: the list switched
-  // by a Shift tap, each keyboard's language, input and output, and the tap limit.
+  // Keyboard management, matching the Mac settings window: the list the switch key (or the globe)
+  // moves through, each keyboard's language, input and output, the switch key and its tap limit.
   import { Button, LineText, NumberBox, SubKeyframe, type SubKeyframeItem } from '@legitminh/keyflow';
   import { keyboards, paradigms, modesFor, defaultShiftTapSeconds, dragSelectionPlatforms, pickerPlatforms, shiftTapRange, defaultShiftShuffleRange, shiftShuffleLimits, type InputMode, type InputType, type KeyboardLanguage, type OutputType } from './keyboards.svelte';
   import { t, ui } from './copy.svelte';
@@ -15,6 +15,8 @@
   import DoubleShiftDemo from './tutorials/DoubleShiftDemo.svelte';
   import SpaceCursorDemo from './tutorials/SpaceCursorDemo.svelte';
   import PinyinDemo from './tutorials/PinyinDemo.svelte';
+  import SwitchKeyField from './SwitchKeyField.svelte';
+  import { isMacLike, modifierOnly, switchKeyShort } from './switch-key';
   import { greeting, quoc, tired } from './tutorials/scripts';
   import { tt } from './tutorials/copy';
 
@@ -48,6 +50,12 @@
   let activeIndex = $derived(Math.max(0, keyboards.state.profiles.findIndex((profile) => profile.id === keyboards.state.activeID)));
   let seconds = $state(keyboards.state.shiftTapSeconds);
   $effect(() => { seconds = keyboards.state.shiftTapSeconds; });
+  /** The switch key as a key cap in the demos ("⇧" by default), and whether it switches on a tap. */
+  let switchCap = $derived(switchKeyShort(keyboards.state.switchKey, isMacLike(keyboards.platform)));
+  let switchTaps = $derived(modifierOnly(keyboards.state.switchKey));
+  /** Phones and tablets switch with the globe; only computers have a switch key. */
+  const coarse = typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches;
+  let computer = $derived(!['ios', 'android'].includes(keyboards.platform) && !(keyboards.platform === 'web' && coarse));
   let shuffleRange = $state(keyboards.state.shiftShuffleRange);
   $effect(() => { shuffleRange = keyboards.state.shiftShuffleRange; });
 </script>
@@ -56,7 +64,7 @@
   <div class="heading-row">
     <span class="title-row"><LineText><h2>{t('keyboardsHeading')}</h2></LineText>
       <Tutorial name={t('keyboardsHeading')} lines={[tt('listLines'), tt('nameFlash')]}>
-        {#snippet demo()}<KeyboardListDemo {names} {labels} active={activeIndex} />{/snippet}
+        {#snippet demo()}<KeyboardListDemo {names} {labels} active={activeIndex} cap={computer ? switchCap : '🌐'} />{/snippet}
       </Tutorial></span>
     <Button on_close={() => keyboards.add()}>+ {t('addKeyboard')}</Button>
   </div>
@@ -201,10 +209,20 @@
     {/each}
   </ol>
 
+  {#if computer}
+    <div class="field" role="group" aria-label={t('switchKey')}>
+      <Tutorial name={t('switchKey')} lines={[t('switchKeyHelp'), tt('shiftLines')]}>
+        {#snippet demo()}<ShiftTapDemo limit={keyboards.state.shiftTapSeconds} current={names[activeIndex] ?? ''}
+          next={names[(activeIndex + 1) % Math.max(1, names.length)] ?? ''} cap={switchCap} taps={switchTaps} />{/snippet}
+      </Tutorial>
+      <span class="label">{t('switchKey')}</span>
+      <SwitchKeyField />
+    </div>
+  {/if}
   <div class="field" role="group" aria-label={t('shiftLimit')}>
     <Tutorial name={t('shiftLimit')} lines={[tt('shiftLines')]}>
       {#snippet demo()}<ShiftTapDemo limit={keyboards.state.shiftTapSeconds} current={names[activeIndex] ?? ''}
-        next={names[(activeIndex + 1) % Math.max(1, names.length)] ?? ''} />{/snippet}
+        next={names[(activeIndex + 1) % Math.max(1, names.length)] ?? ''} cap={switchCap} taps={switchTaps} />{/snippet}
     </Tutorial>
     <span class="label">{t('shiftLimit')}</span>
     <NumberBox bind:value={seconds} min={shiftTapRange[0]} max={shiftTapRange[1]} step={0.01} label={t('shiftLimit')}
@@ -214,7 +232,7 @@
   </div>
   <div class="field" role="group" aria-label={t('shiftShuffleRange')}>
     <Tutorial name={t('shiftShuffleRange')} lines={[tt('rangeLines')]}>
-      {#snippet demo()}<RangeDemo names={labels} range={keyboards.state.shiftShuffleRange} active={activeIndex} />{/snippet}
+      {#snippet demo()}<RangeDemo names={labels} range={keyboards.state.shiftShuffleRange} active={activeIndex} cap={computer ? switchCap : '🌐'} />{/snippet}
     </Tutorial>
     <span class="label">{t('shiftShuffleRange')}</span>
     <NumberBox bind:value={shuffleRange} min={shiftShuffleLimits[0]} max={shiftShuffleLimits[1]} step={1} label={t('shiftShuffleRange')}
@@ -235,7 +253,7 @@
   {#if pickerPlatforms.includes(keyboards.platform)}
     <div class="field" role="group" aria-label={t('shiftPicker')}>
       <Tutorial name={t('shiftPicker')} lines={[tt('pickerLines'), tt('pickerKeys')]}>
-        {#snippet demo()}<DoubleShiftDemo names={labels} {inRange} active={activeIndex} />{/snippet}
+        {#snippet demo()}<DoubleShiftDemo names={labels} {inRange} active={activeIndex} cap={switchCap} />{/snippet}
       </Tutorial>
       <span class="label">{t('shiftPicker')}</span>
       <Button on_close={() => keyboards.setShiftPicker(!keyboards.state.shiftPicker)}>

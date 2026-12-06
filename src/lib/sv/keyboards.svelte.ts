@@ -1,6 +1,7 @@
 // The managed keyboard list. The schema matches the native KeyboardProfiles store,
 // so a native shell can hand its state to this UI and receive every change back.
 import { t, ui, type Language } from './copy.svelte';
+import { defaultSwitchKey, parseSwitchKey } from './switch-key';
 
 export type KeyboardLanguage = 'vi' | 'en' | 'zh';
 export type InputType = 'ascii+' | 'grid4x8' | 'qwerty' | 'Pinyin' | 'Microsoft Shuangpin';
@@ -27,12 +28,15 @@ export interface KeyboardState {
   profiles: KeyboardProfile[];
   activeID: string;
   interfaceLanguage: Language;
+  /** Computers: the key or combination that moves to the next keyboard (KeyboardEvent codes joined by "+"; see switch-key.ts). */
+  switchKey: string;
+  /** The tap limit of a modifier-only switch key (a lone Left Shift by default). */
   shiftTapSeconds: number;
-  /** How many recently used keyboards a Shift tap cycles over; 0 is all. */
+  /** How many recently used keyboards the switch key (or the globe) cycles over; 0 is all. */
   shiftShuffleRange: number;
-  /** Mobile: hold Shift and drag out of it to pick from every keyboard. On by default. */
+  /** Mobile: hold the globe and drag out of it to pick from every keyboard. On by default. */
   keyboardDragSelection: boolean;
-  /** Computers: a double left-Shift tap lists every keyboard to pick from (see keyboard-picker.ts). */
+  /** Computers: pressing the switch key twice quickly lists every keyboard to pick from (see keyboard-picker.ts). */
   shiftPicker: boolean;
 }
 
@@ -106,7 +110,7 @@ export function makeProfile(language: KeyboardLanguage, name: string): KeyboardP
 function defaults(): KeyboardState {
   const vietnamese = makeProfile('vi', 'Default keyboard');
   return { profiles: [vietnamese, makeProfile('en', 'English')], activeID: vietnamese.id,
-    interfaceLanguage: 'vi', shiftTapSeconds: defaultShiftTapSeconds, shiftShuffleRange: defaultShiftShuffleRange,
+    interfaceLanguage: 'vi', switchKey: defaultSwitchKey, shiftTapSeconds: defaultShiftTapSeconds, shiftShuffleRange: defaultShiftShuffleRange,
     keyboardDragSelection: true, shiftPicker: true };
 }
 /** Repair any saved or native state into an allowed combination. */
@@ -137,6 +141,7 @@ function normalize(value: Partial<KeyboardState> | null | undefined, base = defa
     profiles,
     activeID: profiles.some((profile) => profile.id === value?.activeID) ? String(value?.activeID) : profiles[0].id,
     interfaceLanguage: value?.interfaceLanguage === 'en' || value?.interfaceLanguage === 'vi' || value?.interfaceLanguage === 'zh' ? value.interfaceLanguage : base.interfaceLanguage,
+    switchKey: parseSwitchKey(value?.switchKey) ?? defaultSwitchKey,
     shiftTapSeconds: Number.isFinite(seconds) && seconds >= shiftTapRange[0] && seconds <= shiftTapRange[1] ? seconds : defaultShiftTapSeconds,
     shiftShuffleRange: validShuffleRange(range) ? range : defaultShiftShuffleRange,
     keyboardDragSelection: value?.keyboardDragSelection !== false,
@@ -248,6 +253,14 @@ class KeyboardStore {
   setShiftPicker(on: boolean) { this.state.shiftPicker = on; this.save(); }
   /** The keyboards a Shift tap cycles over under the Shift shuffle range; the picker draws them bold and underlined. */
   shiftBound(): Set<string> { return new Set(this.state.profiles.filter((profile) => this.inShiftRange(profile)).map((profile) => profile.id)); }
+  /** Sets the switch key from a recorded or stored spec; false (no change) when it is not a valid key. */
+  setSwitchKey(spec: string) {
+    const canonical = parseSwitchKey(spec);
+    if (!canonical) return false;
+    this.state.switchKey = canonical;
+    this.save();
+    return true;
+  }
   setShiftTapSeconds(seconds: number) {
     if (!Number.isFinite(seconds) || seconds < shiftTapRange[0] || seconds > shiftTapRange[1]) return false;
     this.state.shiftTapSeconds = seconds;

@@ -36,7 +36,10 @@ for (const keyboard of setups) {
   const qn = keyboard.outputType === quocNgu;
   await expect(keyboard, greeting(keyboard.inputMode), 'xin chào việt nam ', 'greeting');
   await expect(keyboard, quoc(keyboard.inputMode), qn ? 'quốc ' : 'kuốc ', 'quoc');
-  await expect(keyboard, tired(keyboard.inputMode), qn ? 'mệt quá! ' : 'mệt kwá! ', 'tired');
-  await expect({ ...keyboard, adaptivePunctuation: false }, tired(keyboard.inputMode), qn ? 'mệt quá !' : 'mệt kwá !', 'tired');
+  // Telex and VNI end the syllable at the mark itself (no automatic space to adapt), so both settings type "quá!".
+  const typedMode = ['telex', 'VNI'].includes(keyboard.inputMode);
+  const tiredWord = qn ? 'mệt quá' : 'mệt kwá';
+  await expect(keyboard, tired(keyboard.inputMode), typedMode ? `${tiredWord}!` : `${tiredWord}! `, 'tired');
+  await expect({ ...keyboard, adaptivePunctuation: false }, tired(keyboard.inputMode), typedMode ? `${tiredWord}!` : `${tiredWord} !`, 'tired');
 }
 if (failures) { console.error(`${failures} failed`); process.exit(1); }

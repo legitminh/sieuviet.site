@@ -1,32 +1,40 @@
 <script lang="ts">
-  // The on-screen keyboard of the testing ground. Rows, key titles, Shift (hold for
-  // capitals, tap for the next keyboard, double tap for caps lock) and the held
-  // 123/#+= pages all come from the shared core, as on the iOS keyboard. This view
-  // only draws them and reports touches.
-  import { TouchAction } from './core/bridge';
+  // The on-screen keyboard of the testing ground. Rows, key titles, Shift (tap for the next
+  // character, double tap for Caps Lock, hold while typing), the globe and the 123 layer all
+  // come from the shared core, as on the iOS keyboard. This view only draws them and reports touches.
+  //
+  // Touch screens get the touch layout (every key one unit of a 10-unit row, space two):
+  //     q w e r t y u i o p
+  //     a s d f g h j k l ⏎
+  //     ⇧ z x c v b n m , ⌫
+  //     123 🌐 ← → [space] ↓ ↑ [ ]
+  // Computers get the guide: character keys only, q, a and z in one column (no Shift).
+  import { onDestroy } from 'svelte';
+  import { TouchAction, type CoreKey, type ShiftedKey } from './core/bridge';
   import { core } from './core/core.svelte';
   import { keyboards } from './keyboards.svelte';
   import { t } from './copy.svelte';
   import MobileSpaceKey from './MobileSpaceKey.svelte';
   import MobileDeleteKey from './MobileDeleteKey.svelte';
 
-  let { send, pressed = new Set<string>() }: {
+  let { send, pressed = new Set<string>(), computer = false }: {
     /** Sends a touch to the core through the textbox. */
     send: (action: TouchAction, argument?: number, text?: string) => void;
     /** Physical keys held down, by position, to light their on-screen keys. */
     pressed?: Set<string>;
+    /** A computer: draw the guide (character keys only) instead of the touch keyboard. */
+    computer?: boolean;
   } = $props();
 
   let view = $derived(core.state);
-  let grid = $derived(view?.input === 'grid4x8' && !view.ascii && view.page === 0);
-  // The letter layer types the keyboard's own comma and period (，。 for Chinese); number and symbol panes keep , and .
-  let marks = $derived<[string, string]>(view?.page === 0 && view.marks ? view.marks : [',', '.']);
-  let touching = $state<string | null>(null);
-  let rows = $derived(!view ? [] : view.page !== 0
-    ? (view.symbols[view.page - 1] ?? []).map((row) => [...row].map((character) => ({ position: character, code: -1, title: character as string | null })))
-    : view.rows);
-  const seconds = () => performance.now() / 1000;
-  // Name the keyboard in the space bar when it appears and after Shift switches to it, as on iOS.
+  let grid = $derived(view?.input === 'grid4x8' && !view.ascii);
+  let symbols = $derived(view?.page === 1);
+  /** The touch letter rows (VNI's digit row first); the 4×8 grid's own rows. */
+  let letterRows = $derived(view?.rows ?? []);
+  /** The z…m row starts with Shift and ends with comma and Backspace; the a…l row ends with Enter. */
+  let lastLetterRow = $derived(letterRows.length - 1);
+  let guideColumns = $derived(Math.max(1, ...(view?.guide ?? []).map((row) => row.length)));
+  // Name the keyboard in the space bar when it appears and after the globe or switch key moves to it, as on iOS.
   let switched = $state<{ text: string } | null>(null);
   let lastKeyboard: string | undefined;
   $effect(() => {
@@ -37,29 +45,126 @@
     lastKeyboard = id;
   });
 
-  function keyDown(event: PointerEvent, position: string) {
+  let board = $state<HTMLElement>();
+  /** The key under a finger (letters, symbols, comma, brackets), by an id unique on the board. */
+  let touching = $state<string | null>(null);
+  /** The pressed-key preview: an enlarged copy of the key beside it, inside the keyboard. */
+  let preview = $state<{ text: string; left: number; top: number; width: number; height: number } | null>(null);
+
+  function showPreview(element: Element | null, text: string) {
+    if (computer || !element || !board || !text) { preview = null; return; }
+    const box = board.getBoundingClientRect(), rect = element.getBoundingClientRect();
+    const width = rect.width * 1.6, height = rect.height * 1.6, gap = 4;
+    // Keys in the right half preview to their left; keys in the left half to their right.
+    const right = rect.left + rect.width / 2 > box.left + box.width / 2;
+    let left = right ? rect.left - box.left - gap - width : rect.right - box.left + gap;
+    left = Math.max(0, Math.min(box.width - width, left));
+    // Centred on the key, then moved vertically to stay inside the keyboard.
+    let top = rect.top - box.top + rect.height / 2 - height / 2;
+    top = Math.max(0, Math.min(box.height - height, top));
+    preview = { text, left, top, width, height };
+  }
+  function release() { touching = null; preview = null; }
+
+  /** A typing key: press shows it, release types it. */
+  function keyDown(event: PointerEvent, id: string, text: string) {
     event.preventDefault();
     // While the keyboard list shows, other fingers do nothing.
     if (pull > 0) return;
-    if (shiftPointer >= 0) { shiftUsed = true; glowing = false; }
     (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
-    touching = position;
+    touching = id;
+    showPreview(event.currentTarget as Element, text);
   }
-  function keyUp(position: string, symbol: boolean) {
-    if (touching !== position) return;
-    touching = null;
-    if (symbol) send(TouchAction.literal, 0, position);
-    else send(TouchAction.key, 0, position);
+  function keyUp(id: string, type: () => void) {
+    if (touching !== id) return;
+    release();
+    type();
   }
-  function shift(action: TouchAction) { send(action, 0, ''); }
+  const letter = (key: CoreKey) => () => send(TouchAction.key, 0, key.position);
+  const literal = (text: string) => () => send(TouchAction.literal, 0, text);
+  const shifted = (key: ShiftedKey) => () => send(TouchAction.shiftedKey, 0, key);
+  const title = (key: CoreKey) => key.title === 'Clear' ? t('clear') : key.title ?? key.faded ?? '';
 
-  // Keyboard drag selection, as on iOS: a held Shift glows outward; pulling out of it
-  // (against some resistance) fades in every keyboard over the keys. Let go on one to pick it.
-  const deadZone = 8, travel = 70, scrollBand = 40, maxScrollStep = 9, holdSeconds = 0.2;
-  let shiftRect: DOMRect | null = null;
+  // Shift: an ordinary Shift. The core counts taps, double taps and holds.
   let shiftPointer = -1;
-  /** Another key was typed during this hold: Shift is a modifier, so no list. */
-  let shiftUsed = false;
+  function shiftDown(event: PointerEvent) {
+    event.preventDefault();
+    if (pull > 0) return;
+    (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
+    shiftPointer = event.pointerId;
+    send(TouchAction.shiftDown);
+  }
+  function shiftUp(event: PointerEvent, cancelled = false) {
+    if (event.pointerId !== shiftPointer) return;
+    shiftPointer = -1;
+    send(cancelled ? TouchAction.shiftCancel : TouchAction.shiftUp);
+  }
+
+  // The 123 key: tap for the symbol layer (tap again for letters), or press, slide onto a
+  // symbol and let go to type it and come straight back to the letters.
+  let pagePointer = -1;
+  let slideTarget: HTMLElement | null = null;
+  function pageDown(event: PointerEvent) {
+    event.preventDefault();
+    if (pull > 0) return;
+    (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
+    pagePointer = event.pointerId;
+    slideTarget = null;
+    send(TouchAction.pageDown, 1);
+  }
+  function pageMove(event: PointerEvent) {
+    if (event.pointerId !== pagePointer) return;
+    const under = document.elementFromPoint(event.clientX, event.clientY)?.closest<HTMLElement>('[data-symbol]') ?? null;
+    if (under === slideTarget) return;
+    slideTarget = under;
+    touching = under ? `symbol:${under.dataset.symbol}` : null;
+    showPreview(under, under?.dataset.symbol ?? '');
+  }
+  function pageUp(event: PointerEvent, cancelled = false) {
+    if (event.pointerId !== pagePointer) return;
+    pagePointer = -1;
+    const symbol = !cancelled ? slideTarget?.dataset.symbol : undefined;
+    slideTarget = null;
+    release();
+    if (symbol) send(TouchAction.literal, 0, symbol);
+    send(TouchAction.pageUp, 1);
+  }
+
+  // Arrows: one step on touch, then repeats that speed up to a terminal rate (ArrowKeyRepeat in the core).
+  const arrowRepeat = { initialDelay: .35, startInterval: .11, terminalInterval: .022, accelerationSeconds: 1.4 };
+  const repeatInterval = (held: number) => {
+    const p = Math.min(1, Math.max(0, (held - arrowRepeat.initialDelay) / arrowRepeat.accelerationSeconds));
+    return arrowRepeat.startInterval + (arrowRepeat.terminalInterval - arrowRepeat.startInterval) * p * (2 - p);
+  };
+  let arrowTimer: ReturnType<typeof setTimeout> | undefined;
+  let arrowHeld = $state<string | null>(null);
+  function arrowDown(event: PointerEvent, name: string, action: TouchAction, step: number) {
+    event.preventDefault();
+    if (pull > 0) return;
+    (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
+    stopArrow();
+    arrowHeld = name;
+    const start = performance.now();
+    send(action, step);
+    const repeat = () => {
+      send(action, step);
+      arrowTimer = setTimeout(repeat, repeatInterval((performance.now() - start) / 1000) * 1000);
+    };
+    arrowTimer = setTimeout(repeat, arrowRepeat.initialDelay * 1000);
+  }
+  function stopArrow() {
+    if (arrowTimer) clearTimeout(arrowTimer);
+    arrowTimer = undefined;
+    arrowHeld = null;
+  }
+  onDestroy(() => { stopArrow(); endDrag(); });
+
+  // Keyboard drag selection, as on iOS: a held globe glows outward; pulling out of it
+  // (against some resistance) fades in every keyboard over the keys. Let go on one to pick it.
+  // Same numbers as ShiftDragReveal in the core.
+  const deadZone = 8, travel = 70, scrollBand = 40, maxScrollStep = 9, holdSeconds = 0.2;
+  let globeRect: DOMRect | null = null;
+  let globePointer = -1;
   let glowing = $state(false);
   let pull = $state(0);
   let revealed = $state(false);
@@ -69,24 +174,20 @@
   let frame = 0;
   let list = $state<HTMLElement>();
   let pickerRows: HTMLElement[] = $state([]);
-  let dragAvailable = $derived(keyboards.state.keyboardDragSelection && keyboards.state.profiles.length > 1 && view?.page === 0);
+  let dragAvailable = $derived(keyboards.state.keyboardDragSelection && keyboards.state.profiles.length > 1);
 
-  function shiftDown(event: PointerEvent) {
+  function globeDown(event: PointerEvent) {
     event.preventDefault();
     const target = event.currentTarget as HTMLElement;
     target.setPointerCapture(event.pointerId);
-    shiftPointer = event.pointerId;
-    shiftRect = target.getBoundingClientRect();
-    shiftUsed = false;
+    globePointer = event.pointerId;
+    globeRect = target.getBoundingClientRect();
     endDrag();
-    shift(TouchAction.shiftDown);
-    if (dragAvailable) holdTimer = setTimeout(() => { if (shiftPointer >= 0 && !shiftUsed) glowing = true; }, holdSeconds * 1000);
+    if (dragAvailable) holdTimer = setTimeout(() => { if (globePointer >= 0) glowing = true; }, holdSeconds * 1000);
   }
-  function shiftMove(event: PointerEvent) {
-    if (event.pointerId !== shiftPointer || !shiftRect || !dragAvailable) return;
-    // Another key typed during the hold makes Shift a modifier; no list then.
-    if (shiftUsed && !pull) return;
-    const r = shiftRect;
+  function globeMove(event: PointerEvent) {
+    if (event.pointerId !== globePointer || !globeRect || !dragAvailable) return;
+    const r = globeRect;
     const dx = event.clientX < r.left ? r.left - event.clientX : Math.max(0, event.clientX - r.right);
     const dy = event.clientY < r.top ? r.top - event.clientY : Math.max(0, event.clientY - r.bottom);
     finger = { x: event.clientX, y: event.clientY };
@@ -128,15 +229,14 @@
     }
     frame = requestAnimationFrame(tick);
   }
-  function shiftUp(event: PointerEvent, cancelled = false) {
-    if (event.pointerId !== shiftPointer) return;
+  function globeUp(event: PointerEvent, cancelled = false) {
+    if (event.pointerId !== globePointer) return;
     const engaged = pull > 0;
     const choice = revealed ? picked : null;
     endDrag();
-    shiftPointer = -1;
-    if (!engaged) { shift(cancelled ? TouchAction.shiftCancel : TouchAction.shiftUp); return; }
-    // The drag replaces the Shift tap: no keyboard step, no capitals, no Caps Lock.
-    shift(TouchAction.shiftCancel);
+    globePointer = -1;
+    // A tap (or a hold that never left the key) moves to the next keyboard; a drag picks from the list.
+    if (!engaged) { if (!cancelled) send(TouchAction.nextKeyboard); return; }
     if (choice) keyboards.select(choice);
   }
   function endDrag() {
@@ -146,72 +246,142 @@
     frame = 0;
     glowing = false; pull = 0; revealed = false; picked = null; finger = null;
   }
-  function page(action: TouchAction, which: 1 | 2) { send(action, which); }
 </script>
 
-{#if view}
-  <section class="touch-keyboard" aria-label={t('keyboardsHeading')} data-layout={grid ? 'grid4x8' : view.language === 'vi' ? 'ascii+' : view.language}>
-    {#each rows as row, rowIndex}
-      <div class="row">
-        {#each row as key}
-          {#if key.code === 56}
-            <button type="button" class="key shift" class:pressed={view.uppercase} aria-pressed={view.capsLock}
-              aria-label={`${t('nextKeyboard')}: ${keyboards.displayName(keyboards.active)}`}
-              class:glowing style:--pull={pull}
-              onpointerdown={shiftDown} onpointermove={shiftMove}
-              onpointerup={(event) => shiftUp(event)} onpointercancel={(event) => shiftUp(event, true)}>
-              <span>{view.capsLock ? '⇪' : '⇧'}</span>
-            </button>
-          {:else}
-            <button type="button" class="key" class:pressed={touching === key.position || pressed.has(key.position)}
-              disabled={key.title === null} aria-label={key.title ? `${key.position}: ${key.title}` : key.position}
-              onpointerdown={(event) => keyDown(event, key.position)} onpointerup={() => keyUp(key.position, view.page !== 0)}
-              onpointercancel={() => { touching = null; }}>
-              <span class:small={(key.title?.length ?? 0) > 3}>{key.title === 'Clear' ? t('clear') : key.title ?? ''}</span>
-            </button>
-          {/if}
-        {/each}
-        {#if !grid && rowIndex === rows.length - 1}
-          <MobileDeleteKey ondelete={() => send(TouchAction.backspace)} pressed={pressed.has('Backspace')} label={t('backspace')} />
-          <button type="button" class="key" class:pressed={pressed.has('Enter')} aria-label={t('return')}
-            onpointerdown={(event) => event.preventDefault()} onclick={() => send(TouchAction.newline)}><span>↵</span></button>
-        {/if}
-      </div>
-    {/each}
-    <div class="row">
-      <button type="button" class="key page" class:pressed={view.page === 1} aria-label={t('numbersSymbols')}
-        onpointerdown={(event) => { event.preventDefault(); page(TouchAction.pageDown, 1); }} onpointerup={() => page(TouchAction.pageUp, 1)}>123</button>
-      <button type="button" class="key page" class:pressed={view.page === 2} aria-label={t('moreSymbols')}
-        onpointerdown={(event) => { event.preventDefault(); page(TouchAction.pageDown, 2); }} onpointerup={() => page(TouchAction.pageUp, 2)}>#+=</button>
+{#snippet charKey(id: string, text: string, label: string, type: () => void, lit: boolean, symbol?: string, disabled = false, faded = false)}
+  <button type="button" class="key" class:pressed={touching === id || lit} class:faded {disabled} aria-label={label}
+    data-symbol={symbol}
+    onpointerdown={(event) => keyDown(event, id, text)} onpointerup={() => keyUp(id, type)}
+    onpointercancel={release}>
+    <span class:small={[...text].length > 3}>{text}</span>
+  </button>
+{/snippet}
+
+{#snippet coreKey(key: CoreKey)}
+  {@render charKey(`key:${key.position}`, title(key), key.title ? `${key.position}: ${key.title}` : key.position, letter(key),
+    pressed.has(key.position), undefined, key.title === null, key.title === null && !!key.faded)}
+{/snippet}
+
+{#snippet shiftKey()}
+  <button type="button" class="key shift" class:pressed={view?.uppercase} aria-pressed={view?.capsLock ? 'true' : view?.uppercase ? 'mixed' : 'false'}
+    aria-label={t('shift')}
+    onpointerdown={shiftDown} onpointerup={(event) => shiftUp(event)} onpointercancel={(event) => shiftUp(event, true)}>
+    <span>{view?.capsLock ? '⇪' : '⇧'}</span>
+  </button>
+{/snippet}
+
+{#snippet arrow(name: string, glyph: string, label: string, action: TouchAction, step: number)}
+  <button type="button" class="key arrow" class:pressed={arrowHeld === name || pressed.has(name)} aria-label={label}
+    onpointerdown={(event) => arrowDown(event, name, action, step)} onpointerup={stopArrow} onpointercancel={stopArrow}
+    onlostpointercapture={stopArrow}><span>{glyph}</span></button>
+{/snippet}
+
+{#snippet enter()}
+  <button type="button" class="key" class:pressed={pressed.has('Enter')} aria-label={t('return')}
+    onpointerdown={(event) => event.preventDefault()} onclick={() => send(TouchAction.newline)}><span>⏎</span></button>
+{/snippet}
+
+{#snippet bottomRow()}
+  <div class="row bottom" style:--columns={grid && !symbols ? 11 : 10}>
+    <button type="button" class="key page" class:pressed={symbols} aria-label={t('numbersSymbols')}
+      onpointerdown={pageDown} onpointermove={pageMove} onpointerup={(event) => pageUp(event)}
+      onpointercancel={(event) => pageUp(event, true)}>123</button>
+    {#if symbols}
+      {#each view?.symbolBottom ?? [] as symbol}
+        {@render charKey(`symbol:${symbol}`, symbol, symbol, literal(symbol), pressed.has(symbol), symbol)}
+      {/each}
+    {:else}
+      <button type="button" class="key globe" class:glowing style:--pull={pull}
+        aria-label={`${t('nextKeyboard')}: ${view?.nextKeyboard ?? ''}`}
+        onpointerdown={globeDown} onpointermove={globeMove}
+        onpointerup={(event) => globeUp(event)} onpointercancel={(event) => globeUp(event, true)}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><ellipse cx="12" cy="12" rx="4" ry="9" />
+          <path d="M3 12h18M4.6 7.5h14.8M4.6 16.5h14.8" /></svg>
+      </button>
+      {@render arrow('ArrowLeft', '←', t('cursorLeft'), TouchAction.arrow, -1)}
+      {@render arrow('ArrowRight', '→', t('cursorRight'), TouchAction.arrow, 1)}
       <MobileSpaceKey onpress={() => send(TouchAction.space)} ondragstart={() => send(TouchAction.cursorStart)}
         onmove={(steps) => send(TouchAction.cursorMove, steps)} onlines={(lines) => send(TouchAction.cursorLines, lines)}
         ondragend={() => send(TouchAction.cursorEnd)} pressed={pressed.has('Space')} label={t('space')} name={switched} />
+      {@render arrow('ArrowDown', '↓', t('cursorDown'), TouchAction.arrowLines, 1)}
+      {@render arrow('ArrowUp', '↑', t('cursorUp'), TouchAction.arrowLines, -1)}
       {#if grid}
+        <!-- The 4×8 grid has no comma row: Backspace and Enter end its bottom row instead of the brackets. -->
         <MobileDeleteKey ondelete={() => send(TouchAction.backspace)} pressed={pressed.has('Backspace')} label={t('backspace')} />
-        <button type="button" class="key" class:pressed={pressed.has('Enter')} aria-label={t('return')}
-          onpointerdown={(event) => event.preventDefault()} onclick={() => send(TouchAction.newline)}><span>↵</span></button>
+        {@render enter()}
       {:else}
-        <button type="button" class="key" class:pressed={pressed.has(',')} aria-label={t('comma')}
-          onpointerdown={(event) => event.preventDefault()} onclick={() => send(TouchAction.literal, 0, marks[0])}><span>{marks[0]}</span></button>
-        <button type="button" class="key" class:pressed={pressed.has('.')} aria-label={t('period')}
-          onpointerdown={(event) => event.preventDefault()} onclick={() => send(TouchAction.literal, 0, marks[1])}><span>{marks[1]}</span></button>
+        {@render charKey('bracketLeft', view?.touchText.bracketLeft ?? '[', view?.touchText.bracketLeft ?? '[', shifted('bracketLeft'), pressed.has('['))}
+        {@render charKey('bracketRight', view?.touchText.bracketRight ?? ']', view?.touchText.bracketRight ?? ']', shifted('bracketRight'), pressed.has(']'))}
       {/if}
-    </div>
-    {#if pull > 0}
-      <!-- Keyboard drag selection: every keyboard; ones a Shift tap also reaches are bold and underlined. -->
-      <div class="drag-picker" style:opacity={pull} aria-hidden="true">
-        <p class="drag-hint">{t('dragToKeyboard')}</p>
-        <div class="drag-list" bind:this={list}>
-          {#each keyboards.state.profiles as profile, index (profile.id)}
-            <div class="drag-row" class:picked={picked === profile.id} class:in-range={keyboards.inShiftRange(profile)}
-              data-id={profile.id} bind:this={pickerRows[index]}>
-              {profile.id === view.keyboard ? '✓ ' : ''}{keyboards.languageLabel(profile)}
-            </div>
+    {/if}
+  </div>
+{/snippet}
+
+{#if view}
+  {#if computer}
+    <!-- The computer guide: character keys only, in aligned columns (q, a and z share one). -->
+    <section class="touch-keyboard guide" aria-label={t('keyboardsHeading')} style:--columns={guideColumns}
+      data-layout={grid ? 'grid4x8' : view.language === 'vi' ? 'ascii+' : view.language}>
+      {#each view.guide as row}
+        <div class="row">
+          {#each row as key}
+            {#if key.code === 56}<span class="spacer"></span>{:else}{@render coreKey(key)}{/if}
           {/each}
         </div>
-      </div>
-    {/if}
-  </section>
+      {/each}
+    </section>
+  {:else}
+    <section class="touch-keyboard" aria-label={t('keyboardsHeading')} bind:this={board}
+      data-layout={grid ? 'grid4x8' : view.language === 'vi' ? 'ascii+' : view.language}>
+      {#if symbols}
+        {#each view.symbolRows as row}
+          <div class="row">
+            {#each [...row] as symbol}
+              {@render charKey(`symbol:${symbol}`, symbol, symbol, literal(symbol), pressed.has(symbol), symbol)}
+            {/each}
+          </div>
+        {/each}
+      {:else if grid}
+        {#each letterRows as row}
+          <div class="row" style:--columns={row.length}>
+            {#each row as key}{#if key.code === 56}{@render shiftKey()}{:else}{@render coreKey(key)}{/if}{/each}
+          </div>
+        {/each}
+      {:else}
+        {#each letterRows as row, rowIndex}
+          <div class="row">
+            {#if rowIndex === lastLetterRow}{@render shiftKey()}{/if}
+            {#each row as key}{@render coreKey(key)}{/each}
+            {#if rowIndex === lastLetterRow - 1}{@render enter()}{/if}
+            {#if rowIndex === lastLetterRow}
+              {@render charKey('comma', view.touchText.comma, t('comma'), shifted('comma'), pressed.has(','))}
+              <MobileDeleteKey ondelete={() => send(TouchAction.backspace)} pressed={pressed.has('Backspace')} label={t('backspace')} />
+            {/if}
+          </div>
+        {/each}
+      {/if}
+      {@render bottomRow()}
+      {#if preview}
+        <!-- The pressed key, enlarged beside itself (left of keys in the right half, right of the others). -->
+        <span class="key preview" aria-hidden="true" style:left="{preview.left}px" style:top="{preview.top}px"
+          style:width="{preview.width}px" style:height="{preview.height}px"><span>{preview.text}</span></span>
+      {/if}
+      {#if pull > 0}
+        <!-- Keyboard drag selection: every keyboard; ones the globe also reaches are bold and underlined. -->
+        <div class="drag-picker" style:opacity={pull} aria-hidden="true">
+          <p class="drag-hint">{t('dragToKeyboard')}</p>
+          <div class="drag-list" bind:this={list}>
+            {#each keyboards.state.profiles as profile, index (profile.id)}
+              <div class="drag-row" class:picked={picked === profile.id} class:in-range={keyboards.inShiftRange(profile)}
+                data-id={profile.id} bind:this={pickerRows[index]}>
+                {profile.id === view.keyboard ? '✓ ' : ''}{keyboards.languageLabel(profile)}
+              </div>
+            {/each}
+          </div>
+        </div>
+      {/if}
+    </section>
+  {/if}
 {/if}
 
 <style>
@@ -221,33 +391,43 @@
     background: var(--background); font: 400 19px/1.1 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     --keyboard-key-height: 42px;
   }
-  .row { display: flex; gap: 5px; min-height: 42px; }
+  /* Every key is one unit of a 10-unit row; space spans two. Rows that end early leave the rest empty. */
+  .row { display: grid; grid-template-columns: repeat(var(--columns, 10), minmax(0, 1fr)); gap: 5px; min-height: 42px; }
   .key {
-    flex: 1 1 0; min-width: 0; min-height: var(--keyboard-key-height); padding: .15rem; touch-action: none;
+    min-width: 0; min-height: var(--keyboard-key-height); padding: .15rem; touch-action: none;
     border: 1px solid color-mix(in srgb, var(--primary) 55%, transparent); border-radius: 4px;
-    color: inherit; background: var(--background); font: inherit; cursor: pointer; user-select: none; -webkit-user-select: none;
+    color: inherit; background: var(--background); font: inherit; text-align: center; cursor: pointer; user-select: none; -webkit-user-select: none;
   }
   .key:disabled { opacity: .3; cursor: default; }
+  /* A key that keeps its label but cannot be typed now (Shuangpin finals that cannot follow the initial). */
+  .key.faded:disabled { opacity: .35; }
   .key span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .key span.small { font-size: 11px; }
   .key.pressed, .key:not(:disabled):active { background: var(--primary); color: var(--background); }
-  .shift, .page { flex: 1.4 1 0; font-size: 13px; }
-  .shift { flex-grow: 2; }
+  .shift, .arrow { font-size: 15px; }
+  .page { font-size: 12px; }
+  .spacer { min-height: var(--keyboard-key-height); }
+  .globe svg { width: 20px; height: 20px; display: block; margin: auto; fill: none; stroke: currentColor; stroke-width: 1.5; }
   @media (min-width: 601px) { .touch-keyboard { --keyboard-key-height: 36px; } .row { min-height: 36px; } }
-  @media (max-width: 430px) { .touch-keyboard { font-size: 16px; gap: 4px; } .row { gap: 4px; } }
-  /* A held Shift glows outward: a ring keeps leaving its border, and widens as the finger pulls out. */
-  .shift { position: relative; overflow: visible; }
-  .shift.glowing::before, .shift.glowing::after {
+  @media (max-width: 430px) { .touch-keyboard { font-size: 16px; gap: 4px; padding: 4px 3px; } .row { gap: 4px; } .page { font-size: 11px; } }
+  /* The pressed-key preview: an enlarged copy of the key, beside it, over the keyboard. */
+  .preview {
+    position: absolute; z-index: 1; display: flex; align-items: center; justify-content: center; pointer-events: none;
+    box-sizing: border-box; font-size: 1.6em;
+  }
+  /* A held globe glows outward: a ring keeps leaving its border, and widens as the finger pulls out. */
+  .globe { position: relative; overflow: visible; }
+  .globe.glowing::before, .globe.glowing::after {
     content: ''; position: absolute; inset: -1px; border-radius: 4px; pointer-events: none;
     border: 2px solid var(--primary);
   }
-  .shift.glowing::before { animation: shift-ring .9s ease-out infinite; }
-  .shift.glowing::after {
+  .globe.glowing::before { animation: globe-ring .9s ease-out infinite; }
+  .globe.glowing::after {
     border-width: calc(2px + 3px * var(--pull, 0)); transform: scale(calc(1 + .25 * var(--pull, 0)));
-    animation: shift-halo .9s ease-in-out infinite alternate;
+    animation: globe-halo .9s ease-in-out infinite alternate;
   }
-  @keyframes shift-ring { from { transform: scale(1); opacity: .9; } to { transform: scale(1.35); opacity: 0; } }
-  @keyframes shift-halo {
+  @keyframes globe-ring { from { transform: scale(1); opacity: .9; } to { transform: scale(1.35); opacity: 0; } }
+  @keyframes globe-halo {
     from { box-shadow: 0 0 3px color-mix(in srgb, var(--primary) 80%, transparent); }
     to { box-shadow: 0 0 12px color-mix(in srgb, var(--primary) 80%, transparent); }
   }

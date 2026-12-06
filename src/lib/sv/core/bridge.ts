@@ -9,9 +9,15 @@ export type DocumentOperation =
   | { kind: 'deleteBackward' }
   | { kind: 'moveCaret'; steps: number };
 
-export interface CoreKey { position: string; code: number; title: string | null }
+export interface CoreKey {
+  position: string; code: number;
+  /** What the key types now; null when it cannot be typed. */
+  title: string | null;
+  /** A key that cannot be typed now but keeps its label, drawn faded (Shuangpin finals that cannot follow the initial). */
+  faded?: string;
+}
 export interface CoreState {
-  /** The keyboard the session types with (a Shift tap moves it). */
+  /** The keyboard the session types with (the switch key or the globe moves it). */
   keyboard: string;
   language: 'vi' | 'en' | 'zh';
   input: string;
@@ -27,12 +33,21 @@ export interface CoreState {
   escaping?: boolean;
   uppercase: boolean;
   capsLock: boolean;
-  /** 0 letters, 1 numbers, 2 symbols. */
+  /** 0 letters, 1 the 123 layer. */
   page: number;
   /** The letter layer's comma and period for this keyboard (，。 for Chinese). */
   marks: [string, string];
-  symbols: string[][];
+  /** What the touch keyboard's comma and bracket keys type now (Shift: . { }). */
+  touchText: { comma: string; bracketLeft: string; bracketRight: string };
+  /** The 123 layer: three rows of ten, then the keys after the 123 key. */
+  symbolRows: string[];
+  symbolBottom: string[];
+  /** The short name of the keyboard the globe moves to (ABC, VIỆT, 中). */
+  nextKeyboard: string;
+  /** The touch keyboard's letter rows (VNI adds the digit row; the 4×8 grid has its own rows). */
   rows: CoreKey[][];
+  /** The computer guide: character keys only, q, a and z in one column, ; below p. */
+  guide: CoreKey[][];
   chineseDictionary: boolean;
   englishWords: boolean;
 }
@@ -45,8 +60,12 @@ export interface CoreProfile {
 export const TouchAction = {
   key: 0, backspace: 1, space: 2, newline: 3, literal: 4, suggestion: 5, shiftDown: 6, shiftUp: 7, shiftCancel: 8,
   pageDown: 9, pageUp: 10, cursorStart: 11, cursorMove: 12, cursorLines: 13, cursorEnd: 14, finish: 15, cancel: 16,
-  documentChanged: 17, cancelHolds: 18
+  documentChanged: 17, cancelHolds: 18, nextKeyboard: 19, shiftedKey: 20, arrow: 21, arrowLines: 22
 } as const;
+/** The touch keys whose text depends on Shift (see TouchKeyboardLayout.text). */
+export type ShiftedKey = 'comma' | 'bracketLeft' | 'bracketRight';
+/** What the switch key detector says about a physical key event. */
+export const SwitchResult = { none: 0, switched: 1, swallow: 2 } as const;
 export type TouchAction = typeof TouchAction[keyof typeof TouchAction];
 export const KeyFlags = { shift: 1, capsLock: 2, command: 4, repeat: 8 } as const;
 
@@ -58,8 +77,8 @@ interface Exports {
   sv_configure(length: number): void;
   sv_document(length: number): void;
   sv_key(length: number, flags: number): number;
-  sv_key_up(length: number): void;
-  sv_modifier(isShift: number, left: number, down: number, otherModifiers: number, seconds: number): number;
+  sv_observe(length: number, down: number, otherModifiers: number, seconds: number): number;
+  sv_switch_key_spec(length: number): number;
   sv_touch(action: number, argument: number, seconds: number, length: number): number;
   sv_state(): number;
   sv_changed(): number;
@@ -142,11 +161,11 @@ export class SieuvietCore {
     return result;
   }
 
-  /** The keyboard list, the selected keyboard, the Shift tap time and the shift shuffle range. */
+  /** The keyboard list, the selected keyboard, the switch key's tap limit, the switch range and the switch key. */
   configure(profiles: CoreProfile[], activeID: string, interfaceLanguage: string, shiftTapSeconds: number,
-            shiftShuffleRange = 0) {
+            shiftShuffleRange = 0, switchKey = 'ShiftLeft') {
     const clean = (value: string) => value.replace(/[\t\n\0]/g, ' ');
-    const lines = [[activeID, interfaceLanguage, String(shiftTapSeconds), String(shiftShuffleRange)].join('\t'),
+    const lines = [[activeID, interfaceLanguage, String(shiftTapSeconds), String(shiftShuffleRange), clean(switchKey)].join('\t'),
       ...profiles.map((profile) => [profile.id, profile.language, profile.inputType, profile.outputType, profile.inputMode ?? 'sieuviet',
         profile.suggestionsEnabled ? '1' : '0', clean(profile.name), profile.adaptivePunctuation === false ? '0' : '1'].join('\t'))];
     this.wasm.sv_configure(this.write(lines.join('\n')));
@@ -162,12 +181,14 @@ export class SieuvietCore {
     const result = this.wasm.sv_key(this.write(`${position}\0${text}`), flags);
     return { handled: (result & 1) === 1, operations: this.operations(result >> 1) };
   }
-  keyUp(position: string) { this.wasm.sv_key_up(this.write(position)); }
-  /** A physical modifier change. `switched` when a left Shift tap moved to the next keyboard. */
-  modifier(isShift: boolean, left: boolean, down: boolean, otherModifiers: boolean, seconds: number) {
-    const result = this.wasm.sv_modifier(+isShift, +left, +down, +otherModifiers, seconds);
-    return { switched: (result & 1) === 1, operations: this.operations(result >> 1) };
+  /** Every physical key down and up (a KeyboardEvent `code`, or "Fn" from a native host), for the switch key.
+   *  `otherModifiers`: a modifier outside the switch key is held. */
+  observe(code: string, down: boolean, otherModifiers: boolean, seconds: number) {
+    const result = this.wasm.sv_observe(this.write(code), +down, +otherModifiers, seconds);
+    return { result: (result & 3) as typeof SwitchResult[keyof typeof SwitchResult], operations: this.operations(result >> 2) };
   }
+  /** The canonical spec of a switch key, or '' when the core does not accept it. */
+  switchKeySpec(spec: string) { return this.read(this.wasm.sv_switch_key_spec(this.write(spec))); }
   touch(action: TouchAction, argument = 0, text = '', seconds = performance.now() / 1000): DocumentOperation[] {
     return this.operations(this.wasm.sv_touch(action, argument, seconds, text ? this.write(text) : 0));
   }

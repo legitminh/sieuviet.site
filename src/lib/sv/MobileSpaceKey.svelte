@@ -96,8 +96,10 @@
 ><span class="name" class:showing aria-hidden="true">{shownName}</span></button>
 
 <style>
+  /* Two units of the touch keyboard's 10-unit rows. */
   button {
-    flex: 5.6 1 0;
+    grid-column: span 2;
+    flex: 2 1 0;
     min-width: 0;
     min-height: var(--keyboard-key-height, 42px);
     padding: 0;

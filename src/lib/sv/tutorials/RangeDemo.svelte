@@ -1,12 +1,14 @@
 <script lang="ts">
-  // The shift shuffle range: Shift taps cycle only over the most recently used keyboards
+  // The switch range: the switch key (or the globe) cycles only over the most recently used keyboards
   // (bold), in list order; the others stay in the list, outside the loop.
   import { onMount } from 'svelte';
   import { shiftKeyboards } from '../keyboards.svelte';
   import { Loop, during } from './loop.svelte';
   import { tt } from './copy';
   import Controls from './Controls.svelte';
-  let { names, range, active = 0 }: { names: string[]; range: number; active?: number } = $props();
+  let { names, range, active = 0, cap = '⇧' }: { names: string[]; range: number; active?: number;
+    /** The switch key's cap, or the globe on touch screens. */
+    cap?: string } = $props();
   // With fewer than three keyboards, or a range covering all of them, show an example list instead.
   const example = ['tiếng việt', 'english', 'tiếng việt 2', '中文', 'english 2'];
   let list = $derived(names.length >= 3 ? names : example);
@@ -27,7 +29,7 @@
 <div class="demo">
   <p class="caption">{tt('rangeExample', { range: String(shown) })}</p>
   <div class="stage">
-    <span class="key" class:down>⇧</span>
+    <span class="key" class:down class:long={[...cap].length > 3}>{cap}</span>
     <ol>
       {#each list as name, index}
         <li class:range={loopSet.includes(index)} class:current={index === current}>
@@ -43,6 +45,7 @@
   .demo { display: flex; flex-direction: column; gap: .5rem; }
   .caption { margin: 0; font-weight: 700; font-size: .9em; }
   .stage { display: flex; align-items: flex-start; gap: 1rem; }
+  .key.long { width: auto; min-width: 64px; padding: 0 .4rem; font-size: 13px; }
   .key { width: 64px; height: 38px; flex: none; display: flex; align-items: center; justify-content: center; border-radius: 5px;
     border: 1px solid color-mix(in srgb, var(--primary) 50%, transparent); font-size: 18px; transition: background .1s, color .1s; }
   .key.down { background: var(--primary); color: var(--background); }
