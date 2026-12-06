@@ -45,14 +45,14 @@ const copy = {
     zh: 'siêw việt 输入按读音选择：每个音一次选择。“quốc” 是 c · uô · c；输出 quốc ngữ 时，空格选择 “quốc”（声调键仍写出 cuốc、cuộc…）。'
   },
   outputSieuviet: {
-    vi: 'cách viết siêw việt viết đúng những âm bạn chọn: c · uô · c · sắc → cuốc, c · ua · ∅ · sắc → cuá, ch · a · w · huyền → chàw.',
-    en: 'siêw việt output writes the sounds as you chose them: c · uô · c · sắc → cuốc, c · ua · ∅ · sắc → cuá, ch · a · w · huyền → chàw.',
-    zh: 'siêw việt 输出按你选择的读音书写：c · uô · c · sắc → cuốc，c · ua · ∅ · sắc → cuá，ch · a · w · huyền → chàw。'
+    vi: 'cách viết siêw việt viết đúng những âm bạn chọn: c · uô · c · sắc → cuốc, c · wa · ∅ · sắc → cwá, ch · a · w · huyền → chàw.',
+    en: 'siêw việt output writes the sounds as you chose them: c · uô · c · sắc → cuốc, c · wa · ∅ · sắc → cwá, ch · a · w · huyền → chàw.',
+    zh: 'siêw việt 输出按你选择的读音书写：c · uô · c · sắc → cuốc，c · wa · ∅ · sắc → cwá，ch · a · w · huyền → chàw。'
   },
   outputQuocNgu: {
-    vi: 'cách viết quốc ngữ đổi mỗi từ đã xong sang chính tả chuẩn: c · ua · ∅ · sắc → quá, ch · a · w · huyền → chào. riêng "quốc" là ngoại lệ: sau c · uô · c, dấu cách chọn "quốc". phần chưa xong vẫn hiện theo âm.',
-    en: 'quốc ngữ output turns each finished word into standard spelling: c · ua · ∅ · sắc → quá, ch · a · w · huyền → chào. "quốc" is the exception: after c · uô · c, space chooses "quốc". unfinished text stays phonetic.',
-    zh: 'quốc ngữ 输出把每个完成的词转换为标准拼写：c · ua · ∅ · sắc → quá，ch · a · w · huyền → chào。“quốc” 是例外：在 c · uô · c 之后，空格选择 “quốc”。未完成的部分仍按读音显示。'
+    vi: 'cách viết quốc ngữ đổi mỗi từ đã xong sang chính tả chuẩn: c · wa · ∅ · sắc → quá, ch · a · w · huyền → chào. riêng "quốc" là ngoại lệ: sau c · uô · c, dấu cách chọn "quốc". phần chưa xong vẫn hiện theo âm.',
+    en: 'quốc ngữ output turns each finished word into standard spelling: c · wa · ∅ · sắc → quá, ch · a · w · huyền → chào. "quốc" is the exception: after c · uô · c, space chooses "quốc". unfinished text stays phonetic.',
+    zh: 'quốc ngữ 输出把每个完成的词转换为标准拼写：c · wa · ∅ · sắc → quá，ch · a · w · huyền → chào。“quốc” 是例外：在 c · uô · c 之后，空格选择 “quốc”。未完成的部分仍按读音显示。'
   },
   typingDemoCaption: {
     vi: 'bàn phím này gõ "xin chào việt nam", từng phím một, đúng như khi bạn gõ.',

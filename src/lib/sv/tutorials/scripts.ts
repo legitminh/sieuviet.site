@@ -29,9 +29,9 @@ const roundGreeting: DemoStep[] = [
  *  siêw việt writes the sounds: c · uô · c · sắc → cuốc. */
 export const quoc = (inputMode: string, outputType = 'quốc ngữ'): DemoStep[] => typed[inputMode] ? keys(typed[inputMode].quoc) :
   [{ pick: ['c'] }, { pick: ['uô'] }, { pick: ['c'] }, outputType === 'quốc ngữ' ? { space: true } : { pick: [...tone.sắc] }];
-/** "mệt quá!": a mark right after a syllable, for adaptive punctuation. quá is c · ua · ∅ · sắc. */
+/** "mệt quá!": a mark right after a syllable, for adaptive punctuation. quá is c · wa · ∅ · sắc. */
 export const tired = (inputMode: string): DemoStep[] => typed[inputMode] ? [...keys(typed[inputMode].tired), { literal: '!' }] : [
   ...syllable(['m'], ['ê'], ['t'], 'nặng'),
-  ...syllable(['c'], ['ua'], none, 'sắc'),
+  ...syllable(['c'], ['wa'], none, 'sắc'),
   { literal: '!' }
 ];

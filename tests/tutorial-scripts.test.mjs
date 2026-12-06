@@ -39,7 +39,7 @@ for (const keyboard of setups) {
   await expect(keyboard, quoc(keyboard.inputMode, keyboard.outputType), qn ? 'quốc ' : 'cuốc ', 'quoc');
   // Telex and VNI end the syllable at the mark itself (no automatic space to adapt), so both settings type "quá!".
   const typedMode = ['telex', 'VNI'].includes(keyboard.inputMode);
-  const tiredWord = qn ? 'mệt quá' : 'mệt cuá';
+  const tiredWord = qn ? 'mệt quá' : 'mệt cwá';
   await expect(keyboard, tired(keyboard.inputMode), typedMode ? `${tiredWord}!` : `${tiredWord}! `, 'tired');
   await expect({ ...keyboard, adaptivePunctuation: false }, tired(keyboard.inputMode), typedMode ? `${tiredWord}!` : `${tiredWord} !`, 'tired');
 }

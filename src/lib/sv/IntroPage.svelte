@@ -11,7 +11,7 @@
       example: 'chào → ch · a · w · huyền (phím j s w f) · muốn → m · uô · n · sắc (phím m o n d)',
       manage: 'siêw việt quản lý một danh sách bàn phím. mỗi bàn phím có ngôn ngữ, bố cục và cách viết riêng. nhấn phím chuyển (mặc định là chạm shift trái) hoặc nút quả địa cầu để chuyển sang bàn phím tiếp theo.',
       cursor: 'trên điện thoại, giữ dấu cách rồi kéo để di chuyển con trỏ. chạm shift để viết hoa chữ tiếp theo, chạm hai lần để khóa chữ hoa; giữ quả địa cầu rồi kéo ra để chọn bàn phím.',
-      modes: 'siêw việt là cách viết mặc định (chàw, cuá). quốc ngữ đổi từ đã hoàn tất sang chính tả chuẩn (chào, quá) với cùng quy trình bốn lựa chọn. ai quen telex hoặc VNI có thể gõ bằng kiểu nhập đó.',
+      modes: 'siêw việt là cách viết mặc định (chàw, cwá). quốc ngữ đổi từ đã hoàn tất sang chính tả chuẩn (chào, quá) với cùng quy trình bốn lựa chọn. ai quen telex hoặc VNI có thể gõ bằng kiểu nhập đó.',
       download: 'mã nguồn và bản phát hành', source: 'mã nguồn', portfolio: 'minh.website'
     },
     en: {
@@ -21,7 +21,7 @@
       example: 'chào → ch · a · w · huyền (keys j s w f) · muốn → m · uô · n · sắc (keys m o n d)',
       manage: 'siêw việt manages a list of keyboards. each keyboard has its own language, layout and output. press the switch key (a left shift tap by default) or the globe to move to the next keyboard.',
       cursor: 'on phones, hold space and drag to move the cursor. tap shift to capitalize the next letter, double tap for caps lock; hold the globe and drag out to pick a keyboard.',
-      modes: 'siêw việt is the default output (chàw, cuá). quốc ngữ turns completed words into standard spelling (chào, quá) with the same four-choice flow. telex and VNI typists can keep their own input.',
+      modes: 'siêw việt is the default output (chàw, cwá). quốc ngữ turns completed words into standard spelling (chào, quá) with the same four-choice flow. telex and VNI typists can keep their own input.',
       download: 'source and releases', source: 'source', portfolio: 'minh.website'
     },
     zh: {
@@ -31,7 +31,7 @@
       example: 'chào → ch · a · w · huyền（按键 j s w f）· muốn → m · uô · n · sắc（按键 m o n d）',
       manage: 'siêw việt 管理一个键盘列表。每个键盘都有自己的语言、布局和输出。按切换键（默认轻点左 shift）或地球键切换到下一个键盘。',
       cursor: '在手机上，按住空格并拖动来移动光标。轻点 shift 让下一个字母大写，连按两次锁定大写；按住地球键并向外拖动即可选择键盘。',
-      modes: 'siêw việt 是默认输出（chàw、cuá）。quốc ngữ 用同样的四步流程把完成的词转换为标准拼写（chào、quá）。习惯 telex 或 VNI 的用户也可以用这两种输入方式。',
+      modes: 'siêw việt 是默认输出（chàw、cwá）。quốc ngữ 用同样的四步流程把完成的词转换为标准拼写（chào、quá）。习惯 telex 或 VNI 的用户也可以用这两种输入方式。',
       download: '源代码和发行版', source: '源代码', portfolio: 'minh.website'
     }
   } as const;
