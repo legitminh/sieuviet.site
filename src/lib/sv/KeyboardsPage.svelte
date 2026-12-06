@@ -1,8 +1,8 @@
 <script lang="ts">
-  // Keyboard management, matching the Mac settings window: the list switched
-  // by a Shift tap, each keyboard's language, input and output, and the tap limit.
+  // Keyboard management, matching the Mac settings window: the list the switch key (or the globe)
+  // moves through, each keyboard's language, input, arrangement and output, the switch key and its tap limit.
   import { Button, LineText, NumberBox, SubKeyframe, type SubKeyframeItem } from '@legitminh/keyflow';
-  import { keyboards, paradigms, defaultShiftTapSeconds, dragSelectionPlatforms, pickerPlatforms, shiftTapRange, defaultShiftShuffleRange, shiftShuffleLimits, type InputMode, type InputType, type KeyboardLanguage, type OutputType } from './keyboards.svelte';
+  import { keyboards, paradigms, arrangements, defaultShiftTapSeconds, dragSelectionPlatforms, pickerPlatforms, shiftTapRange, defaultShiftShuffleRange, shiftShuffleLimits, type Arrangement, type InputMode, type InputType, type KeyboardLanguage, type OutputType } from './keyboards.svelte';
   import { t, ui } from './copy.svelte';
   import Tutorial from './tutorials/Tutorial.svelte';
   import TypingDemo from './tutorials/TypingDemo.svelte';
@@ -15,15 +15,23 @@
   import DoubleShiftDemo from './tutorials/DoubleShiftDemo.svelte';
   import SpaceCursorDemo from './tutorials/SpaceCursorDemo.svelte';
   import PinyinDemo from './tutorials/PinyinDemo.svelte';
+  import SwitchKeyField from './SwitchKeyField.svelte';
+  import { isMacLike, modifierOnly, switchKeyShort } from './switch-key';
   import { greeting, quoc, tired } from './tutorials/scripts';
   import { tt } from './tutorials/copy';
 
   const languageName = (language: KeyboardLanguage) => t(language === 'vi' ? 'vietnamese' : language === 'en' ? 'english' : 'keyboardLanguage.chinese');
-  const outputName = (output: OutputType) => output === 'literal' ? t('literalOutput') : output === 'sieuviet' ? 'siêu việt'
+  const outputName = (output: OutputType) => output === 'literal' ? t('literalOutput') : output === 'sieuviet' ? 'siêw việt'
     : output === 'Simplified Chinese' ? t('simplifiedChinese') : output;
   /** Chinese inputs are named for what they are: standard pinyin or shuangpin. */
   const inputName = (input: InputType) => input === 'Pinyin' ? t('pinyinInput') : input === 'Microsoft Shuangpin' ? t('shuangpinInput') : input;
-  const modeName = (mode: InputMode) => mode === 'sieuviet' ? 'siêu việt' : mode;
+  const modeName = (mode: InputMode) => mode === 'sieuviet' ? 'siêw việt' : mode === 'telex' ? 'Telex' : mode;
+  const arrangementName = (arrangement: Arrangement) => t(arrangement === 'staggered' ? 'arrangement.staggered' : 'arrangement.ortholinear');
+  /** Layout, input and output are menus too, so each can grow to any number of options. */
+  const choiceItems = <T extends string>(options: readonly T[], current: T, name: (value: T) => string,
+    choose: (value: T) => void): SubKeyframeItem[] => options.map((value) => ({
+    id: value, label: `${current === value ? '✓ ' : ''}${name(value)}`, on_select: () => choose(value)
+  }));
   /** Each keyboard's language is a dropdown of the languages this app offers. */
   const languageItems = (id: string, current: KeyboardLanguage): SubKeyframeItem[] => keyboards.languages.map((language) => ({
     id: language, label: `${current === language ? '✓ ' : ''}${languageName(language)}`,
@@ -32,9 +40,8 @@
   /** The field's label already names the setting; its button only says on or off. */
   const onOff = (value: boolean) => value ? `✓ ${t('on')}` : `○ ${t('off')}`;
   /** The Vietnamese typing tutorial says how this keyboard's layout, input and output behave. */
-  const typingLines = (profile: { inputType: string; inputMode: string; outputType: string }) => [tt('typingFlow'),
-    tt(profile.inputType === 'grid4x8' ? 'layoutGrid' : 'layoutAscii'),
-    tt(profile.inputMode === 'quốc ngữ' ? 'modeQuocNgu' : 'modeSieuviet'),
+  const typingLines = (profile: { inputMode: string; outputType: string }) => [tt('typingFlow'), tt('layoutAscii'),
+    tt(profile.inputMode === 'telex' ? 'modeTelex' : profile.inputMode === 'VNI' ? 'modeVni' : 'modeSieuviet'),
     tt(profile.outputType === 'quốc ngữ' ? 'outputQuocNgu' : 'outputSieuviet'), tt('typingEmpty')];
   let names = $derived(keyboards.state.profiles.map((profile) => keyboards.displayName(profile)));
   /** Pickers and the space bar name keyboards by language ("tiếng anh 2"); the demos do too. */
@@ -43,6 +50,12 @@
   let activeIndex = $derived(Math.max(0, keyboards.state.profiles.findIndex((profile) => profile.id === keyboards.state.activeID)));
   let seconds = $state(keyboards.state.shiftTapSeconds);
   $effect(() => { seconds = keyboards.state.shiftTapSeconds; });
+  /** The switch key as a key cap in the demos ("⇧" by default), and whether it switches on a tap. */
+  let switchCap = $derived(switchKeyShort(keyboards.state.switchKey, isMacLike(keyboards.platform)));
+  let switchTaps = $derived(modifierOnly(keyboards.state.switchKey));
+  /** Phones and tablets switch with the globe; only computers have a switch key. */
+  const coarse = typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches;
+  let computer = $derived(!['ios', 'android'].includes(keyboards.platform) && !(keyboards.platform === 'web' && coarse));
   let shuffleRange = $state(keyboards.state.shiftShuffleRange);
   $effect(() => { shuffleRange = keyboards.state.shiftShuffleRange; });
 </script>
@@ -51,7 +64,7 @@
   <div class="heading-row">
     <span class="title-row"><LineText><h2>{t('keyboardsHeading')}</h2></LineText>
       <Tutorial name={t('keyboardsHeading')} lines={[tt('listLines'), tt('nameFlash')]}>
-        {#snippet demo()}<KeyboardListDemo {names} {labels} active={activeIndex} />{/snippet}
+        {#snippet demo()}<KeyboardListDemo {names} {labels} active={activeIndex} cap={computer ? switchCap : '🌐'} />{/snippet}
       </Tutorial></span>
     <Button on_close={() => keyboards.add()}>+ {t('addKeyboard')}</Button>
   </div>
@@ -70,7 +83,7 @@
           {#if profile.language === 'vi'}
             <!-- How typing works on this keyboard: its own layout, input and output, typed by the real core. -->
             <Tutorial name={tt('typingTitle', { name })} lines={typingLines(profile)}>
-              {#snippet demo()}<TypingDemo keyboard={profile} script={greeting} />
+              {#snippet demo()}<TypingDemo keyboard={profile} script={greeting(profile.inputMode)} />
                 <p class="tutorial-note">{tt('typingDemoCaption')}</p>{/snippet}
             </Tutorial>
           {/if}
@@ -84,7 +97,6 @@
         </div>
         {#if paradigms[profile.language].inputs.length > 1}
           <div class="field" role="group" aria-label={t('inputProfile', { name })}>
-            <span class="label">{t('inputLabel')}</span>
             {#if profile.language === 'zh'}
               <!-- Both Chinese inputs type 中国: every letter of the pinyin, or two keys a syllable. -->
               <Tutorial name={t('inputLabel')} lines={[tt('pinyinStandard'), tt('pinyinShuangpin')]}>
@@ -95,74 +107,80 @@
                     {/each}
                   </div>{/snippet}
               </Tutorial>
-            {:else}
-              <Tutorial name={t('inputLabel')} lines={[tt('layoutAscii'), tt('layoutGrid')]}>
-                {#snippet demo()}<p class="tutorial-note">{tt('layoutCompare')}</p>
-                  <div class="tutorial-compare">
-                    {#each paradigms[profile.language].inputs as inputType}
-                      <TypingDemo title={inputType} keyboard={{ ...profile, inputType }} script={quoc(profile.inputMode)} />
-                    {/each}
-                  </div>{/snippet}
-              </Tutorial>
             {/if}
-            {#each paradigms[profile.language].inputs as inputType}
-              <Button on_close={() => keyboards.update(profile.id, { inputType })}>
-                <span class:chosen={profile.inputType === inputType}>{inputName(inputType)}</span>
-              </Button>
-            {/each}
+            <span class="label">{t('inputLabel')}</span>
+            <SubKeyframe label={t('inputProfile', { name })} backLabel={t('back')} presentation="overlay" class="choice-menu"
+              items={choiceItems(paradigms[profile.language].inputs, profile.inputType, inputName, (inputType) => keyboards.update(profile.id, { inputType }))}>
+              {#snippet triggerContent()}<span class="chosen">{inputName(profile.inputType)}</span> ▾{/snippet}
+            </SubKeyframe>
           </div>
         {/if}
         {#if paradigms[profile.language].modes.length > 1}
           <div class="field" role="group" aria-label={t('inputModeProfile', { name })}>
-            <span class="label">{t('inputModeLabel')}</span>
-            <Tutorial name={t('inputModeLabel')} lines={[tt('modeSieuviet'), tt('modeQuocNgu')]}>
+            <Tutorial name={t('inputModeLabel')} lines={[tt('modeSieuviet'), tt('modeTelex'), tt('modeVni')]}>
               {#snippet demo()}<p class="tutorial-note">{tt('modeCompare')}</p>
                 <div class="tutorial-compare">
                   {#each paradigms[profile.language].modes as inputMode}
-                    <TypingDemo title={modeName(inputMode)} keyboard={{ ...profile, inputMode, outputType: 'quốc ngữ' }} script={quoc(inputMode)} />
+                    <TypingDemo title={modeName(inputMode)} keyboard={{ ...profile, inputMode, outputType: 'quốc ngữ' }} script={quoc(inputMode, 'quốc ngữ')} />
                   {/each}
                 </div>{/snippet}
             </Tutorial>
-            {#each paradigms[profile.language].modes as inputMode}
-              <Button on_close={() => keyboards.update(profile.id, { inputMode })}>
-                <span class:chosen={profile.inputMode === inputMode}>{modeName(inputMode)}</span>
-              </Button>
-            {/each}
+            <span class="label">{t('inputModeLabel')}</span>
+            <SubKeyframe label={t('inputModeProfile', { name })} backLabel={t('back')} presentation="overlay" class="choice-menu"
+              items={choiceItems(paradigms[profile.language].modes, profile.inputMode, modeName, (inputMode) => keyboards.update(profile.id, { inputMode }))}>
+              {#snippet triggerContent()}<span class="chosen">{modeName(profile.inputMode)}</span> ▾{/snippet}
+            </SubKeyframe>
           </div>
         {/if}
+        <!-- Every keyboard: keys in straight columns, or staggered like a regular keyboard (Apple's Telex layout on phones). -->
+        <div class="field" role="group" aria-label={t('arrangementProfile', { name })}>
+          <Tutorial name={t('arrangementLabel')} lines={[t('arrangementHelp'), tt('arrangementLines')]}>
+            {#snippet demo()}<p class="tutorial-note">{tt('arrangementCompare')}</p>
+              <div class="tutorial-compare">
+                {#each arrangements as arrangement}
+                  <TypingDemo title={arrangementName(arrangement)} keyboard={{ ...profile, inputType: 'ascii+',
+                    inputMode: profile.language === 'vi' ? profile.inputMode : 'sieuviet', outputType: profile.language === 'vi' ? profile.outputType : 'sieuviet', arrangement }}
+                    script={greeting(profile.language === 'vi' ? profile.inputMode : 'sieuviet')} />
+                {/each}
+              </div>{/snippet}
+          </Tutorial>
+          <span class="label">{t('arrangementLabel')}</span>
+          <SubKeyframe label={t('arrangementProfile', { name })} backLabel={t('back')} presentation="overlay" class="choice-menu"
+            items={choiceItems(arrangements, profile.arrangement, arrangementName, (arrangement) => keyboards.update(profile.id, { arrangement }))}>
+            {#snippet triggerContent()}<span class="chosen">{arrangementName(profile.arrangement)}</span> ▾{/snippet}
+          </SubKeyframe>
+        </div>
         {#if paradigms[profile.language].outputs.length > 1}
           <div class="field" role="group" aria-label={t('outputProfile', { name })}>
-            <span class="label">{t('outputLabel')}</span>
             {#if profile.language === 'vi'}
               <Tutorial name={t('outputLabel')} lines={[tt('outputSieuviet'), tt('outputQuocNgu')]}>
                 {#snippet demo()}<p class="tutorial-note">{tt('outputCompare')}</p>
                   <div class="tutorial-compare">
                     {#each paradigms[profile.language].outputs as outputType}
-                      <TypingDemo title={outputName(outputType)} keyboard={{ ...profile, inputMode: 'sieuviet', outputType }} script={quoc('sieuviet')} />
+                      <TypingDemo title={outputName(outputType)} keyboard={{ ...profile, inputMode: 'sieuviet', outputType }} script={quoc('sieuviet', outputType)} />
                     {/each}
                   </div>{/snippet}
               </Tutorial>
             {/if}
-            {#each paradigms[profile.language].outputs as outputType}
-              <Button on_close={() => keyboards.update(profile.id, { outputType })}>
-                <span class:chosen={profile.outputType === outputType}>{outputName(outputType)}</span>
-              </Button>
-            {/each}
+            <span class="label">{t('outputLabel')}</span>
+            <SubKeyframe label={t('outputProfile', { name })} backLabel={t('back')} presentation="overlay" class="choice-menu"
+              items={choiceItems(paradigms[profile.language].outputs, profile.outputType, outputName, (outputType) => keyboards.update(profile.id, { outputType }))}>
+              {#snippet triggerContent()}<span class="chosen">{outputName(profile.outputType)}</span> ▾{/snippet}
+            </SubKeyframe>
           </div>
         {/if}
         <div class="field" role="group" aria-label={t('showProfile', { name })}>
-          <span class="label">{t('showKeyboard')}</span>
           <Tutorial name={t('showKeyboard')} lines={[tt('guideLines'), tt('spaceLines')]}>
             {#snippet demo()}<GuideDemo />{/snippet}
             {#snippet more()}<figure class="tutorial-figure"><SpaceCursorDemo /></figure>{/snippet}
           </Tutorial>
+          <span class="label">{t('showKeyboard')}</span>
           <Button on_close={() => keyboards.update(profile.id, { showVirtualKeyboard: !profile.showVirtualKeyboard })}>
             <span class:chosen={profile.showVirtualKeyboard}>{onOff(profile.showVirtualKeyboard)}</span>
           </Button>
         </div>
         {#if profile.language === 'vi'}
           <div class="field" role="group" aria-label={t('adaptivePunctuation') + ': ' + name}>
-            <span class="label">{t('adaptivePunctuation')}</span>
             <Tutorial name={t('adaptivePunctuation')} lines={[tt('punctuationLines'), t('adaptivePunctuationHelp')]}>
               {#snippet demo()}<div class="tutorial-compare">
                 {#each [true, false] as adaptivePunctuation}
@@ -170,16 +188,17 @@
                 {/each}
               </div>{/snippet}
             </Tutorial>
+            <span class="label">{t('adaptivePunctuation')}</span>
             <Button on_close={() => keyboards.update(profile.id, { adaptivePunctuation: !profile.adaptivePunctuation })}>
               <span class:chosen={profile.adaptivePunctuation}>{onOff(profile.adaptivePunctuation)}</span>
             </Button>
           </div>
         {/if}
         <div class="field" role="group" aria-label={t('suggestions') + ': ' + name}>
-          <span class="label">{t('suggestions')}</span>
           <Tutorial name={t('suggestions')} lines={profile.language === 'zh' ? [tt('suggestionsLines')] : [tt('suggestionsLines'), tt('suggestionsPick')]}>
             {#snippet demo()}<SuggestionsDemo />{/snippet}
           </Tutorial>
+          <span class="label">{t('suggestions')}</span>
           <Button on_close={() => keyboards.update(profile.id, { suggestionsEnabled: !profile.suggestionsEnabled })}>
             <span class:chosen={profile.suggestionsEnabled}>{onOff(profile.suggestionsEnabled)}</span>
           </Button>
@@ -190,7 +209,6 @@
                 <LineText><p>{t('numberPicksHelp')}</p></LineText>
                 <LineText><p>{t('numberPicksDigit')}</p></LineText>
                 <LineText><p>{t('numberPicksMinus')}</p></LineText>
-                <LineText><p class="muted">{t('numberPicksGrid')}</p></LineText>
               {/snippet}
             </SubKeyframe>
           {/if}
@@ -199,32 +217,42 @@
     {/each}
   </ol>
 
+  {#if computer}
+    <div class="field" role="group" aria-label={t('switchKey')}>
+      <Tutorial name={t('switchKey')} lines={[t('switchKeyHelp'), tt('shiftLines')]}>
+        {#snippet demo()}<ShiftTapDemo limit={keyboards.state.shiftTapSeconds} current={names[activeIndex] ?? ''}
+          next={names[(activeIndex + 1) % Math.max(1, names.length)] ?? ''} cap={switchCap} taps={switchTaps} />{/snippet}
+      </Tutorial>
+      <span class="label">{t('switchKey')}</span>
+      <SwitchKeyField />
+    </div>
+  {/if}
   <div class="field" role="group" aria-label={t('shiftLimit')}>
-    <span class="label">{t('shiftLimit')}</span>
     <Tutorial name={t('shiftLimit')} lines={[tt('shiftLines')]}>
       {#snippet demo()}<ShiftTapDemo limit={keyboards.state.shiftTapSeconds} current={names[activeIndex] ?? ''}
-        next={names[(activeIndex + 1) % Math.max(1, names.length)] ?? ''} />{/snippet}
+        next={names[(activeIndex + 1) % Math.max(1, names.length)] ?? ''} cap={switchCap} taps={switchTaps} />{/snippet}
     </Tutorial>
+    <span class="label">{t('shiftLimit')}</span>
     <NumberBox bind:value={seconds} min={shiftTapRange[0]} max={shiftTapRange[1]} step={0.01} label={t('shiftLimit')}
       onchange={(value) => keyboards.setShiftTapSeconds(value)} />
     <span>{t('seconds')}</span>
     <Button on_close={() => keyboards.setShiftTapSeconds(defaultShiftTapSeconds)}>{t('reset')}</Button>
   </div>
   <div class="field" role="group" aria-label={t('shiftShuffleRange')}>
-    <span class="label">{t('shiftShuffleRange')}</span>
     <Tutorial name={t('shiftShuffleRange')} lines={[tt('rangeLines')]}>
-      {#snippet demo()}<RangeDemo names={labels} range={keyboards.state.shiftShuffleRange} active={activeIndex} />{/snippet}
+      {#snippet demo()}<RangeDemo names={labels} range={keyboards.state.shiftShuffleRange} active={activeIndex} cap={computer ? switchCap : '🌐'} />{/snippet}
     </Tutorial>
+    <span class="label">{t('shiftShuffleRange')}</span>
     <NumberBox bind:value={shuffleRange} min={shiftShuffleLimits[0]} max={shiftShuffleLimits[1]} step={1} label={t('shiftShuffleRange')}
       onchange={(value) => keyboards.setShiftShuffleRange(value)} />
     <Button on_close={() => keyboards.setShiftShuffleRange(defaultShiftShuffleRange)}>{t('reset')}</Button>
   </div>
   {#if dragSelectionPlatforms.includes(keyboards.platform)}
     <div class="field" role="group" aria-label={t('keyboardDragSelection')}>
-      <span class="label">{t('keyboardDragSelection')}</span>
       <Tutorial name={t('keyboardDragSelection')} lines={[tt('dragLines'), tt('dragStill')]}>
         {#snippet demo()}<DragPickerDemo names={labels} {inRange} active={activeIndex} />{/snippet}
       </Tutorial>
+      <span class="label">{t('keyboardDragSelection')}</span>
       <Button on_close={() => keyboards.setKeyboardDragSelection(!keyboards.state.keyboardDragSelection)}>
         <span class:chosen={keyboards.state.keyboardDragSelection}>{onOff(keyboards.state.keyboardDragSelection)}</span>
       </Button>
@@ -232,10 +260,10 @@
   {/if}
   {#if pickerPlatforms.includes(keyboards.platform)}
     <div class="field" role="group" aria-label={t('shiftPicker')}>
-      <span class="label">{t('shiftPicker')}</span>
       <Tutorial name={t('shiftPicker')} lines={[tt('pickerLines'), tt('pickerKeys')]}>
-        {#snippet demo()}<DoubleShiftDemo names={labels} {inRange} active={activeIndex} />{/snippet}
+        {#snippet demo()}<DoubleShiftDemo names={labels} {inRange} active={activeIndex} cap={switchCap} />{/snippet}
       </Tutorial>
+      <span class="label">{t('shiftPicker')}</span>
       <Button on_close={() => keyboards.setShiftPicker(!keyboards.state.shiftPicker)}>
         <span class:chosen={keyboards.state.shiftPicker}>{onOff(keyboards.state.shiftPicker)}</span>
       </Button>
@@ -256,7 +284,7 @@
   .card.active { border-color: var(--primary); }
   .card-head { justify-content: space-between; }
   .actions { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
-  .label { min-width: 11ch; font-size: .8em; opacity: .65; }
+  .label { flex: 0 0 16ch; font-size: .8em; opacity: .65; }
   .chosen { font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
   .selected { font-size: .9em; }
 </style>

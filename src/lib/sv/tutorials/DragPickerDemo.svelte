@@ -1,5 +1,5 @@
 <script lang="ts">
-  // Hold Shift and drag out of it: every keyboard lists above the key, the finger
+  // Hold the globe and drag out of it: every keyboard lists above the key, the finger
   // slides to one and lets go, and the space bar names the keyboard it switched to.
   import { onMount } from 'svelte';
   import { Loop, during, track } from './loop.svelte';
@@ -9,8 +9,8 @@
   const loop = new Loop(8, 3.2);
   onMount(() => loop.start());
   let t = $derived(loop.time);
-  // The finger: down on Shift, up out of the key, then along the list.
-  // Slide to a keyboard outside the Shift loop when there is one, else the last other one.
+  // The finger: down on the globe, up out of the key, then along the list.
+  // Slide to a keyboard outside the switch range when there is one, else the last other one.
   let target = $derived.by(() => {
     const outside = names.findIndex((_, index) => index !== active && !inRange[index]);
     return outside >= 0 ? outside : names.length > 1 ? (active === names.length - 1 ? 0 : names.length - 1) : 0;
@@ -31,11 +31,13 @@
       {/each}
     </ol>
     <div class="row">
-      <span class="key shift" class:down>⇧</span>
+      <span class="key">123</span>
+      <span class="key globe" class:down><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" />
+        <ellipse cx="12" cy="12" rx="4" ry="9" /><path d="M3 12h18M4.6 7.5h14.8M4.6 16.5h14.8" /></svg></span>
       <span class="key space" class:flash={during(t, [4.4, 6.6])}>{during(t, [4.4, 6.6]) ? names[chosen] : tt('spaceLabel')}</span>
     </div>
     {#if t >= .4 && t < 4.6}
-      <span class="finger" class:down style:left="calc(32px + {x * 24}px)" style:bottom="calc(19px + {y === 0 ? 0 : 40 + (y - 1) * 32}px)"></span>
+      <span class="finger" class:down style:left="calc(61px + {x * 24}px)" style:bottom="calc(19px + {y === 0 ? 0 : 40 + (y - 1) * 32}px)"></span>
     {/if}
   </div>
   <Controls playing={loop.playing} toggle={() => loop.toggle()} restart={() => loop.restart()} />
@@ -53,8 +55,9 @@
   .row { display: flex; gap: 4px; }
   .key { height: 38px; display: flex; align-items: center; justify-content: center; border-radius: 5px;
     border: 1px solid color-mix(in srgb, var(--primary) 50%, transparent); transition: background .1s, color .1s; }
-  .shift { width: 64px; font-size: 18px; }
-  .shift.down { background: var(--primary); color: var(--background); }
+  .key:not(.space) { width: 38px; flex: none; font-size: 12px; }
+  .globe svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+  .globe.down { background: var(--primary); color: var(--background); }
   .space { flex: 1 1 auto; font-size: 13px; }
   .space.flash { font-weight: 700; border-color: var(--primary); }
   .finger { position: absolute; width: 22px; height: 22px; margin: 0 0 -11px -11px; border-radius: 50%; pointer-events: none;

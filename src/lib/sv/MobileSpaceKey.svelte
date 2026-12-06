@@ -1,6 +1,10 @@
 <script lang="ts">
-  let { onpress, ondragstart, onmove, onlines, ondragend, pressed = false, label = "space", name = null }: {
+  let { onpress, ondragstart, onmove, onlines, ondragend, pressed = false, label = "space", name = null, choice = '', span = 2 }: {
     label?: string;
+    /** What Space chooses now ("quốc" after c + uô + c with quốc ngữ output); shown for as long as it is offered. */
+    choice?: string;
+    /** Grid columns the key spans (two units of the ortholinear 10-unit rows; one column of the staggered bottom row). */
+    span?: number;
     /** The keyboard just switched to; the space bar names it for a moment, then fades back. */
     name?: { text: string } | null;
     onpress: () => void;
@@ -88,16 +92,20 @@
 <button
   type="button"
   class:pressed={pressed || dragging}
+  class:choice={!!choice}
   aria-label={label}
+  style:grid-column="span {span}"
+  style:flex-grow={span}
   onpointerdown={down}
   onpointermove={move}
   onpointerup={up}
   onpointercancel={reset}
-><span class="name" class:showing aria-hidden="true">{shownName}</span></button>
+><span class="name" class:showing={showing || !!choice} aria-hidden="true">{showing || !choice ? shownName : choice}</span></button>
 
 <style>
+  /* Two units of the touch keyboard's 10-unit rows by default (see span). */
   button {
-    flex: 5.6 1 0;
+    flex: 2 1 0;
     min-width: 0;
     min-height: var(--keyboard-key-height, 42px);
     padding: 0;
@@ -108,10 +116,12 @@
     touch-action: none;
   }
   .name {
-    display: block; overflow: hidden; padding: 0 6px; font-size: 13px; text-overflow: ellipsis; white-space: nowrap;
+    display: block; overflow: hidden; padding: 0 6px; font-size: 13px; text-align: center; text-overflow: ellipsis; white-space: nowrap;
     opacity: 0; transition: opacity .4s ease;
   }
   .name.showing { opacity: 1; transition: none; }
+  /* The space choice ("quốc") reads like a key label. */
+  button.choice .name { font-size: 16px; }
   button:active, button.pressed {
     background: var(--space-color, currentColor);
   }

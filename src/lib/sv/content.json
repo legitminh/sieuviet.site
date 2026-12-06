@@ -130,24 +130,24 @@
     "zh": "声母 → 介音 + 主元音 → 韵尾 → 声调，然后空格。quốc ngữ 会把完整的词转换为标准越南语；未完成的部分保持拼音形式。"
   },
   "shiftLimit": {
-    "vi": "thời gian nhấn shift trái",
-    "en": "left shift tap limit",
-    "zh": "左 shift 轻点时限"
+    "vi": "thời gian chạm phím chuyển",
+    "en": "switch key tap limit",
+    "zh": "切换键轻点时限"
   },
   "shiftLimitHelp": {
-    "vi": "chạm riêng để chuyển sang bàn phím tiếp theo. giữ hoặc dùng cùng phím khác để dùng shift bình thường.",
-    "en": "tap alone to switch to the next keyboard. hold or use with another key for normal shift.",
-    "zh": "单独轻点切换到下一个键盘。按住或与其他键一起使用即为普通 shift。"
+    "vi": "khi phím chuyển chỉ gồm phím bổ trợ (như shift trái), chạm riêng để chuyển bàn phím. giữ hoặc dùng cùng phím khác thì phím vẫn hoạt động bình thường.",
+    "en": "when the switch key is only modifiers (like left shift), tap it alone to switch keyboards. hold it or use it with another key and it works as usual.",
+    "zh": "当切换键只由修饰键组成（如左 shift）时，单独轻点即可切换键盘。按住或与其他键一起使用则照常工作。"
   },
   "shiftShuffleRange": {
-    "vi": "số bàn phím shift chuyển qua",
-    "en": "shift shuffle range",
-    "zh": "shift 切换范围"
+    "vi": "số bàn phím xoay vòng",
+    "en": "switch range",
+    "zh": "切换范围"
   },
   "shiftShuffleRangeHelp": {
-    "vi": "một lần nhấn shift chỉ chuyển giữa từng ấy bàn phím bạn dùng gần đây nhất. 0 là tất cả bàn phím.",
-    "en": "a shift tap only moves among this many of your most recently used keyboards. 0 means every keyboard.",
-    "zh": "轻点 shift 只在最近使用的这么多个键盘之间切换。0 表示所有键盘。"
+    "vi": "phím chuyển (hoặc nút quả địa cầu trên màn hình cảm ứng) chỉ chuyển giữa từng ấy bàn phím bạn dùng gần đây nhất. 0 là tất cả bàn phím.",
+    "en": "the switch key (or the globe on touch screens) only moves among this many of your most recently used keyboards. 0 means every keyboard.",
+    "zh": "切换键（触屏上为地球键）只在最近使用的这么多个键盘之间切换。0 表示所有键盘。"
   },
   "shiftLimitError": {
     "vi": "nhập từ 0,01 đến 5 giây. giá trị cũ vẫn được giữ.",
@@ -165,9 +165,9 @@
     "zh": "重置"
   },
   "resetShift": {
-    "vi": "đặt lại thời gian nhấn shift",
-    "en": "reset shift tap limit",
-    "zh": "重置 shift 轻点时限"
+    "vi": "đặt lại thời gian chạm",
+    "en": "reset tap limit",
+    "zh": "重置轻点时限"
   },
   "resetShiftHelp": {
     "vi": "khôi phục thời gian mặc định {seconds} giây",
@@ -180,19 +180,19 @@
     "zh": "隐藏并继续输入"
   },
   "reopenHelp": {
-    "vi": "mở siêu việt trong applications để cài đặt.",
-    "en": "open siêu việt in applications for settings.",
-    "zh": "在“应用程序”中打开 siêu việt 进行设置。"
+    "vi": "mở siêw việt trong applications để cài đặt.",
+    "en": "open siêw việt in applications for settings.",
+    "zh": "在“应用程序”中打开 siêw việt 进行设置。"
   },
   "hideApp": {
-    "vi": "ẩn siêu việt",
-    "en": "hide siêu việt",
-    "zh": "隐藏 siêu việt"
+    "vi": "ẩn siêw việt",
+    "en": "hide siêw việt",
+    "zh": "隐藏 siêw việt"
   },
   "quitApp": {
-    "vi": "thoát siêu việt",
-    "en": "quit siêu việt",
-    "zh": "退出 siêu việt"
+    "vi": "thoát siêw việt",
+    "en": "quit siêw việt",
+    "zh": "退出 siêw việt"
   },
   "tryKeyboard": {
     "vi": "thử bàn phím",
@@ -200,9 +200,9 @@
     "zh": "试用键盘"
   },
   "tryApp": {
-    "vi": "thử siêu việt",
-    "en": "try siêu việt",
-    "zh": "试用 siêu việt"
+    "vi": "thử siêw việt",
+    "en": "try siêw việt",
+    "zh": "试用 siêw việt"
   },
   "systemKeyboard": {
     "vi": "bàn phím hệ thống",
@@ -225,14 +225,14 @@
     "zh": "清除"
   },
   "useOtherApps": {
-    "vi": "dùng siêu việt trong ứng dụng khác",
-    "en": "use siêu việt in other apps",
-    "zh": "在其他应用中使用 siêu việt"
+    "vi": "dùng siêw việt trong ứng dụng khác",
+    "en": "use siêw việt in other apps",
+    "zh": "在其他应用中使用 siêw việt"
   },
   "iosEnableHelp": {
-    "vi": "1. mở cài đặt → cài đặt chung → bàn phím → bàn phím.\n2. chọn thêm bàn phím mới và chọn siêu việt.\n3. trong ô nhập, giữ phím địa cầu và chọn siêu việt.\n\nchọn bố cục và cách viết trong cài đặt của ứng dụng. không cần quyền truy cập đầy đủ.",
-    "en": "1. open settings → general → keyboard → keyboards.\n2. tap add new keyboard and choose siêu việt.\n3. in a text field, hold the globe key and choose siêu việt.\n\nchoose input and output in the app’s settings. full access is not required.",
-    "zh": "1. 打开“设置”→“通用”→“键盘”→“键盘”。\n2. 轻点“添加新键盘”，选择 siêu việt。\n3. 在文本框中按住地球键，选择 siêu việt。\n\n在应用的设置中选择输入和输出。无需“完全访问”。"
+    "vi": "1. mở cài đặt → cài đặt chung → bàn phím → bàn phím.\n2. chọn thêm bàn phím mới và chọn siêw việt.\n3. trong ô nhập, giữ phím địa cầu và chọn siêw việt.\n\nchọn bố cục và cách viết trong cài đặt của ứng dụng. không cần quyền truy cập đầy đủ.",
+    "en": "1. open settings → general → keyboard → keyboards.\n2. tap add new keyboard and choose siêw việt.\n3. in a text field, hold the globe key and choose siêw việt.\n\nchoose input and output in the app’s settings. full access is not required.",
+    "zh": "1. 打开“设置”→“通用”→“键盘”→“键盘”。\n2. 轻点“添加新键盘”，选择 siêw việt。\n3. 在文本框中按住地球键，选择 siêw việt。\n\n在应用的设置中选择输入和输出。无需“完全访问”。"
   },
   "openSettings": {
     "vi": "mở cài đặt",
@@ -265,9 +265,9 @@
     "zh": "声母 → 元音 → 韵尾 → 声调\n输入 má：选择 m → a → ∅ → sắc。输入 phở（quốc ngữ 输出）：选择 f → ơ → ∅ → hỏi。"
   },
   "androidEnableHelp": {
-    "vi": "bật siêu việt trong cài đặt android, rồi chọn làm bàn phím. bàn phím hoạt động ngoại tuyến.",
-    "en": "enable siêu việt in android settings, then select it as your keyboard. it works offline.",
-    "zh": "在 android 设置中启用 siêu việt，然后将其选为键盘。可离线使用。"
+    "vi": "bật siêw việt trong cài đặt android, rồi chọn làm bàn phím. bàn phím hoạt động ngoại tuyến.",
+    "en": "enable siêw việt in android settings, then select it as your keyboard. it works offline.",
+    "zh": "在 android 设置中启用 siêw việt，然后将其选为键盘。可离线使用。"
   },
   "iosSettingsHelp": {
     "vi": "bàn phím đọc lựa chọn đã lưu khi mở. không cần quyền truy cập đầy đủ.",
@@ -385,14 +385,14 @@
     "zh": "已保存。返回文本框后生效。"
   },
   "windowsPracticeHelp": {
-    "vi": "chọn siêu việt bằng win+space, rồi gõ thử tại đây:",
-    "en": "select siêu việt with win+space, then type here:",
-    "zh": "按 win+space 选择 siêu việt，然后在这里输入："
+    "vi": "chọn siêw việt bằng win+space, rồi gõ thử tại đây:",
+    "en": "select siêw việt with win+space, then type here:",
+    "zh": "按 win+space 选择 siêw việt，然后在这里输入："
   },
   "unmappedKeyHelp": {
-    "vi": "chọn phím được tô sáng, hoặc nhấn riêng shift để gõ ascii.",
-    "en": "choose a highlighted key, or tap shift for ascii.",
-    "zh": "选择高亮的键，或轻点 shift 切换到 ascii。"
+    "vi": "chọn phím được tô sáng, hoặc nhấn phím chuyển để gõ ascii.",
+    "en": "choose a highlighted key, or press the switch key for ascii.",
+    "zh": "选择高亮的键，或按切换键切换到 ascii。"
   },
   "installBuildFirst": {
     "vi": "hãy tạo bản dựng ứng dụng trước.",
@@ -420,9 +420,9 @@
     "zh": "启动：{path}"
   },
   "installMacHelp": {
-    "vi": "thêm siêu việt trong cài đặt hệ thống → bàn phím → nhập văn bản → sửa → +. tìm siêu việt hoặc tiếng việt.",
-    "en": "add siêu việt in system settings → keyboard → text input → edit → +. search for siêu việt or vietnamese.",
-    "zh": "在“系统设置”→“键盘”→“文字输入”→“编辑”→“+”中添加 siêu việt。搜索 siêu việt 或 vietnamese。"
+    "vi": "thêm siêw việt trong cài đặt hệ thống → bàn phím → nhập văn bản → sửa → +. tìm siêw việt hoặc tiếng việt.",
+    "en": "add siêw việt in system settings → keyboard → text input → edit → +. search for siêw việt or vietnamese.",
+    "zh": "在“系统设置”→“键盘”→“文字输入”→“编辑”→“+”中添加 siêw việt。搜索 siêw việt 或 vietnamese。"
   },
   "installMacLogin": {
     "vi": "nếu chưa thấy bàn phím, hãy đăng xuất rồi đăng nhập lại để macos làm mới danh sách bộ gõ.",
@@ -430,9 +430,9 @@
     "zh": "如果列表中没有该键盘，请注销后重新登录，让 macos 刷新输入法列表。"
   },
   "installMacVerified": {
-    "vi": "đã xác minh siêu việt đang chạy, pid {pid}, mã bản dựng {fingerprint}.",
-    "en": "verified running siêu việt, pid {pid}, build fingerprint {fingerprint}.",
-    "zh": "已确认 siêu việt 正在运行，pid {pid}，构建指纹 {fingerprint}。"
+    "vi": "đã xác minh siêw việt đang chạy, pid {pid}, mã bản dựng {fingerprint}.",
+    "en": "verified running siêw việt, pid {pid}, build fingerprint {fingerprint}.",
+    "zh": "已确认 siêw việt 正在运行，pid {pid}，构建指纹 {fingerprint}。"
   },
   "installMacNotRunning": {
     "vi": "đã xác minh gói ứng dụng đã cài, nhưng chưa khởi chạy được tiến trình macos mới.",
@@ -480,14 +480,14 @@
     "zh": "tsf 注册失败。请检查管理员权限，以及 powershell 与安装包的架构是否一致。"
   },
   "installWindowsRegistered": {
-    "vi": "đã đăng ký. chọn siêu việt bằng win+space. mở SieuvietSettings.exe để cài đặt và gõ thử. dùng -Language en để xem hướng dẫn cài bằng tiếng anh.",
-    "en": "registered. select siêu việt with win+space. open SieuvietSettings.exe for settings and practice. use -Language vi for vietnamese installation messages.",
-    "zh": "已注册。按 win+space 选择 siêu việt。打开 SieuvietSettings.exe 进行设置和练习。使用 -Language vi 显示越南语安装信息。"
+    "vi": "đã đăng ký. chọn siêw việt bằng win+space. mở SieuvietSettings.exe để cài đặt và gõ thử. dùng -Language en để xem hướng dẫn cài bằng tiếng anh.",
+    "en": "registered. select siêw việt with win+space. open SieuvietSettings.exe for settings and practice. use -Language vi for vietnamese installation messages.",
+    "zh": "已注册。按 win+space 选择 siêw việt。打开 SieuvietSettings.exe 进行设置和练习。使用 -Language vi 显示越南语安装信息。"
   },
   "installWindowsRemoved": {
-    "vi": "đã gỡ đăng ký siêu việt. cài đặt cá nhân vẫn được giữ.",
-    "en": "siêu việt registration was removed. personal settings were preserved.",
-    "zh": "已移除 siêu việt 注册。个人设置已保留。"
+    "vi": "đã gỡ đăng ký siêw việt. cài đặt cá nhân vẫn được giữ.",
+    "en": "siêw việt registration was removed. personal settings were preserved.",
+    "zh": "已移除 siêw việt 注册。个人设置已保留。"
   },
   "keyboardLanguage": {
     "vi": "ngôn ngữ",
@@ -515,9 +515,9 @@
     "zh": "键盘"
   },
   "keyboardsHelp": {
-    "vi": "chạm shift trái để chuyển sang bàn phím tiếp theo trong danh sách.",
-    "en": "tap left shift to move to the next keyboard in this list.",
-    "zh": "轻点左 shift 切换到列表中的下一个键盘。"
+    "vi": "nhấn phím chuyển (trên máy tính) hoặc nút quả địa cầu (trên màn hình cảm ứng) để chuyển sang bàn phím tiếp theo trong danh sách.",
+    "en": "press the switch key (on a computer) or the globe (on a touch screen) to move to the next keyboard in this list.",
+    "zh": "按切换键（电脑）或地球键（触屏）切换到列表中的下一个键盘。"
   },
   "pageIntro": {
     "vi": "giới thiệu",
@@ -540,9 +540,9 @@
     "zh": "正在使用 {name} 输入"
   },
   "tryHelp": {
-    "vi": "gõ bằng bàn phím thật hoặc bàn phím ảo. chạm shift để chuyển bàn phím. shift+enter hoặc esc để thoát.",
-    "en": "type with your keyboard or the on-screen one. tap shift to switch keyboards. shift+enter or esc exits.",
-    "zh": "用你的键盘或屏幕键盘输入。轻点 shift 切换键盘。按 shift+enter 或 esc 退出。"
+    "vi": "gõ bằng bàn phím thật hoặc bàn phím ảo. nhấn phím chuyển hoặc nút quả địa cầu để chuyển bàn phím. shift+enter hoặc esc để thoát.",
+    "en": "type with your keyboard or the on-screen one. press the switch key or the globe to switch keyboards. shift+enter or esc exits.",
+    "zh": "用你的键盘或屏幕键盘输入。按切换键或地球键切换键盘。按 shift+enter 或 esc 退出。"
   },
   "startTyping": {
     "vi": "bắt đầu gõ",
@@ -589,11 +589,6 @@
     "en": "to type a dash, press - twice: \"- -\" types \"-\".",
     "zh": "要输入短横线，按两次 -：\"- -\" 输入 \"-\"。"
   },
-  "numberPicksGrid": {
-    "vi": "bàn phím lưới 4×8 dùng hàng số để gõ, nên ở đó hãy chọn bằng tab hoặc chạm.",
-    "en": "the 4×8 grid types with its number row, so there pick with tab or a tap.",
-    "zh": "4×8 网格键盘用数字行输入，因此在那里请用 tab 或轻点选择。"
-  },
   "acceptSuggestionHelp": {
     "vi": "tab, chạm hoặc số của gợi ý để chọn. dấu cách không chọn gợi ý.",
     "en": "tab, a tap or its number accepts a suggestion. space never accepts one.",
@@ -630,9 +625,9 @@
     "zh": "双拼"
   },
   "shiftTapHelp": {
-    "vi": "nhấn nhanh một mình để đổi bàn phím. giữ hoặc kết hợp phím khác để dùng shift bình thường.",
-    "en": "tap alone for the next keyboard. hold or combine with another key for normal shift.",
-    "zh": "单独轻按可切换到下一个键盘。按住或与其他键组合则为普通 shift。"
+    "vi": "nhấn nhanh một mình để đổi bàn phím. giữ hoặc kết hợp phím khác để dùng bình thường.",
+    "en": "tap alone for the next keyboard. hold or combine with another key for normal use.",
+    "zh": "单独轻按可切换到下一个键盘。按住或与其他键组合则照常使用。"
   },
   "theme": {
     "vi": "màu giao diện",
@@ -750,9 +745,9 @@
     "zh": "拖动选择键盘"
   },
   "keyboardDragSelectionHelp": {
-    "vi": "trên màn hình cảm ứng, giữ shift rồi kéo ra khỏi phím để xem mọi bàn phím, kể cả bàn phím ngoài vòng shift. thả ngón tay trên bàn phím muốn dùng. bàn phím in đậm, gạch chân là bàn phím chạm shift cũng tới được.",
-    "en": "on touch screens, hold shift and drag out of it to see every keyboard, even ones outside the shift range. let go on the keyboard you want. bold, underlined keyboards are the ones a shift tap also reaches.",
-    "zh": "在触屏上，按住 shift 并拖出该键，即可看到所有键盘，包括 shift 轮换范围之外的键盘。在想用的键盘上松开手指。加粗并带下划线的键盘也可以通过轻点 shift 到达。"
+    "vi": "trên màn hình cảm ứng, giữ nút quả địa cầu rồi kéo ra ngoài để xem mọi bàn phím, kể cả bàn phím ngoài phạm vi xoay vòng. thả tay trên bàn phím bạn muốn. bàn phím in đậm, gạch chân là những bàn phím mà một lần chạm quả địa cầu cũng tới được.",
+    "en": "on touch screens, hold the globe and drag out of it to see every keyboard, even ones outside the switch range. let go on the keyboard you want. bold, underlined keyboards are the ones a globe tap also reaches.",
+    "zh": "在触屏上，按住地球键并向外拖动即可看到所有键盘，包括切换范围之外的键盘。在想要的键盘上松开。粗体加下划线的键盘也可通过轻点地球键到达。"
   },
   "dragToKeyboard": {
     "vi": "kéo tới bàn phím rồi thả",
@@ -770,13 +765,98 @@
     "zh": "按旁边的键 · ↑↓ 后按 return · esc 保持不变"
   },
   "shiftPicker": {
-    "vi": "nhấn shift hai lần",
-    "en": "double shift",
-    "zh": "连按两次 shift"
+    "vi": "nhấn phím chuyển hai lần",
+    "en": "double switch key",
+    "zh": "连按两次切换键"
   },
   "shiftPickerHelp": {
-    "vi": "trên máy tính, nhấn nhanh shift trái hai lần để hiện danh sách mọi bàn phím, rồi nhấn một phím để chọn, kể cả bàn phím ngoài phạm vi xoay vòng của shift. bàn phím trong phạm vi được in đậm và gạch chân.",
-    "en": "on a computer, tap left shift twice to list every keyboard, then press a key to pick one, even outside shift's cycle. keyboards in the cycle are bold and underlined.",
-    "zh": "在电脑上，快速连按两次左 shift 可列出所有键盘，再按一个键选择，包括 shift 轮换范围之外的键盘。轮换范围内的键盘以粗体加下划线显示。"
+    "vi": "trên máy tính, nhấn nhanh phím chuyển hai lần để hiện danh sách mọi bàn phím, rồi nhấn một phím để chọn, kể cả bàn phím ngoài phạm vi xoay vòng. bàn phím trong phạm vi được in đậm và gạch chân.",
+    "en": "on a computer, press the switch key twice quickly to list every keyboard, then press a key to pick one, even outside the switch range. keyboards in the range are bold and underlined.",
+    "zh": "在电脑上，快速连按两次切换键可列出所有键盘，再按一个键选择，包括切换范围之外的键盘。范围内的键盘以粗体加下划线显示。"
+  },
+  "switchKey": {
+    "vi": "phím chuyển bàn phím",
+    "en": "switch key",
+    "zh": "切换键"
+  },
+  "switchKeyHelp": {
+    "vi": "phím hoặc tổ hợp phím chuyển sang bàn phím tiếp theo trên máy tính, như shift trái, caps lock, fn, hoặc control+option+space. phím mà chương trình khác dùng trước có thể không tới được siêw việt.",
+    "en": "the key or combination that moves to the next keyboard on a computer, such as left shift, caps lock, fn, or control+option+space. a key another program takes first may never reach siêw việt.",
+    "zh": "在电脑上切换到下一个键盘的键或组合键，如左 shift、caps lock、fn 或 control+option+space。被其他程序先占用的键可能无法传给 siêw việt。"
+  },
+  "switchKeyRecord": {
+    "vi": "ghi phím",
+    "en": "record",
+    "zh": "录制"
+  },
+  "switchKeyRecording": {
+    "vi": "nhấn một phím hoặc tổ hợp phím, rồi thả hết…",
+    "en": "press a key or combination, then let go of every key…",
+    "zh": "按下一个键或组合键，然后全部松开…"
+  },
+  "switchKeyCancel": {
+    "vi": "hủy",
+    "en": "cancel",
+    "zh": "取消"
+  },
+  "switchKeyReset": {
+    "vi": "dùng shift trái",
+    "en": "use left shift",
+    "zh": "使用左 shift"
+  },
+  "cursorLeft": {
+    "vi": "con trỏ sang trái",
+    "en": "cursor left",
+    "zh": "光标左移"
+  },
+  "cursorRight": {
+    "vi": "con trỏ sang phải",
+    "en": "cursor right",
+    "zh": "光标右移"
+  },
+  "cursorUp": {
+    "vi": "con trỏ lên",
+    "en": "cursor up",
+    "zh": "光标上移"
+  },
+  "cursorDown": {
+    "vi": "con trỏ xuống",
+    "en": "cursor down",
+    "zh": "光标下移"
+  },
+  "arrangementLabel": {
+    "vi": "cách xếp phím",
+    "en": "key layout",
+    "zh": "键位排列"
+  },
+  "arrangementProfile": {
+    "vi": "cách xếp phím cho {name}",
+    "en": "key layout for {name}",
+    "zh": "{name} 的键位排列"
+  },
+  "arrangement.ortholinear": {
+    "vi": "thẳng cột",
+    "en": "ortholinear",
+    "zh": "直列"
+  },
+  "arrangement.staggered": {
+    "vi": "so le",
+    "en": "staggered",
+    "zh": "错列"
+  },
+  "arrangementHelp": {
+    "vi": "thẳng cột: phím xếp thành cột thẳng (mặc định). so le: như bàn phím thường; trên điện thoại là bố cục telex của apple.",
+    "en": "ortholinear: keys in straight columns (the default). staggered: like a regular keyboard; on phones, apple's telex layout.",
+    "zh": "直列：按键排成整齐的列（默认）。错列：如普通键盘；在手机上为 apple 的 telex 布局。"
+  },
+  "spaceChoice": {
+    "vi": "dấu cách: {word}",
+    "en": "space: {word}",
+    "zh": "空格：{word}"
+  },
+  "installMacNotEnabled": {
+    "vi": "macos chưa lưu siêw việt trong danh sách bộ gõ đã bật, nên nó cứ tự chuyển về bàn phím khác. hãy thêm lại siêw việt:",
+    "en": "macos has not saved siêw việt among its enabled input sources, so it keeps switching back to another keyboard. add siêw việt again:",
+    "zh": "macos 没有把 siêw việt 保存到已启用的输入法中，所以会不断切换回其他键盘。请重新添加 siêw việt："
   }
 }

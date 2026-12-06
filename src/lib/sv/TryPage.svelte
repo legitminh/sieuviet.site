@@ -11,6 +11,7 @@
   import { t } from './copy.svelte';
   import TouchKeyboard from './TouchKeyboard.svelte';
   import { KeyboardPicker, pickerKeys } from './keyboard-picker';
+  import { switchKeyCodes } from './switch-key';
 
   let { nav }: { nav: import('svelte').Snippet<[(() => void)?]> } = $props();
   let editing = $state(false);
@@ -19,10 +20,10 @@
   let pressed = $state(new Set<string>());
   const touch = typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches;
 
-  // A Shift tap moves the core to another keyboard; the list follows it. On a computer, a double
-  // tap returns to where it started and lists every keyboard in place of the on-screen keyboard.
+  // The switch key moves the core to another keyboard; the list follows it. On a computer, pressing it
+  // twice quickly returns to where it started and lists every keyboard in place of the on-screen keyboard.
   const method = new CoreInputMethod((id) => { if (id !== keyboards.state.activeID) keyboards.select(id); },
-    (from) => openPicker(from), () => !touch && keyboards.state.shiftPicker);
+    (from) => openPicker(from), () => !touch && keyboards.state.shiftPicker, () => keyboards.state.switchKey);
   let picker = $state.raw<KeyboardPicker | null>(null);
   let highlighted = $state(0);
   function openPicker(from: string) {
@@ -41,14 +42,18 @@
   const swallowed = new Set<string>();
   function pickerKey(event: KeyboardEvent) {
     const id = event.code || event.key;
+    const inSwitchKey = switchKeyCodes(keyboards.state.switchKey).includes(event.code);
     if (event.type === 'keyup') {
       if (!swallowed.delete(id)) return;
-      // A Shift tap while the list is open closes it, staying on the current keyboard.
-      if (event.key === 'Shift' && picker) picker = null;
+      // The switch key pressed while the list is open closes it, staying on the current keyboard.
+      if (inSwitchKey && picker && ![...swallowed].some((code) => switchKeyCodes(keyboards.state.switchKey).includes(code))) picker = null;
     } else {
       if (!picker) return;
-      if (event.key === 'Shift') swallowed.add(id);
-      else {
+      if (inSwitchKey) {
+        swallowed.add(id);
+        // Caps Lock reports no release on every system: it closes the list on its press.
+        if (event.code === 'CapsLock') { swallowed.delete(id); picker = null; }
+      } else {
         const action = event.ctrlKey || event.metaKey || event.altKey ? { kind: 'passThrough' as const } : picker.press(event.key);
         if (action.kind === 'passThrough') { picker = null; return; }
         swallowed.add(id);
@@ -63,7 +68,7 @@
   const send = (action: TouchAction, argument = 0, value = '') =>
     editor?.edit((composition) => method.touch(composition, action, argument, value));
 
-  // The keyboard list, the active keyboard and the Shift tap time go to the core on every change.
+  // The keyboard list, the active keyboard, the switch key and its tap limit go to the core on every change.
   $effect(() => {
     const snapshot = $state.snapshot(keyboards.state);
     if (core.ready) untrack(() => core.configure(snapshot));
@@ -93,9 +98,17 @@
     addEventListener('blur', clear);
     addEventListener('keydown', pickerKey, true);
     addEventListener('keyup', pickerKey, true);
+    // Fn reaches the page only from the macOS host; it can be (part of) the switch key.
+    const native = (event: Event) => {
+      const detail = (event as CustomEvent<{ code?: string; down?: boolean }>).detail;
+      if (!editing || !detail?.code) return;
+      editor?.edit((composition) => method.native(String(detail.code), !!detail.down, composition));
+    };
+    addEventListener('sieuviet-native-key', native);
     void tick().then(() => editor?.enter());
     return () => { removeEventListener('keydown', down, true); removeEventListener('keyup', up, true); removeEventListener('blur', clear);
-      removeEventListener('keydown', pickerKey, true); removeEventListener('keyup', pickerKey, true); };
+      removeEventListener('keydown', pickerKey, true); removeEventListener('keyup', pickerKey, true);
+      removeEventListener('sieuviet-native-key', native); };
   });
 </script>
 
@@ -108,6 +121,11 @@
     <button type="button" class="toggle" onpointerdown={(event) => event.preventDefault()} onclick={toggleSuggestions}>
       {keyboards.active.suggestionsEnabled ? t('suggestionsOn') : t('suggestionsOff')}</button>
     {#if view?.escaping}<span class="escaping" title={t('numberPicksDigit')}>-</span>{/if}
+    {#if view?.spaceChoice && !touch}
+      <!-- A prioritized choice ahead of every suggestion: Space types it ("quốc" after c + uô + c). Touch shows it on the space bar. -->
+      <button type="button" class="space-choice" onpointerdown={(event) => event.preventDefault()}
+        onclick={() => send(TouchAction.space)}>{t('spaceChoice', { word: view.spaceChoice })}</button>
+    {/if}
     {#each suggestions as suggestion, index (index + suggestion)}
       <button type="button" class:first={index === 0} title={index === 0 && view?.language !== 'zh' ? t('acceptSuggestionHelp') : undefined}
         onpointerdown={(event) => event.preventDefault()} onclick={() => send(TouchAction.suggestion, index)}>
@@ -120,7 +138,7 @@
     inputmode={touch ? 'none' : undefined}
     onenter={() => (editing = true)} onexit={() => (editing = false)} />
   {#if picker}
-    <!-- The keyboard picker replaces the on-screen keyboard. Keyboards inside the Shift cycle are bold and underlined. -->
+    <!-- The keyboard picker replaces the on-screen keyboard. Keyboards inside the switch range are bold and underlined. -->
     <div class="dock picker" data-keyflow-textbox-keep-open role="listbox" aria-label={t('keyboardPicker')}>
       <p class="picker-title">{t('keyboardPicker')}</p>
       <ol>
@@ -133,7 +151,7 @@
       <p class="picker-title">{t('keyboardPickerHint')}</p>
     </div>
   {:else if showKeyboard}
-    <div class="dock" data-keyflow-textbox-keep-open><TouchKeyboard {send} {pressed} /></div>
+    <div class="dock" data-keyflow-textbox-keep-open><TouchKeyboard {send} {pressed} computer={!touch} /></div>
   {/if}
 </div>
 
@@ -157,6 +175,7 @@
   .suggestions button { flex: 0 0 auto; font: inherit; color: inherit; background: transparent; cursor: pointer; white-space: nowrap;
     border: 1px solid color-mix(in srgb, var(--primary) 25%, transparent); border-radius: 999px; padding: .2rem .65rem; }
   .suggestions button.first { border-color: var(--primary); }
+  .suggestions button.space-choice { border-color: var(--primary); font-weight: 700; }
   .suggestions button.toggle { opacity: .7; }
   .suggestions .escaping { flex: 0 0 auto; font-weight: 700; padding: 0 .35rem; }
   .dock { flex: 0 0 auto; border-top: 1px solid color-mix(in srgb, var(--primary) 25%, transparent);

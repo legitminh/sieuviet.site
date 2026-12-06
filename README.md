@@ -1,6 +1,6 @@
-# siêu việt
+# siêw việt
 
-the standalone guide and interactive web demo for the siêu việt vietnamese keyboard.
+the standalone guide and interactive web demo for the siêw việt vietnamese keyboard.
 
 ```sh
 pnpm install

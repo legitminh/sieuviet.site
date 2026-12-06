@@ -1,13 +1,13 @@
 <script lang="ts">
   import { Button } from '@legitminh/keyflow';
   import { t } from './copy.svelte';
-  export type Page = 'intro' | 'keyboards' | 'try' | 'settings';
+  export type Page = 'intro' | 'keyboards' | 'try' | 'settings' | 'setup';
   let { page, go, exit }: { page: Page; go: (page: Page) => void; exit?: () => void } = $props();
-  const pages: Page[] = ['intro', 'keyboards', 'try'];
+  const pages = ['intro', 'keyboards', 'try'] as const;
   const names = { intro: 'pageIntro', keyboards: 'pageKeyboards', try: 'pageTry', settings: 'pageSettings' } as const;
 </script>
 
-<nav class="sv-nav" aria-label="siêu việt">
+<nav class="sv-nav" aria-label="siêw việt">
   {#each pages as item, index}
     <Button priority={index} on_close={() => go(item)}>
       <span class:current={page === item} aria-current={page === item ? 'page' : undefined}>{t(names[item])}</span>

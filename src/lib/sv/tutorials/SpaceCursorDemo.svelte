@@ -6,7 +6,7 @@
   import Controls from './Controls.svelte';
   const loop = new Loop(8, 2.4);
   onMount(() => loop.start());
-  const lines = ['xin chào', 'việt nam', 'siêu việt'];
+  const lines = ['xin chào', 'việt nam', 'siêw việt'];
   let t = $derived(loop.time);
   // Finger offset: x in letters moved left, y in lines moved up.
   let x = $derived(track(t, [[1.2, 0], [2.6, 5], [6.2, 5], [6.8, 2]]));

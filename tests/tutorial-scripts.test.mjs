@@ -19,8 +19,8 @@ const bytes = readFileSync(join(root, 'static/core/sieuviet.wasm'));
 
 const quocNgu = 'quốc ngữ';
 const setups = [];
-for (const inputType of ['ascii+', 'grid4x8']) for (const inputMode of ['sieuviet', quocNgu]) for (const outputType of ['sieuviet', quocNgu])
-  setups.push({ inputType, inputMode, outputType });
+for (const arrangement of ['ortholinear', 'staggered']) for (const inputMode of ['sieuviet', 'telex', 'VNI']) for (const outputType of ['sieuviet', quocNgu])
+  setups.push({ inputType: 'ascii+', inputMode, outputType, arrangement });
 
 let failures = 0;
 async function expect(keyboard, script, wanted, name) {
@@ -30,13 +30,17 @@ async function expect(keyboard, script, wanted, name) {
   }
   const got = session.text + session.marked;
   if (got !== wanted) { failures++; console.error(`✗ ${name} ${JSON.stringify(keyboard)}: typed ${JSON.stringify(got)}, wanted ${JSON.stringify(wanted)}`); }
-  else console.log(`✓ ${name} ${keyboard.inputType} ${keyboard.inputMode} → ${keyboard.outputType}${keyboard.adaptivePunctuation === false ? ' (no adaptive punctuation)' : ''}: ${JSON.stringify(got)}`);
+  else console.log(`✓ ${name} ${keyboard.inputType} ${keyboard.arrangement} ${keyboard.inputMode} → ${keyboard.outputType}${keyboard.adaptivePunctuation === false ? ' (no adaptive punctuation)' : ''}: ${JSON.stringify(got)}`);
 }
 for (const keyboard of setups) {
   const qn = keyboard.outputType === quocNgu;
-  await expect(keyboard, greeting, 'xin chào việt nam ', 'greeting');
-  await expect(keyboard, quoc(keyboard.inputMode), qn ? 'quốc ' : 'kuốc ', 'quoc');
-  await expect(keyboard, tired(keyboard.inputMode), qn ? 'mệt quá! ' : 'mệt kwá! ', 'tired');
-  await expect({ ...keyboard, adaptivePunctuation: false }, tired(keyboard.inputMode), qn ? 'mệt quá !' : 'mệt kwá !', 'tired');
+  // siêw việt writes the /w/ offglide as w: chàw.
+  await expect(keyboard, greeting(keyboard.inputMode), qn ? 'xin chào việt nam ' : 'xin chàw việt nam ', 'greeting');
+  await expect(keyboard, quoc(keyboard.inputMode, keyboard.outputType), qn ? 'quốc ' : 'cuốc ', 'quoc');
+  // Telex and VNI end the syllable at the mark itself (no automatic space to adapt), so both settings type "quá!".
+  const typedMode = ['telex', 'VNI'].includes(keyboard.inputMode);
+  const tiredWord = qn ? 'mệt quá' : 'mệt cwá';
+  await expect(keyboard, tired(keyboard.inputMode), typedMode ? `${tiredWord}!` : `${tiredWord}! `, 'tired');
+  await expect({ ...keyboard, adaptivePunctuation: false }, tired(keyboard.inputMode), typedMode ? `${tiredWord}!` : `${tiredWord} !`, 'tired');
 }
 if (failures) { console.error(`${failures} failed`); process.exit(1); }

@@ -6,6 +6,7 @@
   import KeyboardsPage from '$lib/sv/KeyboardsPage.svelte';
   import TryPage from '$lib/sv/TryPage.svelte';
   import SettingsPage from '$lib/sv/SettingsPage.svelte';
+  import SetupPage from '$lib/sv/SetupPage.svelte';
   import { keyboards } from '$lib/sv/keyboards.svelte';
   import { ui } from '$lib/sv/copy.svelte';
 
@@ -14,7 +15,7 @@
   let ready = $state(false);
   const fromHash = (): Page | null => {
     const hash = location.hash.slice(1);
-    return hash === 'keyboards' || hash === 'try' || hash === 'settings' ? hash : hash === 'intro' ? 'intro' : hash === 'demo' ? 'try' : null;
+    return hash === 'keyboards' || hash === 'try' || hash === 'settings' || hash === 'setup' ? hash : hash === 'intro' ? 'intro' : hash === 'demo' ? 'try' : null;
   };
 
   onMount(() => {
@@ -35,8 +36,8 @@
 </script>
 
 <svelte:head>
-  <title>siêu việt · gõ tiếng việt bằng âm thanh</title>
-  <meta name="description" content="siêu việt manages your keyboards and types vietnamese by sound in four choices. try every configured keyboard in your browser." />
+  <title>siêw việt · gõ tiếng việt bằng âm thanh</title>
+  <meta name="description" content="siêw việt manages your keyboards and types vietnamese by sound in four choices. try every configured keyboard in your browser." />
 </svelte:head>
 
 {#snippet nav(exit?: () => void)}<Nav {page} {go} {exit} />{/snippet}
@@ -46,6 +47,6 @@
 {:else}
   <Document>
     {@render nav()}
-    {#if page === 'keyboards'}<KeyboardsPage />{:else if page === 'settings'}<SettingsPage />{:else}<IntroPage {go} />{/if}
+    {#if page === 'keyboards'}<KeyboardsPage />{:else if page === 'settings'}<SettingsPage />{:else if page === 'setup' && keyboards.setup}<SetupPage {go} />{:else}<IntroPage {go} />{/if}
   </Document>
 {/if}

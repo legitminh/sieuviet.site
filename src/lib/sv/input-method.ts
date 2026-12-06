@@ -2,9 +2,10 @@
 // the shared Swift core (the iOS MobileInputSession, compiled to WebAssembly), which
 // returns the edits to make. Nothing here decides how anything is typed.
 import type { KeyInput, TextComposition, TextInputMethod } from '@legitminh/keyflow';
-import { TouchAction, KeyFlags, type DocumentOperation, type DocumentSnapshot } from './core/bridge';
+import { TouchAction, KeyFlags, SwitchResult, type DocumentOperation, type DocumentSnapshot } from './core/bridge';
 import { core } from './core/core.svelte';
 import { doubleShiftSeconds } from './keyboard-picker';
+import { defaultSwitchKey, isModifierCode, otherModifiersHeld, switchKeyCodes } from './switch-key';
 
 const graphemes = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
 const context = 4096;
@@ -49,13 +50,16 @@ function apply(composition: TextComposition, operations: DocumentOperation[]) {
 
 export class CoreInputMethod implements TextInputMethod {
   private consumed = new Set<string>();
-  /** The last Shift tap: when it switched, and the keyboard it left. A double tap returns there. */
+  /** Physical keys down, by code, so key ups a browser never sends (keys released under ⌘ on a Mac) still reach the core. */
+  private held = new Set<string>();
+  /** The last switch: when it happened, and the keyboard it left. A quick second one returns there and lists every keyboard. */
   private lastSwitch: { at: number; from: string } | null = null;
 
-  /** `onkeyboard` follows a Shift tap: the core moved to another keyboard in the list.
-   * `onpicker` follows a double Shift tap (when `pickerEnabled`): return to `from` and list every keyboard. */
+  /** `onkeyboard` follows a switch: the core moved to another keyboard in the list.
+   * `onpicker` follows a double switch (when `pickerEnabled`): return to `from` and list every keyboard.
+   * `switchKey` is the configured switch key's spec (see switch-key.ts). */
   constructor(private onkeyboard: (id: string) => void, private onpicker?: (from: string) => void,
-    private pickerEnabled: () => boolean = () => false) {}
+    private pickerEnabled: () => boolean = () => false, private switchKey: () => string = () => defaultSwitchKey) {}
 
   private after() {
     core.refresh();
@@ -64,38 +68,71 @@ export class CoreInputMethod implements TextInputMethod {
     core.pump();
   }
 
+  /** One key down or up for the switch key detector; returns the core's answer. */
+  private observe(code: string, down: boolean, flags: { shiftKey?: boolean; ctrlKey?: boolean; altKey?: boolean; metaKey?: boolean },
+    composition: TextComposition, seconds = performance.now() / 1000) {
+    const instance = core.instance!;
+    if (down) this.held.add(code); else this.held.delete(code);
+    const before = core.state?.keyboard;
+    instance.document(snapshot(composition));
+    const { result, operations } = instance.observe(code, down, otherModifiersHeld(this.switchKey(), flags), seconds);
+    apply(composition, operations);
+    if (result === SwitchResult.switched) {
+      const last = this.lastSwitch;
+      const double = !!last && this.pickerEnabled() && !!this.onpicker && seconds - last.at >= 0 && seconds - last.at < doubleShiftSeconds;
+      this.lastSwitch = double || !before ? null : { at: seconds, from: before };
+      this.after();
+      if (double) this.onpicker!(last!.from);
+    } else if (down && !switchKeyCodes(this.switchKey()).includes(code)) {
+      // Any other key between two switches makes them two separate switches.
+      this.lastSwitch = null;
+    }
+    return result;
+  }
+
+  /** A key the page sees only through its native host (Fn on macOS). */
+  native(code: string, down: boolean, composition: TextComposition) {
+    if (!core.instance) return;
+    this.observe(code, down, {}, composition);
+  }
+
   key(type: 'keydown' | 'keyup', input: KeyInput, composition: TextComposition): boolean {
     const instance = core.instance;
     if (!instance) return false;
     const id = input.code || input.key;
     const position = keyPosition(input.code, input.key);
     const command = !!(input.ctrlKey || input.metaKey || input.altKey);
-    const seconds = performance.now() / 1000;
-    if (input.key === 'Shift' || input.key === 'Control' || input.key === 'Meta' || input.key === 'Alt') {
-      if (input.repeat) return false;
-      // A left Shift tap finishes the syllable and moves to the next keyboard, as on every platform.
-      if (input.key !== 'Shift' && type === 'keydown') this.lastSwitch = null;
-      const before = core.state?.keyboard;
-      instance.document(snapshot(composition));
-      const { switched, operations } = instance.modifier(input.key === 'Shift', input.code !== 'ShiftRight', type === 'keydown', command, seconds);
-      apply(composition, operations);
-      if (switched) {
-        const last = this.lastSwitch;
-        const double = !!last && this.pickerEnabled() && !!this.onpicker && seconds - last.at >= 0 && seconds - last.at < doubleShiftSeconds;
-        this.lastSwitch = double || !before ? null : { at: seconds, from: before };
-        this.after();
-        if (double) this.onpicker!(last!.from);
+    const down = type === 'keydown';
+    const code = input.code ?? '';
+    if (input.source !== 'virtual' && code) {
+      if (code === 'CapsLock') {
+        // Browsers on macOS report Caps Lock down only when it turns on and up only when it turns off: each is a whole press.
+        const pressed = this.observe(code, true, input, composition);
+        const released = this.observe(code, false, input, composition);
+        if (pressed !== SwitchResult.none || released !== SwitchResult.none) return true;
+      } else {
+        const result = this.observe(code, down, input, composition);
+        // A modifier's release that switched passes through; a key down that switched, and its repeats and release, are swallowed.
+        if (result === SwitchResult.swallow || (result === SwitchResult.switched && down)) {
+          if (down) this.consumed.add(id); else this.consumed.delete(id);
+          return true;
+        }
+        // macOS sends no key up for keys released while ⌘ is held: release them with ⌘.
+        if (!down && (code === 'MetaLeft' || code === 'MetaRight')) {
+          for (const other of [...this.held]) if (!isModifierCode(other) && other !== 'CapsLock') {
+            this.observe(other, false, input, composition);
+            this.consumed.delete(other);
+          }
+        }
       }
-      return false;
     }
-    if (type === 'keyup') {
-      instance.keyUp(position);
-      return this.consumed.delete(id);
-    }
+    if (['Shift', 'Control', 'Meta', 'Alt', 'Fn', 'CapsLock', 'AltGraph', 'OS'].includes(input.key)) return false;
+    if (!down) return this.consumed.delete(id);
     if (input.source === 'virtual') return false;
-    this.lastSwitch = null;
     const event = input as KeyInput & { getModifierState?: (key: string) => boolean };
-    const flags = (input.shiftKey ? KeyFlags.shift : 0) | (event.getModifierState?.('CapsLock') ? KeyFlags.capsLock : 0) |
+    // Caps Lock inside the switch key only switches keyboards; it never turns on capitals here.
+    const caps = !switchKeyCodes(this.switchKey()).includes('CapsLock') && !!event.getModifierState?.('CapsLock');
+    const flags = (input.shiftKey ? KeyFlags.shift : 0) | (caps ? KeyFlags.capsLock : 0) |
       (command ? KeyFlags.command : 0) | (input.repeat ? KeyFlags.repeat : 0);
     instance.document(snapshot(composition));
     const { handled, operations } = instance.key(position, input.key.length === 1 || [...input.key].length === 1 ? input.key : '', flags);
@@ -121,6 +158,7 @@ export class CoreInputMethod implements TextInputMethod {
     // The textbox already kept the marked text; the session only needs to forget it.
     instance.touch(TouchAction.finish);
     instance.touch(TouchAction.cancelHolds);
+    this.held.clear();
     this.after();
   }
 }

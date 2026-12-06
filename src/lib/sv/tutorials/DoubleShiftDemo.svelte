@@ -1,11 +1,13 @@
 <script lang="ts">
-  // Two quick left-Shift taps on a computer: every keyboard lists with a key beside it,
-  // one key picks a keyboard, even outside the Shift loop.
+  // Two quick presses of the switch key on a computer: every keyboard lists with a key beside it,
+  // one key picks a keyboard, even outside the switch range.
   import { onMount } from 'svelte';
   import { pickerKeys } from '../keyboard-picker';
   import { Loop, during } from './loop.svelte';
   import Controls from './Controls.svelte';
-  let { names, inRange = names.map(() => true), active = 0 }: { names: string[]; inRange?: boolean[]; active?: number } = $props();
+  let { names, inRange = names.map(() => true), active = 0, cap = '⇧' }: { names: string[]; inRange?: boolean[]; active?: number;
+    /** The switch key's cap ("⇧" by default). */
+    cap?: string } = $props();
   const loop = new Loop(7.5, 2.6);
   onMount(() => loop.start());
   let t = $derived(loop.time);
@@ -22,7 +24,7 @@
 
 <div class="demo">
   <div class="keys">
-    <span class="key wide" class:down={shift}>⇧ shift</span>
+    <span class="key wide" class:down={shift}>{cap}</span>
     <span class="key" class:down={keyDown}>{pickerKeys[target] ?? ''}</span>
     <span class="current">⌨ {names[chosen] ?? ''}</span>
   </div>
