@@ -2,7 +2,7 @@
   // Keyboard management, matching the Mac settings window: the list the switch key (or the globe)
   // moves through, each keyboard's language, input, arrangement and output, the switch key and its tap limit.
   import { Button, LineText, NumberBox, SubKeyframe, type SubKeyframeItem } from '@legitminh/keyflow';
-  import { keyboards, paradigms, arrangements, defaultShiftTapSeconds, dragSelectionPlatforms, pickerPlatforms, shiftTapRange, defaultShiftShuffleRange, shiftShuffleLimits, type Arrangement, type InputMode, type InputType, type KeyboardLanguage, type OutputType } from './keyboards.svelte';
+  import { keyboards, stylePlatforms, paradigms, arrangements, defaultShiftTapSeconds, dragSelectionPlatforms, pickerPlatforms, shiftTapRange, defaultShiftShuffleRange, shiftShuffleLimits, type Arrangement, type InputMode, type InputType, type KeyboardLanguage, type OutputType } from './keyboards.svelte';
   import { t, ui } from './copy.svelte';
   import Tutorial from './tutorials/Tutorial.svelte';
   import TypingDemo from './tutorials/TypingDemo.svelte';
@@ -56,6 +56,7 @@
   /** Phones and tablets switch with the globe; only computers have a switch key. */
   const coarse = typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches;
   let computer = $derived(!['ios', 'android'].includes(keyboards.platform) && !(keyboards.platform === 'web' && coarse));
+  let styleName = $derived(({ sieuviet: 'siêw việt', ios: 'iOS', android: 'Android', custom: t('presetCustom') })[keyboards.state.keyboardStyle.preset]);
   let shuffleRange = $state(keyboards.state.shiftShuffleRange);
   $effect(() => { shuffleRange = keyboards.state.shiftShuffleRange; });
 </script>
@@ -267,6 +268,13 @@
       <Button on_close={() => keyboards.setShiftPicker(!keyboards.state.shiftPicker)}>
         <span class:chosen={keyboards.state.shiftPicker}>{onOff(keyboards.state.shiftPicker)}</span>
       </Button>
+    </div>
+  {/if}
+  {#if stylePlatforms.includes(keyboards.platform)}
+    <div class="field" role="group" aria-label={t('keyboardStyle')}>
+      <span class="label">{t('keyboardStyle')}</span>
+      <span class="selected">{styleName}</span>
+      <Button on_close={() => { location.hash = 'style'; }}>{t('customizeStyle')} →</Button>
     </div>
   {/if}
 </section>

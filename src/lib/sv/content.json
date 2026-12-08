@@ -1042,5 +1042,293 @@
     "en": "traditional chinese",
     "zh": "繁体中文",
     "zh-Hant": "繁體中文"
+  },
+  "keyboardStyle": {
+    "vi": "kiểu bàn phím",
+    "en": "keyboard style",
+    "zh": "键盘样式",
+    "zh-Hant": "鍵盤樣式"
+  },
+  "keyboardStyleHelp": {
+    "vi": "giao diện của bàn phím ios, android và bảng hướng dẫn trên mac.",
+    "en": "how the iOS and Android keyboards and the Mac guide panel look.",
+    "zh": "iOS 和 Android 键盘以及 Mac 指南面板的外观。",
+    "zh-Hant": "iOS 和 Android 鍵盤以及 Mac 指南面板的外觀。"
+  },
+  "customizeStyle": {
+    "vi": "tùy chỉnh",
+    "en": "customize",
+    "zh": "自定义",
+    "zh-Hant": "自訂"
+  },
+  "stylePreset": {
+    "vi": "mẫu",
+    "en": "preset",
+    "zh": "预设",
+    "zh-Hant": "預設"
+  },
+  "presetCustom": {
+    "vi": "tùy chỉnh",
+    "en": "custom",
+    "zh": "自定义",
+    "zh-Hant": "自訂"
+  },
+  "followAppearance": {
+    "vi": "đổi màu theo chế độ sáng/tối",
+    "en": "colors follow light/dark mode",
+    "zh": "颜色随浅色/深色模式变化",
+    "zh-Hant": "顏色隨淺色/深色模式變化"
+  },
+  "editingColors": {
+    "vi": "đang sửa màu",
+    "en": "editing colors for",
+    "zh": "正在编辑的颜色",
+    "zh-Hant": "正在編輯的顏色"
+  },
+  "styleBackground": {
+    "vi": "nền",
+    "en": "background",
+    "zh": "背景",
+    "zh-Hant": "背景"
+  },
+  "backgroundColor": {
+    "vi": "màu nền",
+    "en": "background color",
+    "zh": "背景颜色",
+    "zh-Hant": "背景顏色"
+  },
+  "backgroundFlat": {
+    "vi": "màu trơn",
+    "en": "flat color",
+    "zh": "纯色",
+    "zh-Hant": "純色"
+  },
+  "backgroundImage": {
+    "vi": "ảnh",
+    "en": "image",
+    "zh": "图片",
+    "zh-Hant": "圖片"
+  },
+  "pickImage": {
+    "vi": "chọn ảnh",
+    "en": "choose image",
+    "zh": "选择图片",
+    "zh-Hant": "選擇圖片"
+  },
+  "removeImage": {
+    "vi": "bỏ ảnh",
+    "en": "remove image",
+    "zh": "移除图片",
+    "zh-Hant": "移除圖片"
+  },
+  "imageHelp": {
+    "vi": "kéo ảnh trong bản xem trước để di chuyển; cuộn hoặc chụm hai ngón để đổi cỡ; xoay hai ngón để xoay.",
+    "en": "drag the image in the preview to move it; scroll or pinch to resize; twist two fingers to rotate.",
+    "zh": "在预览中拖动图片来移动；滚动或双指捏合来缩放；双指旋转来旋转。",
+    "zh-Hant": "在預覽中拖動圖片來移動；捲動或雙指捏合來縮放；雙指旋轉來旋轉。"
+  },
+  "imageX": {
+    "vi": "vị trí ngang",
+    "en": "horizontal position",
+    "zh": "水平位置",
+    "zh-Hant": "水平位置"
+  },
+  "imageY": {
+    "vi": "vị trí dọc",
+    "en": "vertical position",
+    "zh": "垂直位置",
+    "zh-Hant": "垂直位置"
+  },
+  "imageScale": {
+    "vi": "cỡ ảnh",
+    "en": "image size",
+    "zh": "图片大小",
+    "zh-Hant": "圖片大小"
+  },
+  "imageRotation": {
+    "vi": "góc xoay",
+    "en": "rotation",
+    "zh": "旋转",
+    "zh-Hant": "旋轉"
+  },
+  "overlayColor": {
+    "vi": "lớp màu phủ nền",
+    "en": "color layer over the background",
+    "zh": "背景上的叠加颜色",
+    "zh-Hant": "背景上的疊加顏色"
+  },
+  "styleKeys": {
+    "vi": "phím",
+    "en": "keys",
+    "zh": "按键",
+    "zh-Hant": "按鍵"
+  },
+  "keyGapX": {
+    "vi": "khoảng cách ngang giữa phím",
+    "en": "horizontal key spacing",
+    "zh": "按键水平间距",
+    "zh-Hant": "按鍵水平間距"
+  },
+  "keyGapY": {
+    "vi": "khoảng cách dọc giữa phím",
+    "en": "vertical key spacing",
+    "zh": "按键垂直间距",
+    "zh-Hant": "按鍵垂直間距"
+  },
+  "keyboardMargin": {
+    "vi": "lề quanh bàn phím",
+    "en": "margin from the keyboard's edge",
+    "zh": "键盘边距",
+    "zh-Hant": "鍵盤邊距"
+  },
+  "keyRadius": {
+    "vi": "bo góc phím",
+    "en": "key corner radius",
+    "zh": "按键圆角",
+    "zh-Hant": "按鍵圓角"
+  },
+  "keyFont": {
+    "vi": "phông chữ",
+    "en": "font",
+    "zh": "字体",
+    "zh-Hant": "字型"
+  },
+  "fontMono": {
+    "vi": "đơn cách",
+    "en": "monospace",
+    "zh": "等宽",
+    "zh-Hant": "等寬"
+  },
+  "fontSystem": {
+    "vi": "hệ thống",
+    "en": "system",
+    "zh": "系统",
+    "zh-Hant": "系統"
+  },
+  "fontSize": {
+    "vi": "cỡ chữ",
+    "en": "font size",
+    "zh": "字号",
+    "zh-Hant": "字號"
+  },
+  "keyColor": {
+    "vi": "màu phím",
+    "en": "key color",
+    "zh": "按键颜色",
+    "zh-Hant": "按鍵顏色"
+  },
+  "keyPressedColor": {
+    "vi": "màu phím khi nhấn",
+    "en": "pressed key color",
+    "zh": "按下时的按键颜色",
+    "zh-Hant": "按下時的按鍵顏色"
+  },
+  "keyTextColor": {
+    "vi": "màu chữ trên phím",
+    "en": "key text color",
+    "zh": "按键文字颜色",
+    "zh-Hant": "按鍵文字顏色"
+  },
+  "keyPressedTextColor": {
+    "vi": "màu chữ khi nhấn",
+    "en": "pressed key text color",
+    "zh": "按下时的文字颜色",
+    "zh-Hant": "按下時的文字顏色"
+  },
+  "keyBorder": {
+    "vi": "viền phím",
+    "en": "key border",
+    "zh": "按键边框",
+    "zh-Hant": "按鍵邊框"
+  },
+  "textStroke": {
+    "vi": "viền chữ",
+    "en": "text outline",
+    "zh": "文字描边",
+    "zh-Hant": "文字描邊"
+  },
+  "keyShadow": {
+    "vi": "bóng phím",
+    "en": "key shadow",
+    "zh": "按键阴影",
+    "zh-Hant": "按鍵陰影"
+  },
+  "shadowBlur": {
+    "vi": "độ nhòe bóng",
+    "en": "shadow blur",
+    "zh": "阴影模糊",
+    "zh-Hant": "陰影模糊"
+  },
+  "shadowOffset": {
+    "vi": "độ lệch bóng",
+    "en": "shadow offset",
+    "zh": "阴影偏移",
+    "zh-Hant": "陰影偏移"
+  },
+  "styleWeight": {
+    "vi": "độ dày",
+    "en": "weight",
+    "zh": "粗细",
+    "zh-Hant": "粗細"
+  },
+  "styleColor": {
+    "vi": "màu",
+    "en": "color",
+    "zh": "颜色",
+    "zh-Hant": "顏色"
+  },
+  "transparency": {
+    "vi": "độ trong suốt",
+    "en": "transparency",
+    "zh": "透明度",
+    "zh-Hant": "透明度"
+  },
+  "hue": {
+    "vi": "sắc độ",
+    "en": "hue",
+    "zh": "色相",
+    "zh-Hant": "色相"
+  },
+  "saturation": {
+    "vi": "độ bão hòa",
+    "en": "saturation",
+    "zh": "饱和度",
+    "zh-Hant": "飽和度"
+  },
+  "brightness": {
+    "vi": "độ sáng",
+    "en": "brightness",
+    "zh": "明度",
+    "zh-Hant": "明度"
+  },
+  "stylePreview": {
+    "vi": "xem trước",
+    "en": "preview",
+    "zh": "预览",
+    "zh-Hant": "預覽"
+  },
+  "previewPhone": {
+    "vi": "điện thoại",
+    "en": "phone",
+    "zh": "手机",
+    "zh-Hant": "手機"
+  },
+  "previewGuide": {
+    "vi": "bảng hướng dẫn mac",
+    "en": "mac guide panel",
+    "zh": "Mac 指南面板",
+    "zh-Hant": "Mac 指南面板"
+  },
+  "decrease": {
+    "vi": "giảm",
+    "en": "decrease",
+    "zh": "减少",
+    "zh-Hant": "減少"
+  },
+  "increase": {
+    "vi": "tăng",
+    "en": "increase",
+    "zh": "增加",
+    "zh-Hant": "增加"
   }
 }

@@ -4,7 +4,7 @@
   import { Button, LineText, SubKeyframe, type SubKeyframeItem, keypath_visibility, min_box, set_theme_id, state_theme, themes,
     type ThemeId } from '@legitminh/keyflow';
   import { t, ui, languages, languageNames } from './copy.svelte';
-  import { keyboards } from './keyboards.svelte';
+  import { keyboards, stylePlatforms } from './keyboards.svelte';
   import Tutorial from './tutorials/Tutorial.svelte';
   import SettingsDemo from './tutorials/SettingsDemo.svelte';
   import { tt } from './tutorials/copy';
@@ -31,6 +31,13 @@
       {#snippet triggerContent()}<span class="chosen">{languageNames[ui.language]}</span> ▾{/snippet}
     </SubKeyframe>
   </div>
+
+  {#if stylePlatforms.includes(keyboards.platform)}
+    <div class="field" role="group" aria-label={t('keyboardStyle')}>
+      <span class="label">{t('keyboardStyle')}</span>
+      <Button on_close={() => { location.hash = 'style'; }}>{t('customizeStyle')} →</Button>
+    </div>
+  {/if}
 
   <div class="field" role="group" aria-label={t('theme')}>
     <span class="label">{t('theme')}</span>

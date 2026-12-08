@@ -2,6 +2,7 @@
 // so a native shell can hand its state to this UI and receive every change back.
 import { t, ui, isLanguage, type Language } from './copy.svelte';
 import { defaultSwitchKey, parseSwitchKey } from './switch-key';
+import { browserPlatform, normalizeStyle, presetStyle, type KeyboardStyle, type StylePreset } from './keyboard-style';
 
 export type KeyboardLanguage = 'vi' | 'en' | 'zh';
 export type InputType = 'ascii+' | 'qwerty' | 'Pinyin' | 'Microsoft Shuangpin';
@@ -42,7 +43,12 @@ export interface KeyboardState {
   keyboardDragSelection: boolean;
   /** Computers: pressing the switch key twice quickly lists every keyboard to pick from (see keyboard-picker.ts). */
   shiftPicker: boolean;
+  /** How the iOS and Android keyboards and the Mac guide panel look (keyboard-style.ts). Its picture is
+   *  kept apart (`KeyboardStore.styleImage`) and sent to the host only when it changes, as `keyboardStyleImage`. */
+  keyboardStyle: KeyboardStyle;
 }
+/** Hosts whose keyboards draw the keyboard style; the web demo previews it. */
+export const stylePlatforms = ['web', 'ios', 'android', 'macos'];
 
 /** Each keyboard language allows its own input layouts and outputs; the first is the default. */
 export const paradigms: Record<KeyboardLanguage, { inputs: InputType[]; modes: InputMode[]; outputs: OutputType[] }> = {
@@ -100,6 +106,9 @@ declare global {
 }
 
 const storageKey = 'sieuviet:keyboards.v1';
+const styleImageKey = 'sieuviet:keyboardStyleImage.v1';
+/** The platform whose look a missing keyboard style takes. */
+let stylePlatform = 'default';
 // Native stores decode Foundation UUIDs, so always produce RFC 4122 v4 text (randomUUID needs a secure context).
 function uuid() {
   const bytes = new Uint8Array(16);
@@ -119,7 +128,7 @@ function defaults(): KeyboardState {
   const vietnamese = makeProfile('vi', 'Default keyboard');
   return { profiles: [vietnamese, makeProfile('en', 'English')], activeID: vietnamese.id,
     interfaceLanguage: 'vi', switchKey: defaultSwitchKey, shiftTapSeconds: defaultShiftTapSeconds, shiftShuffleRange: defaultShiftShuffleRange,
-    keyboardDragSelection: true, shiftPicker: true };
+    keyboardDragSelection: true, shiftPicker: true, keyboardStyle: normalizeStyle(null, stylePlatform) };
 }
 /** Repair any saved or native state into an allowed combination. */
 function normalize(value: Partial<KeyboardState> | null | undefined, base = defaults()): KeyboardState {
@@ -153,7 +162,8 @@ function normalize(value: Partial<KeyboardState> | null | undefined, base = defa
     shiftTapSeconds: Number.isFinite(seconds) && seconds >= shiftTapRange[0] && seconds <= shiftTapRange[1] ? seconds : defaultShiftTapSeconds,
     shiftShuffleRange: validShuffleRange(range) ? range : defaultShiftShuffleRange,
     keyboardDragSelection: value?.keyboardDragSelection !== false,
-    shiftPicker: value?.shiftPicker !== false
+    shiftPicker: value?.shiftPicker !== false,
+    keyboardStyle: normalizeStyle(value?.keyboardStyle, stylePlatform)
   };
 }
 
@@ -167,6 +177,10 @@ class KeyboardStore {
   languages = $derived<KeyboardLanguage[]>(chinesePlatforms.includes(this.platform) || this.state.profiles.some((profile) => profile.language === 'zh')
     ? ['vi', 'en', 'zh'] : ['vi', 'en']);
 
+  /** The keyboard style's background picture as a data URL, or null. */
+  styleImage = $state<string | null>(null);
+  private styleImageChanged = false;
+
   load() {
     let native = typeof window !== 'undefined' ? window.__SIEUVIET_NATIVE__ : undefined;
     if (!native && typeof window !== 'undefined' && window.sieuvietAndroid) {
@@ -174,26 +188,69 @@ class KeyboardStore {
     }
     if (native) {
       this.platform = native.platform;
+      stylePlatform = native.platform;
       this.state = normalize(native.state);
+      this.styleImage = imageField(native.state) ?? null;
       this.setup = native.setup ?? null;
       window.sieuvietSetup = (status) => { this.setup = status; };
-      window.sieuvietReceive = (state) => { this.state = normalize({ ...this.state, ...state }); ui.language = this.state.interfaceLanguage; };
+      window.sieuvietReceive = (state) => {
+        this.state = normalize({ ...this.state, ...state });
+        const image = imageField(state);
+        if (image !== undefined) this.styleImage = image;
+        ui.language = this.state.interfaceLanguage;
+      };
     } else {
+      stylePlatform = browserPlatform();
       let saved: Partial<KeyboardState> | null = null;
       try { saved = JSON.parse(localStorage.getItem(storageKey) ?? 'null'); } catch { saved = null; }
       const legacy = (() => { try { return localStorage.getItem('sieuviet.site:language'); } catch { return null; } })();
       this.state = normalize(saved ?? { interfaceLanguage: legacy === 'en' ? 'en' : 'vi' });
+      try { this.styleImage = localStorage.getItem(styleImageKey); } catch { this.styleImage = null; }
     }
     ui.language = this.state.interfaceLanguage;
   }
   private save() {
     ui.language = this.state.interfaceLanguage;
-    const snapshot = $state.snapshot(this.state);
+    const snapshot: KeyboardState & { keyboardStyleImage?: string | null } = $state.snapshot(this.state);
     if (typeof window === 'undefined') return;
+    // The picture travels only when it changed: it can be far larger than the rest of the state.
+    const imageChanged = this.styleImageChanged;
+    this.styleImageChanged = false;
+    if (imageChanged) snapshot.keyboardStyleImage = this.styleImage;
     const message = { type: 'state', state: snapshot };
     if (window.webkit?.messageHandlers?.sieuviet) window.webkit.messageHandlers.sieuviet.postMessage(message);
     else if (window.sieuvietAndroid) window.sieuvietAndroid.postMessage(JSON.stringify(message));
-    else try { localStorage.setItem(storageKey, JSON.stringify(snapshot)); } catch { /* private mode: keep in memory */ }
+    else {
+      delete snapshot.keyboardStyleImage;
+      try { localStorage.setItem(storageKey, JSON.stringify(snapshot)); } catch { /* private mode: keep in memory */ }
+      if (imageChanged) try {
+        if (this.styleImage) localStorage.setItem(styleImageKey, this.styleImage); else localStorage.removeItem(styleImageKey);
+      } catch { /* too large for this browser's storage: keep it for this visit */ }
+    }
+  }
+  /** Changes the keyboard style; any change of a preset's values makes it a custom style. */
+  updateStyle(change: (style: KeyboardStyle) => void) {
+    change(this.state.keyboardStyle);
+    this.state.keyboardStyle.preset = 'custom';
+    this.state.keyboardStyle = normalizeStyle($state.snapshot(this.state.keyboardStyle), stylePlatform);
+    this.save();
+  }
+  /** Takes a preset's look; the picture and its placement stay for a later return to the picture background. */
+  setStylePreset(preset: StylePreset) {
+    if (preset === 'custom') { this.state.keyboardStyle.preset = 'custom'; this.save(); return; }
+    const next = presetStyle(preset);
+    next.image = { ...this.state.keyboardStyle.image };
+    this.state.keyboardStyle = next;
+    this.save();
+  }
+  /** Sets (a JPEG data URL) or removes (null) the background picture; a picture becomes the background. */
+  setStyleImage(dataUrl: string | null) {
+    this.styleImage = dataUrl;
+    this.styleImageChanged = true;
+    this.state.keyboardStyle.background = dataUrl ? 'image' : 'color';
+    if (dataUrl) this.state.keyboardStyle.image = { x: 0, y: 0, scale: 1, rotation: 0 };
+    this.state.keyboardStyle.preset = 'custom';
+    this.save();
   }
   /** Ask the native host to do something only it can (open System Settings, select the input source). */
   action(name: 'openKeyboardSettings' | 'selectInputSource') {
@@ -284,6 +341,13 @@ class KeyboardStore {
     this.save();
     return true;
   }
+}
+
+/** The host's `keyboardStyleImage` field: a data URL, null (no picture) or undefined (not sent). */
+function imageField(state: unknown): string | null | undefined {
+  if (!state || typeof state !== 'object' || !('keyboardStyleImage' in state)) return undefined;
+  const value = (state as { keyboardStyleImage?: unknown }).keyboardStyleImage;
+  return typeof value === 'string' && value.startsWith('data:image/') ? value : null;
 }
 
 export const keyboards = new KeyboardStore();

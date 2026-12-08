@@ -1,7 +1,7 @@
 <script lang="ts">
   import { Button } from '@legitminh/keyflow';
   import { t } from './copy.svelte';
-  export type Page = 'intro' | 'keyboards' | 'try' | 'settings' | 'setup';
+  export type Page = 'intro' | 'keyboards' | 'try' | 'settings' | 'setup' | 'style';
   let { page, go, exit }: { page: Page; go: (page: Page) => void; exit?: () => void } = $props();
   const pages = ['intro', 'keyboards', 'try'] as const;
   const names = { intro: 'pageIntro', keyboards: 'pageKeyboards', try: 'pageTry', settings: 'pageSettings' } as const;
