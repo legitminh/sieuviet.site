@@ -22,7 +22,7 @@
 
   const languageName = (language: KeyboardLanguage) => t(language === 'vi' ? 'vietnamese' : language === 'en' ? 'english' : 'keyboardLanguage.chinese');
   const outputName = (output: OutputType) => output === 'literal' ? t('literalOutput') : output === 'sieuviet' ? 'siêw việt'
-    : output === 'Simplified Chinese' ? t('simplifiedChinese') : output;
+    : output === 'Simplified Chinese' ? t('simplifiedChinese') : output === 'Traditional Chinese' ? t('traditionalChinese') : output;
   /** Chinese inputs are named for what they are: standard pinyin or shuangpin. */
   const inputName = (input: InputType) => input === 'Pinyin' ? t('pinyinInput') : input === 'Microsoft Shuangpin' ? t('shuangpinInput') : input;
   const modeName = (mode: InputMode) => mode === 'sieuviet' ? 'siêw việt' : mode === 'telex' ? 'Telex' : mode;

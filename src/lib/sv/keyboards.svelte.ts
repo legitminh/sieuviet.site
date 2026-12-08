@@ -1,11 +1,11 @@
 // The managed keyboard list. The schema matches the native KeyboardProfiles store,
 // so a native shell can hand its state to this UI and receive every change back.
-import { t, ui, type Language } from './copy.svelte';
+import { t, ui, isLanguage, type Language } from './copy.svelte';
 import { defaultSwitchKey, parseSwitchKey } from './switch-key';
 
 export type KeyboardLanguage = 'vi' | 'en' | 'zh';
 export type InputType = 'ascii+' | 'qwerty' | 'Pinyin' | 'Microsoft Shuangpin';
-export type OutputType = 'sieuviet' | 'quốc ngữ' | 'literal' | 'Simplified Chinese';
+export type OutputType = 'sieuviet' | 'quốc ngữ' | 'literal' | 'Simplified Chinese' | 'Traditional Chinese';
 /** How the keys are typed: siêw việt's sound choices, Telex or VNI. Vietnamese keyboards only.
  *  Stored quốc ngữ input (no longer offered) reads as siêw việt, as KeyboardProfile.normalize does. */
 export type InputMode = 'sieuviet' | 'telex' | 'VNI';
@@ -48,7 +48,7 @@ export interface KeyboardState {
 export const paradigms: Record<KeyboardLanguage, { inputs: InputType[]; modes: InputMode[]; outputs: OutputType[] }> = {
   vi: { inputs: ['ascii+'], modes: ['sieuviet', 'telex', 'VNI'], outputs: ['sieuviet', 'quốc ngữ'] },
   en: { inputs: ['qwerty'], modes: ['sieuviet'], outputs: ['literal'] },
-  zh: { inputs: ['Pinyin', 'Microsoft Shuangpin'], modes: ['sieuviet'], outputs: ['Simplified Chinese'] }
+  zh: { inputs: ['Pinyin', 'Microsoft Shuangpin'], modes: ['sieuviet'], outputs: ['Simplified Chinese', 'Traditional Chinese'] }
 };
 /** Chinese (standard pinyin or Microsoft Shuangpin, with the offline pinyin dictionary) is typed by the Mac and iOS keyboards and the web demo. */
 const chinesePlatforms = ['web', 'macos', 'ios'];
@@ -148,7 +148,7 @@ function normalize(value: Partial<KeyboardState> | null | undefined, base = defa
   return {
     profiles,
     activeID: profiles.some((profile) => profile.id === value?.activeID) ? String(value?.activeID) : profiles[0].id,
-    interfaceLanguage: value?.interfaceLanguage === 'en' || value?.interfaceLanguage === 'vi' || value?.interfaceLanguage === 'zh' ? value.interfaceLanguage : base.interfaceLanguage,
+    interfaceLanguage: isLanguage(value?.interfaceLanguage) ? value.interfaceLanguage : base.interfaceLanguage,
     switchKey: parseSwitchKey(value?.switchKey) ?? defaultSwitchKey,
     shiftTapSeconds: Number.isFinite(seconds) && seconds >= shiftTapRange[0] && seconds <= shiftTapRange[1] ? seconds : defaultShiftTapSeconds,
     shiftShuffleRange: validShuffleRange(range) ? range : defaultShiftShuffleRange,
