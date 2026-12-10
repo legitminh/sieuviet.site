@@ -2,861 +2,1333 @@
   "tagline": {
     "vi": "tiếng việt, từng lựa chọn một.",
     "en": "vietnamese, one choice at a time.",
-    "zh": "越南语，一次一个选择。"
+    "zh": "越南语，一次一个选择。",
+    "zh-Hant": "越南語，一次一個選擇。"
   },
   "settings": {
     "vi": "cài đặt",
     "en": "settings",
-    "zh": "设置"
+    "zh": "设置",
+    "zh-Hant": "設定"
   },
   "keyboardSettings": {
     "vi": "cài đặt bàn phím",
     "en": "keyboard settings",
-    "zh": "键盘设置"
+    "zh": "键盘设置",
+    "zh-Hant": "鍵盤設定"
   },
   "inputLabel": {
     "vi": "bố cục phím",
     "en": "input layout",
-    "zh": "输入布局"
+    "zh": "输入布局",
+    "zh-Hant": "輸入佈局"
   },
   "outputLabel": {
     "vi": "cách viết",
     "en": "output",
-    "zh": "输出"
+    "zh": "输出",
+    "zh-Hant": "輸出"
   },
   "language": {
     "vi": "ngôn ngữ giao diện",
     "en": "interface language",
-    "zh": "界面语言"
+    "zh": "界面语言",
+    "zh-Hant": "介面語言"
   },
   "vietnamese": {
     "vi": "tiếng việt",
     "en": "tiếng việt",
-    "zh": "tiếng việt"
+    "zh": "tiếng việt",
+    "zh-Hant": "tiếng việt"
   },
   "english": {
     "vi": "english",
     "en": "english",
-    "zh": "english"
+    "zh": "english",
+    "zh-Hant": "english"
   },
   "languageHelp": {
-    "vi": "chọn english nếu bạn đang học tiếng việt. lựa chọn này chỉ đổi ngôn ngữ giao diện.",
+    "vi": "chọn english, 简体中文 hoặc 繁體中文 nếu bạn không đọc tiếng việt. lựa chọn này chỉ đổi ngôn ngữ giao diện.",
     "en": "choose your interface language. this does not change vietnamese input or output.",
-    "zh": "选择界面语言。这不会改变越南语的输入或输出。"
+    "zh": "选择界面语言。这不会改变越南语的输入或输出。",
+    "zh-Hant": "選擇介面語言。這不會改變越南語的輸入或輸出。"
   },
   "defaultKeyboard": {
     "vi": "bàn phím mặc định",
     "en": "default keyboard",
-    "zh": "默认键盘"
+    "zh": "默认键盘",
+    "zh-Hant": "預設鍵盤"
   },
   "keyboardNumber": {
     "vi": "bàn phím {number}",
     "en": "keyboard {number}",
-    "zh": "键盘 {number}"
+    "zh": "键盘 {number}",
+    "zh-Hant": "鍵盤 {number}"
   },
   "showKeyboard": {
     "vi": "hiện bàn phím ảo",
     "en": "show virtual keyboard",
-    "zh": "显示虚拟键盘"
+    "zh": "显示虚拟键盘",
+    "zh-Hant": "顯示虛擬鍵盤"
   },
   "suggestions": {
     "vi": "gợi ý",
     "en": "suggestions",
-    "zh": "建议"
+    "zh": "建议",
+    "zh-Hant": "建議"
   },
   "suggestionsHelp": {
     "vi": "hiện phần còn lại của từ hoặc cụm từ phía trên bàn phím. tab hoặc chạm để chọn gợi ý; dấu cách chỉ gõ dấu cách.",
     "en": "show word and phrase suffixes above the keyboard. tab or a tap accepts a suggestion; space only types a space.",
-    "zh": "在键盘上方显示词或短语的剩余部分。按 tab 或轻点接受建议；空格只输入空格。"
+    "zh": "在键盘上方显示词或短语的剩余部分。按 tab 或轻点接受建议；空格只输入空格。",
+    "zh-Hant": "在鍵盤上方顯示詞或短語的剩餘部分。按 tab 或輕點接受建議；空格只輸入空格。"
   },
   "hideKeyboardHelp": {
     "vi": "tắt để ẩn hoàn toàn bảng phím khi gõ.",
     "en": "turn off to hide the keyboard guide while typing.",
-    "zh": "关闭后，输入时隐藏键盘提示。"
+    "zh": "关闭后，输入时隐藏键盘提示。",
+    "zh-Hant": "關閉後，輸入時隱藏鍵盤提示。"
   },
   "selected": {
     "vi": "đang dùng",
     "en": "selected",
-    "zh": "已选"
+    "zh": "已选",
+    "zh-Hant": "已選"
   },
   "select": {
     "vi": "chọn",
     "en": "select",
-    "zh": "选择"
+    "zh": "选择",
+    "zh-Hant": "選擇"
   },
   "selectProfile": {
     "vi": "chọn {name}",
     "en": "select {name}",
-    "zh": "选择 {name}"
+    "zh": "选择 {name}",
+    "zh-Hant": "選擇 {name}"
   },
   "removeKeyboard": {
     "vi": "xóa bàn phím",
     "en": "remove keyboard",
-    "zh": "移除键盘"
+    "zh": "移除键盘",
+    "zh-Hant": "移除鍵盤"
   },
   "removeProfile": {
     "vi": "xóa {name}",
     "en": "remove {name}",
-    "zh": "移除 {name}"
+    "zh": "移除 {name}",
+    "zh-Hant": "移除 {name}"
   },
   "keepKeyboard": {
     "vi": "giữ ít nhất một bàn phím",
     "en": "keep at least one keyboard",
-    "zh": "至少保留一个键盘"
+    "zh": "至少保留一个键盘",
+    "zh-Hant": "至少保留一個鍵盤"
   },
   "inputProfile": {
     "vi": "bố cục phím cho {name}",
     "en": "input layout for {name}",
-    "zh": "{name} 的输入布局"
+    "zh": "{name} 的输入布局",
+    "zh-Hant": "{name} 的輸入佈局"
   },
   "outputProfile": {
     "vi": "cách viết cho {name}",
     "en": "output for {name}",
-    "zh": "{name} 的输出"
+    "zh": "{name} 的输出",
+    "zh-Hant": "{name} 的輸出"
   },
   "showProfile": {
     "vi": "hiện bàn phím ảo cho {name}",
     "en": "show virtual keyboard for {name}",
-    "zh": "为 {name} 显示虚拟键盘"
+    "zh": "为 {name} 显示虚拟键盘",
+    "zh-Hant": "為 {name} 顯示虛擬鍵盤"
   },
   "addKeyboard": {
     "vi": "thêm bàn phím",
     "en": "add keyboard",
-    "zh": "添加键盘"
+    "zh": "添加键盘",
+    "zh-Hant": "新增鍵盤"
   },
   "roundHelp": {
     "vi": "âm đầu → âm đệm + âm chính → âm cuối → thanh, rồi dấu cách. quốc ngữ chuyển âm tiết hoàn chỉnh sang cách viết chuẩn; phần chưa xong giữ nguyên dạng phiên âm.",
     "en": "initial → onglide + core vowel → final → tone, then a space. quốc ngữ converts completed words to standard vietnamese; unfinished text stays phonetic.",
-    "zh": "声母 → 介音 + 主元音 → 韵尾 → 声调，然后空格。quốc ngữ 会把完整的词转换为标准越南语；未完成的部分保持拼音形式。"
+    "zh": "声母 → 介音 + 主元音 → 韵尾 → 声调，然后空格。quốc ngữ 会把完整的词转换为标准越南语；未完成的部分保持拼音形式。",
+    "zh-Hant": "聲母 → 介音 + 主母音 → 韻尾 → 聲調，然後空格。quốc ngữ 會把完整的詞轉換為標準越南語；未完成的部分保持拼音形式。"
   },
   "shiftLimit": {
     "vi": "thời gian chạm phím chuyển",
     "en": "switch key tap limit",
-    "zh": "切换键轻点时限"
+    "zh": "切换键轻点时限",
+    "zh-Hant": "切換鍵輕點時限"
   },
   "shiftLimitHelp": {
     "vi": "khi phím chuyển chỉ gồm phím bổ trợ (như shift trái), chạm riêng để chuyển bàn phím. giữ hoặc dùng cùng phím khác thì phím vẫn hoạt động bình thường.",
     "en": "when the switch key is only modifiers (like left shift), tap it alone to switch keyboards. hold it or use it with another key and it works as usual.",
-    "zh": "当切换键只由修饰键组成（如左 shift）时，单独轻点即可切换键盘。按住或与其他键一起使用则照常工作。"
+    "zh": "当切换键只由修饰键组成（如左 shift）时，单独轻点即可切换键盘。按住或与其他键一起使用则照常工作。",
+    "zh-Hant": "當切換鍵只由修飾鍵組成（如左 shift）時，單獨輕點即可切換鍵盤。按住或與其他鍵一起使用則照常工作。"
   },
   "shiftShuffleRange": {
     "vi": "số bàn phím xoay vòng",
     "en": "switch range",
-    "zh": "切换范围"
+    "zh": "切换范围",
+    "zh-Hant": "切換範圍"
   },
   "shiftShuffleRangeHelp": {
     "vi": "phím chuyển (hoặc nút quả địa cầu trên màn hình cảm ứng) chỉ chuyển giữa từng ấy bàn phím bạn dùng gần đây nhất. 0 là tất cả bàn phím.",
     "en": "the switch key (or the globe on touch screens) only moves among this many of your most recently used keyboards. 0 means every keyboard.",
-    "zh": "切换键（触屏上为地球键）只在最近使用的这么多个键盘之间切换。0 表示所有键盘。"
+    "zh": "切换键（触屏上为地球键）只在最近使用的这么多个键盘之间切换。0 表示所有键盘。",
+    "zh-Hant": "切換鍵（觸控螢幕上為地球鍵）只在最近使用的這麼多個鍵盤之間切換。0 表示所有鍵盤。"
   },
   "shiftLimitError": {
     "vi": "nhập từ 0,01 đến 5 giây. giá trị cũ vẫn được giữ.",
     "en": "enter 0.01–5 seconds. your previous value was kept.",
-    "zh": "请输入 0.01–5 秒。已保留之前的值。"
+    "zh": "请输入 0.01–5 秒。已保留之前的值。",
+    "zh-Hant": "請輸入 0.01–5 秒。已保留之前的值。"
   },
   "seconds": {
     "vi": "giây",
     "en": "seconds",
-    "zh": "秒"
+    "zh": "秒",
+    "zh-Hant": "秒"
   },
   "reset": {
     "vi": "đặt lại",
     "en": "reset",
-    "zh": "重置"
+    "zh": "重置",
+    "zh-Hant": "重設"
   },
   "resetShift": {
     "vi": "đặt lại thời gian chạm",
     "en": "reset tap limit",
-    "zh": "重置轻点时限"
+    "zh": "重置轻点时限",
+    "zh-Hant": "重設輕點時限"
   },
   "resetShiftHelp": {
     "vi": "khôi phục thời gian mặc định {seconds} giây",
     "en": "restore the default {seconds}-second tap limit",
-    "zh": "恢复默认的 {seconds} 秒轻点时限"
+    "zh": "恢复默认的 {seconds} 秒轻点时限",
+    "zh-Hant": "恢復預設的 {seconds} 秒輕點時限"
   },
   "hideAndType": {
     "vi": "ẩn và tiếp tục gõ",
     "en": "hide & keep typing",
-    "zh": "隐藏并继续输入"
+    "zh": "隐藏并继续输入",
+    "zh-Hant": "隱藏並繼續輸入"
   },
   "reopenHelp": {
     "vi": "mở siêw việt trong applications để cài đặt.",
     "en": "open siêw việt in applications for settings.",
-    "zh": "在“应用程序”中打开 siêw việt 进行设置。"
+    "zh": "在“应用程序”中打开 siêw việt 进行设置。",
+    "zh-Hant": "在「應用程式」中開啟 siêw việt 進行設定。"
   },
   "hideApp": {
     "vi": "ẩn siêw việt",
     "en": "hide siêw việt",
-    "zh": "隐藏 siêw việt"
+    "zh": "隐藏 siêw việt",
+    "zh-Hant": "隱藏 siêw việt"
   },
   "quitApp": {
     "vi": "thoát siêw việt",
     "en": "quit siêw việt",
-    "zh": "退出 siêw việt"
+    "zh": "退出 siêw việt",
+    "zh-Hant": "結束 siêw việt"
   },
   "tryKeyboard": {
     "vi": "thử bàn phím",
     "en": "try keyboard",
-    "zh": "试用键盘"
+    "zh": "试用键盘",
+    "zh-Hant": "試用鍵盤"
   },
   "tryApp": {
     "vi": "thử siêw việt",
     "en": "try siêw việt",
-    "zh": "试用 siêw việt"
+    "zh": "试用 siêw việt",
+    "zh-Hant": "試用 siêw việt"
   },
   "systemKeyboard": {
     "vi": "bàn phím hệ thống",
     "en": "system keyboard",
-    "zh": "系统键盘"
+    "zh": "系统键盘",
+    "zh-Hant": "系統鍵盤"
   },
   "enableKeyboard": {
     "vi": "bật bàn phím",
     "en": "enable keyboard",
-    "zh": "启用键盘"
+    "zh": "启用键盘",
+    "zh-Hant": "啟用鍵盤"
   },
   "selectKeyboard": {
     "vi": "chọn bàn phím",
     "en": "select keyboard",
-    "zh": "选择键盘"
+    "zh": "选择键盘",
+    "zh-Hant": "選擇鍵盤"
   },
   "clear": {
     "vi": "xóa",
     "en": "clear",
-    "zh": "清除"
+    "zh": "清除",
+    "zh-Hant": "清除"
   },
   "useOtherApps": {
     "vi": "dùng siêw việt trong ứng dụng khác",
     "en": "use siêw việt in other apps",
-    "zh": "在其他应用中使用 siêw việt"
+    "zh": "在其他应用中使用 siêw việt",
+    "zh-Hant": "在其他應用中使用 siêw việt"
   },
   "iosEnableHelp": {
     "vi": "1. mở cài đặt → cài đặt chung → bàn phím → bàn phím.\n2. chọn thêm bàn phím mới và chọn siêw việt.\n3. trong ô nhập, giữ phím địa cầu và chọn siêw việt.\n\nchọn bố cục và cách viết trong cài đặt của ứng dụng. không cần quyền truy cập đầy đủ.",
     "en": "1. open settings → general → keyboard → keyboards.\n2. tap add new keyboard and choose siêw việt.\n3. in a text field, hold the globe key and choose siêw việt.\n\nchoose input and output in the app’s settings. full access is not required.",
-    "zh": "1. 打开“设置”→“通用”→“键盘”→“键盘”。\n2. 轻点“添加新键盘”，选择 siêw việt。\n3. 在文本框中按住地球键，选择 siêw việt。\n\n在应用的设置中选择输入和输出。无需“完全访问”。"
+    "zh": "1. 打开“设置”→“通用”→“键盘”→“键盘”。\n2. 轻点“添加新键盘”，选择 siêw việt。\n3. 在文本框中按住地球键，选择 siêw việt。\n\n在应用的设置中选择输入和输出。无需“完全访问”。",
+    "zh-Hant": "1. 開啟「設定」→「一般」→「鍵盤」→「鍵盤」。\n2. 點一下「新增鍵盤」，選擇 siêw việt。\n3. 在文字欄位中按住地球鍵，選擇 siêw việt。\n\n在 App 的設定中選擇輸入和輸出。無需「完整取用」。"
   },
   "openSettings": {
     "vi": "mở cài đặt",
     "en": "open settings",
-    "zh": "打开设置"
+    "zh": "打开设置",
+    "zh-Hant": "開啟設定"
   },
   "done": {
     "vi": "xong",
     "en": "done",
-    "zh": "完成"
+    "zh": "完成",
+    "zh-Hant": "完成"
   },
   "ok": {
     "vi": "ok",
     "en": "ok",
-    "zh": "好"
+    "zh": "好",
+    "zh-Hant": "好"
   },
   "tryTyping": {
     "vi": "gõ thử tại đây",
     "en": "try typing here",
-    "zh": "在这里试着输入"
+    "zh": "在这里试着输入",
+    "zh-Hant": "在這裡試著輸入"
   },
   "secondField": {
     "vi": "ô thứ hai để thử chuyển đổi",
     "en": "a second field for switching",
-    "zh": "用于切换的第二个输入框"
+    "zh": "用于切换的第二个输入框",
+    "zh-Hant": "用於切換的第二個輸入框"
   },
   "practiceHelp": {
     "vi": "âm đầu → âm chính → âm cuối → thanh\nđể gõ má, chọn m → a → ∅ → sắc. để gõ phở, chọn f → ơ → ∅ → hỏi với cách viết quốc ngữ.",
     "en": "initial → vowel → final → tone\nfor má, choose m → a → ∅ → sắc. for phở, choose f → ơ → ∅ → hỏi with quốc ngữ output.",
-    "zh": "声母 → 元音 → 韵尾 → 声调\n输入 má：选择 m → a → ∅ → sắc。输入 phở（quốc ngữ 输出）：选择 f → ơ → ∅ → hỏi。"
+    "zh": "声母 → 元音 → 韵尾 → 声调\n输入 má：选择 m → a → ∅ → sắc。输入 phở（quốc ngữ 输出）：选择 f → ơ → ∅ → hỏi。",
+    "zh-Hant": "聲母 → 母音 → 韻尾 → 聲調\n輸入 má：選擇 m → a → ∅ → sắc。輸入 phở（quốc ngữ 輸出）：選擇 f → ơ → ∅ → hỏi。"
   },
   "androidEnableHelp": {
     "vi": "bật siêw việt trong cài đặt android, rồi chọn làm bàn phím. bàn phím hoạt động ngoại tuyến.",
     "en": "enable siêw việt in android settings, then select it as your keyboard. it works offline.",
-    "zh": "在 android 设置中启用 siêw việt，然后将其选为键盘。可离线使用。"
+    "zh": "在 android 设置中启用 siêw việt，然后将其选为键盘。可离线使用。",
+    "zh-Hant": "在 android 設定中啟用 siêw việt，然後將其選為鍵盤。可離線使用。"
   },
   "iosSettingsHelp": {
     "vi": "bàn phím đọc lựa chọn đã lưu khi mở. không cần quyền truy cập đầy đủ.",
     "en": "the keyboard loads your saved choices when it opens. full access is not required.",
-    "zh": "键盘打开时会读取你保存的选择。无需“完全访问”。"
+    "zh": "键盘打开时会读取你保存的选择。无需“完全访问”。",
+    "zh-Hant": "鍵盤開啟時會讀取你儲存的選擇。無需「完整取用」。"
   },
   "settingsHelp": {
     "vi": "thay đổi có hiệu lực khi bạn quay lại ô nhập.\n\nbàn phím không lưu nội dung bạn gõ và không kết nối máy chủ.",
     "en": "changes apply when you return to a text field.\n\nthe keyboard never stores your typing or connects to a server.",
-    "zh": "返回文本框后更改生效。\n\n键盘从不保存你的输入，也不连接服务器。"
+    "zh": "返回文本框后更改生效。\n\n键盘从不保存你的输入，也不连接服务器。",
+    "zh-Hant": "返回文字欄位後更改生效。\n\n鍵盤從不儲存你的輸入，也不連線伺服器。"
   },
   "saveError": {
     "vi": "không thể lưu cài đặt",
     "en": "couldn’t save settings",
-    "zh": "无法保存设置"
+    "zh": "无法保存设置",
+    "zh-Hant": "無法儲存設定"
   },
   "saveErrorHelp": {
     "vi": "vui lòng thử lại. lựa chọn trước vẫn được giữ.",
     "en": "please try again. your previous keyboard settings are still selected.",
-    "zh": "请重试。之前的键盘设置仍然有效。"
+    "zh": "请重试。之前的键盘设置仍然有效。",
+    "zh-Hant": "請重試。之前的鍵盤設定仍然有效。"
   },
   "space": {
     "vi": "dấu cách",
     "en": "space",
-    "zh": "空格"
+    "zh": "空格",
+    "zh-Hant": "空格"
   },
   "return": {
     "vi": "xuống dòng",
     "en": "return",
-    "zh": "换行"
+    "zh": "换行",
+    "zh-Hant": "換行"
   },
   "backspace": {
     "vi": "xóa lùi",
     "en": "backspace",
-    "zh": "退格"
+    "zh": "退格",
+    "zh-Hant": "退格"
   },
   "nextKeyboard": {
     "vi": "bàn phím tiếp theo",
     "en": "next keyboard",
-    "zh": "下一个键盘"
+    "zh": "下一个键盘",
+    "zh-Hant": "下一個鍵盤"
   },
   "numbersSymbols": {
     "vi": "số và ký hiệu",
     "en": "numbers and symbols",
-    "zh": "数字和符号"
+    "zh": "数字和符号",
+    "zh-Hant": "數字和符號"
   },
   "moreSymbols": {
     "vi": "ký hiệu khác",
     "en": "more symbols",
-    "zh": "更多符号"
+    "zh": "更多符号",
+    "zh-Hant": "更多符號"
   },
   "shift": {
     "vi": "shift",
     "en": "shift",
-    "zh": "shift"
+    "zh": "shift",
+    "zh-Hant": "shift"
   },
   "capsLock": {
     "vi": "khóa chữ hoa",
     "en": "caps lock",
-    "zh": "大写锁定"
+    "zh": "大写锁定",
+    "zh-Hant": "大寫鎖定"
   },
   "uppercaseNext": {
     "vi": "chữ hoa",
     "en": "uppercase",
-    "zh": "大写"
+    "zh": "大写",
+    "zh-Hant": "大寫"
   },
   "lowercase": {
     "vi": "chữ thường",
     "en": "lowercase",
-    "zh": "小写"
+    "zh": "小写",
+    "zh-Hant": "小寫"
   },
   "uppercaseAscii": {
     "vi": "chữ ascii hoa",
     "en": "uppercase ascii",
-    "zh": "大写 ascii"
+    "zh": "大写 ascii",
+    "zh-Hant": "大寫 ascii"
   },
   "comma": {
     "vi": "dấu phẩy",
     "en": "comma",
-    "zh": "逗号"
+    "zh": "逗号",
+    "zh-Hant": "逗號"
   },
   "period": {
     "vi": "dấu chấm",
     "en": "period",
-    "zh": "句号"
+    "zh": "句号",
+    "zh-Hant": "句號"
   },
   "symbol": {
     "vi": "ký hiệu {symbol}",
     "en": "symbol {symbol}",
-    "zh": "符号 {symbol}"
+    "zh": "符号 {symbol}",
+    "zh-Hant": "符號 {symbol}"
   },
   "switchVietnamese": {
     "vi": "chuyển sang tiếng việt",
     "en": "switch to vietnamese",
-    "zh": "切换到越南语"
+    "zh": "切换到越南语",
+    "zh-Hant": "切換到越南語"
   },
   "switchAscii": {
     "vi": "chuyển sang ascii",
     "en": "switch to ascii",
-    "zh": "切换到 ascii"
+    "zh": "切换到 ascii",
+    "zh-Hant": "切換到 ascii"
   },
   "unavailable": {
     "vi": "không khả dụng",
     "en": "unavailable",
-    "zh": "不可用"
+    "zh": "不可用",
+    "zh-Hant": "不可用"
   },
   "save": {
     "vi": "lưu",
     "en": "save",
-    "zh": "保存"
+    "zh": "保存",
+    "zh-Hant": "儲存"
   },
   "saved": {
     "vi": "đã lưu. quay lại ô nhập để áp dụng.",
     "en": "saved. return to a text field to apply.",
-    "zh": "已保存。返回文本框后生效。"
+    "zh": "已保存。返回文本框后生效。",
+    "zh-Hant": "已儲存。返回文字欄位後生效。"
   },
   "windowsPracticeHelp": {
     "vi": "chọn siêw việt bằng win+space, rồi gõ thử tại đây:",
     "en": "select siêw việt with win+space, then type here:",
-    "zh": "按 win+space 选择 siêw việt，然后在这里输入："
+    "zh": "按 win+space 选择 siêw việt，然后在这里输入：",
+    "zh-Hant": "按 win+space 選擇 siêw việt，然後在這裡輸入："
   },
   "unmappedKeyHelp": {
     "vi": "chọn phím được tô sáng, hoặc nhấn phím chuyển để gõ ascii.",
     "en": "choose a highlighted key, or press the switch key for ascii.",
-    "zh": "选择高亮的键，或按切换键切换到 ascii。"
+    "zh": "选择高亮的键，或按切换键切换到 ascii。",
+    "zh-Hant": "選擇高亮的鍵，或按切換鍵切換到 ascii。"
   },
   "installBuildFirst": {
     "vi": "hãy tạo bản dựng ứng dụng trước.",
     "en": "build the app first.",
-    "zh": "请先构建应用。"
+    "zh": "请先构建应用。",
+    "zh-Hant": "請先建置應用。"
   },
   "installStale": {
     "vi": "bản dựng macos đã cũ. chạy bash scripts/build.sh trước khi cài.",
     "en": "the mac build is stale. run bash scripts/build.sh before installing.",
-    "zh": "mac 构建已过期。安装前请运行 bash scripts/build.sh。"
+    "zh": "mac 构建已过期。安装前请运行 bash scripts/build.sh。",
+    "zh-Hant": "mac 建置已過期。安裝前請執行 bash scripts/build.sh。"
   },
   "installPreserved": {
     "vi": "giữ nguyên {path} đã có; hãy mở trực tiếp {destination}.",
     "en": "preserved existing {path}; open {destination} directly.",
-    "zh": "已保留现有的 {path}；请直接打开 {destination}。"
+    "zh": "已保留现有的 {path}；请直接打开 {destination}。",
+    "zh-Hant": "已保留現有的 {path}；請直接開啟 {destination}。"
   },
   "installComplete": {
     "vi": "đã cài: {path}",
     "en": "installed: {path}",
-    "zh": "已安装：{path}"
+    "zh": "已安装：{path}",
+    "zh-Hant": "已安裝：{path}"
   },
   "installLaunch": {
     "vi": "mở ứng dụng: {path}",
     "en": "launch: {path}",
-    "zh": "启动：{path}"
+    "zh": "启动：{path}",
+    "zh-Hant": "啟動：{path}"
   },
   "installMacHelp": {
     "vi": "thêm siêw việt trong cài đặt hệ thống → bàn phím → nhập văn bản → sửa → +. tìm siêw việt hoặc tiếng việt.",
     "en": "add siêw việt in system settings → keyboard → text input → edit → +. search for siêw việt or vietnamese.",
-    "zh": "在“系统设置”→“键盘”→“文字输入”→“编辑”→“+”中添加 siêw việt。搜索 siêw việt 或 vietnamese。"
+    "zh": "在“系统设置”→“键盘”→“文字输入”→“编辑”→“+”中添加 siêw việt。搜索 siêw việt 或 vietnamese。",
+    "zh-Hant": "在「系統設定」→「鍵盤」→「文字輸入」→「編輯」→「+」中新增 siêw việt。搜尋 siêw việt 或 vietnamese。"
   },
   "installMacLogin": {
     "vi": "nếu chưa thấy bàn phím, hãy đăng xuất rồi đăng nhập lại để macos làm mới danh sách bộ gõ.",
     "en": "if the keyboard is not listed, log out and back in so macos refreshes its input-method list.",
-    "zh": "如果列表中没有该键盘，请注销后重新登录，让 macos 刷新输入法列表。"
+    "zh": "如果列表中没有该键盘，请注销后重新登录，让 macos 刷新输入法列表。",
+    "zh-Hant": "如果列表中沒有該鍵盤，請登出後重新登入，讓 macos 重新整理輸入法列表。"
   },
   "installMacVerified": {
     "vi": "đã xác minh siêw việt đang chạy, pid {pid}, mã bản dựng {fingerprint}.",
     "en": "verified running siêw việt, pid {pid}, build fingerprint {fingerprint}.",
-    "zh": "已确认 siêw việt 正在运行，pid {pid}，构建指纹 {fingerprint}。"
+    "zh": "已确认 siêw việt 正在运行，pid {pid}，构建指纹 {fingerprint}。",
+    "zh-Hant": "已確認 siêw việt 正在執行，pid {pid}，建置指紋 {fingerprint}。"
   },
   "installMacNotRunning": {
     "vi": "đã xác minh gói ứng dụng đã cài, nhưng chưa khởi chạy được tiến trình macos mới.",
     "en": "the installed bundle is verified, but the updated mac process did not start.",
-    "zh": "已安装的应用包验证通过，但更新后的 mac 进程没有启动。"
+    "zh": "已安装的应用包验证通过，但更新后的 mac 进程没有启动。",
+    "zh-Hant": "已安裝的應用包驗證通過，但更新後的 mac 程序沒有啟動。"
   },
   "installIOSTeam": {
     "vi": "cung cấp mã nhóm phát triển apple để ký bản dựng cho thiết bị.",
     "en": "supply your apple development team id to sign the device build.",
-    "zh": "请提供你的 apple 开发团队 id 以签名设备构建。"
+    "zh": "请提供你的 apple 开发团队 id 以签名设备构建。",
+    "zh-Hant": "請提供你的 apple 開發團隊 id 以簽名裝置建置。"
   },
   "installIOSUnsigned": {
     "vi": "cần bản dựng thiết bị đã ký; không thể cài bản dành cho trình mô phỏng hoặc bản chưa ký.",
     "en": "a signed device build is required; simulator and unsigned builds cannot be installed.",
-    "zh": "需要已签名的设备构建；模拟器构建和未签名构建无法安装。"
+    "zh": "需要已签名的设备构建；模拟器构建和未签名构建无法安装。",
+    "zh-Hant": "需要已簽名的裝置建置；模擬器建置和未簽名建置無法安裝。"
   },
   "installIOSUsage": {
     "vi": "cách dùng: bash scripts/install-ios.sh device-id [development-team-id | --no-build]. đặt SIEUVIET_LANGUAGE=en để dùng tiếng anh.",
     "en": "usage: bash scripts/install-ios.sh device-id [development-team-id | --no-build]. set SIEUVIET_LANGUAGE=en for english.",
-    "zh": "用法：bash scripts/install-ios.sh 设备id [开发团队id | --no-build]。设置 SIEUVIET_LANGUAGE=en 以使用英文。"
+    "zh": "用法：bash scripts/install-ios.sh 设备id [开发团队id | --no-build]。设置 SIEUVIET_LANGUAGE=en 以使用英文。",
+    "zh-Hant": "用法：bash scripts/install-ios.sh 裝置id [開發團隊id | --no-build]。設定 SIEUVIET_LANGUAGE=en 以使用英文。"
   },
   "installWindowsMissingAdapter": {
     "vi": "không tìm thấy SieuvietTSF.dll trong gói cài đặt.",
     "en": "SieuvietTSF.dll is missing from the installation package.",
-    "zh": "安装包中缺少 SieuvietTSF.dll。"
+    "zh": "安装包中缺少 SieuvietTSF.dll。",
+    "zh-Hant": "安裝包中缺少 SieuvietTSF.dll。"
   },
   "installWindowsMissingEngine": {
     "vi": "cần có SieuvietEngine.dll trước khi đăng ký bộ gõ.",
     "en": "SieuvietEngine.dll is required before registration.",
-    "zh": "注册前需要 SieuvietEngine.dll。"
+    "zh": "注册前需要 SieuvietEngine.dll。",
+    "zh-Hant": "註冊前需要 SieuvietEngine.dll。"
   },
   "installWindowsMissingSmoke": {
     "vi": "không tìm thấy desktop-session-tests.exe để kiểm tra bộ gõ.",
     "en": "desktop-session-tests.exe is missing; the engine cannot be checked.",
-    "zh": "缺少 desktop-session-tests.exe，无法检查引擎。"
+    "zh": "缺少 desktop-session-tests.exe，无法检查引擎。",
+    "zh-Hant": "缺少 desktop-session-tests.exe，無法檢查引擎。"
   },
   "installWindowsSmokeFailed": {
     "vi": "kiểm tra bộ gõ không đạt; đã bỏ qua bước đăng ký.",
     "en": "the shared-engine smoke test failed; registration was skipped.",
-    "zh": "共享引擎冒烟测试失败，已跳过注册。"
+    "zh": "共享引擎冒烟测试失败，已跳过注册。",
+    "zh-Hant": "共享引擎快速測試失敗，已跳過註冊。"
   },
   "installWindowsRegistrationFailed": {
     "vi": "đăng ký tsf không thành công. kiểm tra quyền quản trị và kiến trúc của powershell cùng gói cài đặt.",
     "en": "tsf registration failed. check administrator access and matching PowerShell/package architectures.",
-    "zh": "tsf 注册失败。请检查管理员权限，以及 powershell 与安装包的架构是否一致。"
+    "zh": "tsf 注册失败。请检查管理员权限，以及 powershell 与安装包的架构是否一致。",
+    "zh-Hant": "tsf 註冊失敗。請檢查管理員許可權，以及 powershell 與安裝包的架構是否一致。"
   },
   "installWindowsRegistered": {
     "vi": "đã đăng ký. chọn siêw việt bằng win+space. mở SieuvietSettings.exe để cài đặt và gõ thử. dùng -Language en để xem hướng dẫn cài bằng tiếng anh.",
     "en": "registered. select siêw việt with win+space. open SieuvietSettings.exe for settings and practice. use -Language vi for vietnamese installation messages.",
-    "zh": "已注册。按 win+space 选择 siêw việt。打开 SieuvietSettings.exe 进行设置和练习。使用 -Language vi 显示越南语安装信息。"
+    "zh": "已注册。按 win+space 选择 siêw việt。打开 SieuvietSettings.exe 进行设置和练习。使用 -Language vi 显示越南语安装信息。",
+    "zh-Hant": "已註冊。按 win+space 選擇 siêw việt。開啟 SieuvietSettings.exe 進行設定和練習。使用 -Language vi 顯示越南語安裝資訊。"
   },
   "installWindowsRemoved": {
     "vi": "đã gỡ đăng ký siêw việt. cài đặt cá nhân vẫn được giữ.",
     "en": "siêw việt registration was removed. personal settings were preserved.",
-    "zh": "已移除 siêw việt 注册。个人设置已保留。"
+    "zh": "已移除 siêw việt 注册。个人设置已保留。",
+    "zh-Hant": "已移除 siêw việt 註冊。個人設定已保留。"
   },
   "keyboardLanguage": {
     "vi": "ngôn ngữ",
     "en": "language",
-    "zh": "语言"
+    "zh": "语言",
+    "zh-Hant": "語言"
   },
   "languageProfile": {
     "vi": "ngôn ngữ của {name}",
     "en": "language for {name}",
-    "zh": "{name} 的语言"
+    "zh": "{name} 的语言",
+    "zh-Hant": "{name} 的語言"
   },
   "englishKeyboard": {
     "vi": "english",
     "en": "english",
-    "zh": "english"
+    "zh": "english",
+    "zh-Hant": "english"
   },
   "literalOutput": {
     "vi": "nguyên dạng",
     "en": "literal",
-    "zh": "原样"
+    "zh": "原样",
+    "zh-Hant": "原樣"
   },
   "keyboardsHeading": {
     "vi": "bàn phím",
     "en": "keyboards",
-    "zh": "键盘"
+    "zh": "键盘",
+    "zh-Hant": "鍵盤"
   },
   "keyboardsHelp": {
     "vi": "nhấn phím chuyển (trên máy tính) hoặc nút quả địa cầu (trên màn hình cảm ứng) để chuyển sang bàn phím tiếp theo trong danh sách.",
     "en": "press the switch key (on a computer) or the globe (on a touch screen) to move to the next keyboard in this list.",
-    "zh": "按切换键（电脑）或地球键（触屏）切换到列表中的下一个键盘。"
+    "zh": "按切换键（电脑）或地球键（触屏）切换到列表中的下一个键盘。",
+    "zh-Hant": "按切換鍵（電腦）或地球鍵（觸控螢幕）切換到列表中的下一個鍵盤。"
   },
   "pageIntro": {
     "vi": "giới thiệu",
     "en": "intro",
-    "zh": "介绍"
+    "zh": "介绍",
+    "zh-Hant": "介紹"
   },
   "pageKeyboards": {
     "vi": "bàn phím",
     "en": "keyboards",
-    "zh": "键盘"
+    "zh": "键盘",
+    "zh-Hant": "鍵盤"
   },
   "pageTry": {
     "vi": "thử",
     "en": "try",
-    "zh": "试用"
+    "zh": "试用",
+    "zh-Hant": "試用"
   },
   "typingWith": {
     "vi": "đang gõ: {name}",
     "en": "typing with {name}",
-    "zh": "正在使用 {name} 输入"
+    "zh": "正在使用 {name} 输入",
+    "zh-Hant": "正在使用 {name} 輸入"
   },
   "tryHelp": {
     "vi": "gõ bằng bàn phím thật hoặc bàn phím ảo. nhấn phím chuyển hoặc nút quả địa cầu để chuyển bàn phím. shift+enter hoặc esc để thoát.",
     "en": "type with your keyboard or the on-screen one. press the switch key or the globe to switch keyboards. shift+enter or esc exits.",
-    "zh": "用你的键盘或屏幕键盘输入。按切换键或地球键切换键盘。按 shift+enter 或 esc 退出。"
+    "zh": "用你的键盘或屏幕键盘输入。按切换键或地球键切换键盘。按 shift+enter 或 esc 退出。",
+    "zh-Hant": "用你的鍵盤或螢幕鍵盤輸入。按切換鍵或地球鍵切換鍵盤。按 shift+enter 或 esc 退出。"
   },
   "startTyping": {
     "vi": "bắt đầu gõ",
     "en": "start typing",
-    "zh": "开始输入"
+    "zh": "开始输入",
+    "zh-Hant": "開始輸入"
   },
   "suggestionsOn": {
     "vi": "gợi ý: bật",
     "en": "suggestions: on",
-    "zh": "建议：开"
+    "zh": "建议：开",
+    "zh-Hant": "建議：開"
   },
   "suggestionsOff": {
     "vi": "gợi ý: tắt",
     "en": "suggestions: off",
-    "zh": "建议：关"
+    "zh": "建议：关",
+    "zh-Hant": "建議：關"
   },
   "on": {
     "vi": "bật",
     "en": "on",
-    "zh": "开"
+    "zh": "开",
+    "zh-Hant": "開"
   },
   "off": {
     "vi": "tắt",
     "en": "off",
-    "zh": "关"
+    "zh": "关",
+    "zh-Hant": "關"
   },
   "numberPicks": {
     "vi": "chọn bằng số",
     "en": "pick by number",
-    "zh": "用数字选择"
+    "zh": "用数字选择",
+    "zh-Hant": "用數字選擇"
   },
   "numberPicksHelp": {
     "vi": "trên máy tính, khi đang hiện gợi ý, gõ 1–9 để chọn gợi ý mang số đó. tab chọn gợi ý đầu tiên.",
     "en": "on a computer, while suggestions show, type 1–9 to pick the suggestion with that number. tab picks the first one.",
-    "zh": "在电脑上，显示建议时输入 1–9 选择对应编号的建议。tab 选择第一个。"
+    "zh": "在电脑上，显示建议时输入 1–9 选择对应编号的建议。tab 选择第一个。",
+    "zh-Hant": "在電腦上，顯示建議時輸入 1–9 選擇對應編號的建議。tab 選擇第一個。"
   },
   "numberPicksDigit": {
     "vi": "để gõ chính chữ số, bấm - rồi số đó: \"-2\" ra \"2\", không chọn gợi ý thứ hai.",
     "en": "to type the number itself, press - then the number: \"-2\" types \"2\" instead of picking the second suggestion.",
-    "zh": "要输入数字本身，先按 - 再按数字：\"-2\" 输入 \"2\"，而不是选择第二个建议。"
+    "zh": "要输入数字本身，先按 - 再按数字：\"-2\" 输入 \"2\"，而不是选择第二个建议。",
+    "zh-Hant": "要輸入數字本身，先按 - 再按數字：\"-2\" 輸入 \"2\"，而不是選擇第二個建議。"
   },
   "numberPicksMinus": {
     "vi": "để gõ dấu gạch ngang, bấm - hai lần: \"- -\" ra \"-\".",
     "en": "to type a dash, press - twice: \"- -\" types \"-\".",
-    "zh": "要输入短横线，按两次 -：\"- -\" 输入 \"-\"。"
+    "zh": "要输入短横线，按两次 -：\"- -\" 输入 \"-\"。",
+    "zh-Hant": "要輸入短橫線，按兩次 -：\"- -\" 輸入 \"-\"。"
   },
   "acceptSuggestionHelp": {
     "vi": "tab, chạm hoặc số của gợi ý để chọn. dấu cách không chọn gợi ý.",
     "en": "tab, a tap or its number accepts a suggestion. space never accepts one.",
-    "zh": "按 tab、轻点或其数字以接受建议。空格不会接受建议。"
+    "zh": "按 tab、轻点或其数字以接受建议。空格不会接受建议。",
+    "zh-Hant": "按 tab、輕點或其數字以接受建議。空格不會接受建議。"
   },
   "keyboardLanguage.english": {
     "vi": "tiếng anh",
     "en": "english",
-    "zh": "英语"
+    "zh": "英语",
+    "zh-Hant": "英語"
   },
   "keyboardLanguage.vietnamese": {
     "vi": "tiếng việt",
     "en": "vietnamese",
-    "zh": "越南语"
+    "zh": "越南语",
+    "zh-Hant": "越南語"
   },
   "keyboardLanguage.chinese": {
     "vi": "tiếng trung",
     "en": "chinese",
-    "zh": "中文"
+    "zh": "中文",
+    "zh-Hant": "中文"
   },
   "simplifiedChinese": {
     "vi": "tiếng trung giản thể",
     "en": "simplified chinese",
-    "zh": "简体中文"
+    "zh": "简体中文",
+    "zh-Hant": "簡體中文"
   },
   "pinyinInput": {
     "vi": "pinyin chuẩn",
     "en": "standard pinyin",
-    "zh": "全拼"
+    "zh": "全拼",
+    "zh-Hant": "全拼"
   },
   "shuangpinInput": {
     "vi": "shuangpin",
     "en": "shuangpin",
-    "zh": "双拼"
+    "zh": "双拼",
+    "zh-Hant": "雙拼"
   },
   "shiftTapHelp": {
     "vi": "nhấn nhanh một mình để đổi bàn phím. giữ hoặc kết hợp phím khác để dùng bình thường.",
     "en": "tap alone for the next keyboard. hold or combine with another key for normal use.",
-    "zh": "单独轻按可切换到下一个键盘。按住或与其他键组合则照常使用。"
+    "zh": "单独轻按可切换到下一个键盘。按住或与其他键组合则照常使用。",
+    "zh-Hant": "單獨輕按可切換到下一個鍵盤。按住或與其他鍵組合則照常使用。"
   },
   "theme": {
     "vi": "màu giao diện",
     "en": "color theme",
-    "zh": "颜色主题"
+    "zh": "颜色主题",
+    "zh-Hant": "顏色主題"
   },
   "themeLight": {
     "vi": "sáng",
     "en": "light",
-    "zh": "浅色"
+    "zh": "浅色",
+    "zh-Hant": "淺色"
   },
   "themeDark": {
     "vi": "tối",
     "en": "dark",
-    "zh": "深色"
+    "zh": "深色",
+    "zh-Hant": "深色"
   },
   "themeSystem": {
     "vi": "theo hệ thống",
     "en": "system",
-    "zh": "跟随系统"
+    "zh": "跟随系统",
+    "zh-Hant": "跟隨系統"
   },
   "keypaths": {
     "vi": "phím tắt trên nút",
     "en": "keypath display",
-    "zh": "按键路径显示"
+    "zh": "按键路径显示",
+    "zh-Hant": "按鍵路徑顯示"
   },
   "keypathsShown": {
     "vi": "hiện",
     "en": "shown",
-    "zh": "显示"
+    "zh": "显示",
+    "zh-Hant": "顯示"
   },
   "keypathsHidden": {
     "vi": "ẩn",
     "en": "hidden",
-    "zh": "隐藏"
+    "zh": "隐藏",
+    "zh-Hant": "隱藏"
   },
   "keypathsHelp": {
     "vi": "phím tắt vẫn hoạt động khi ẩn.",
     "en": "shortcuts keep working while hidden.",
-    "zh": "隐藏时快捷键仍然有效。"
+    "zh": "隐藏时快捷键仍然有效。",
+    "zh-Hant": "隱藏時快捷鍵仍然有效。"
   },
   "boxSize": {
     "vi": "cỡ ô",
     "en": "box size",
-    "zh": "方块大小"
+    "zh": "方块大小",
+    "zh-Hant": "方塊大小"
   },
   "boxSizeHelp": {
     "vi": "phóng to hoặc thu nhỏ mọi nút và khoảng cách. mặc định {size} px.",
     "en": "scales every button and spacing. default {size} px.",
-    "zh": "缩放所有按钮和间距。默认 {size} px。"
+    "zh": "缩放所有按钮和间距。默认 {size} px。",
+    "zh-Hant": "縮放所有按鈕和間距。預設 {size} px。"
   },
   "pageSettings": {
     "vi": "cài đặt",
     "en": "settings",
-    "zh": "设置"
+    "zh": "设置",
+    "zh-Hant": "設定"
   },
   "chinese": {
-    "vi": "中文",
-    "en": "中文",
-    "zh": "中文"
+    "vi": "简体中文",
+    "en": "简体中文",
+    "zh": "简体中文",
+    "zh-Hant": "简体中文"
   },
   "back": {
     "vi": "quay lại",
     "en": "back",
-    "zh": "返回"
+    "zh": "返回",
+    "zh-Hant": "返回"
   },
   "loadingDictionary": {
     "vi": "đang tải từ điển…",
     "en": "loading the dictionary…",
-    "zh": "正在加载词典…"
+    "zh": "正在加载词典…",
+    "zh-Hant": "正在載入詞典…"
   },
   "coreFailed": {
     "vi": "không tải được bộ gõ. hãy tải lại trang.",
     "en": "the keyboard engine could not load. reload the page.",
-    "zh": "无法加载输入引擎。请重新加载页面。"
+    "zh": "无法加载输入引擎。请重新加载页面。",
+    "zh-Hant": "無法載入輸入引擎。請重新載入頁面。"
   },
   "exit": {
     "vi": "thoát",
     "en": "exit",
-    "zh": "退出"
+    "zh": "退出",
+    "zh-Hant": "退出"
   },
   "inputModeLabel": {
     "vi": "kiểu gõ",
     "en": "input",
-    "zh": "输入方式"
+    "zh": "输入方式",
+    "zh-Hant": "輸入方式"
   },
   "inputModeProfile": {
     "vi": "kiểu gõ cho {name}",
     "en": "input for {name}",
-    "zh": "{name} 的输入方式"
+    "zh": "{name} 的输入方式",
+    "zh-Hant": "{name} 的輸入方式"
   },
   "adaptivePunctuation": {
     "vi": "dấu câu thích ứng",
     "en": "adaptive punctuation",
-    "zh": "自适应标点"
+    "zh": "自适应标点",
+    "zh-Hant": "自適應標點"
   },
   "adaptivePunctuationOn": {
     "vi": "dấu câu thích ứng: bật",
     "en": "adaptive punctuation: on",
-    "zh": "自适应标点：开"
+    "zh": "自适应标点：开",
+    "zh-Hant": "自適應標點：開"
   },
   "adaptivePunctuationOff": {
     "vi": "dấu câu thích ứng: tắt",
     "en": "adaptive punctuation: off",
-    "zh": "自适应标点：关"
+    "zh": "自适应标点：关",
+    "zh-Hant": "自適應標點：關"
   },
   "adaptivePunctuationHelp": {
     "vi": "sau một khối tiếng việt, , . ? ! ; : thay khoảng trắng tự động rồi thêm một khoảng trắng: \"mệt quá \" + \"!\" → \"mệt quá! \".",
     "en": "after a vietnamese block, , . ? ! ; : replace its automatic space and then add one: \"mệt quá \" + \"!\" → \"mệt quá! \".",
-    "zh": "在越南语音节块之后，, . ? ! ; : 会替换自动空格并在后面加一个空格：\"mệt quá \" + \"!\" → \"mệt quá! \"。"
+    "zh": "在越南语音节块之后，, . ? ! ; : 会替换自动空格并在后面加一个空格：\"mệt quá \" + \"!\" → \"mệt quá! \"。",
+    "zh-Hant": "在越南語音節塊之後，, . ? ! ; : 會替換自動空格並在後面加一個空格：\"mệt quá \" + \"!\" → \"mệt quá! \"。"
   },
   "keyboardDragSelection": {
     "vi": "chọn bàn phím bằng cách kéo",
     "en": "keyboard drag selection",
-    "zh": "拖动选择键盘"
+    "zh": "拖动选择键盘",
+    "zh-Hant": "拖動選擇鍵盤"
   },
   "keyboardDragSelectionHelp": {
     "vi": "trên màn hình cảm ứng, giữ nút quả địa cầu rồi kéo ra ngoài để xem mọi bàn phím, kể cả bàn phím ngoài phạm vi xoay vòng. thả tay trên bàn phím bạn muốn. bàn phím in đậm, gạch chân là những bàn phím mà một lần chạm quả địa cầu cũng tới được.",
     "en": "on touch screens, hold the globe and drag out of it to see every keyboard, even ones outside the switch range. let go on the keyboard you want. bold, underlined keyboards are the ones a globe tap also reaches.",
-    "zh": "在触屏上，按住地球键并向外拖动即可看到所有键盘，包括切换范围之外的键盘。在想要的键盘上松开。粗体加下划线的键盘也可通过轻点地球键到达。"
+    "zh": "在触屏上，按住地球键并向外拖动即可看到所有键盘，包括切换范围之外的键盘。在想要的键盘上松开。粗体加下划线的键盘也可通过轻点地球键到达。",
+    "zh-Hant": "在觸控螢幕上，按住地球鍵並向外拖動即可看到所有鍵盤，包括切換範圍之外的鍵盤。在想要的鍵盤上鬆開。粗體加底線的鍵盤也可通過輕點地球鍵到達。"
   },
   "dragToKeyboard": {
     "vi": "kéo tới bàn phím rồi thả",
     "en": "drag to a keyboard, then let go",
-    "zh": "拖到一个键盘后松开"
+    "zh": "拖到一个键盘后松开",
+    "zh-Hant": "拖到一個鍵盤後鬆開"
   },
   "keyboardPicker": {
     "vi": "chọn bàn phím",
     "en": "choose a keyboard",
-    "zh": "选择键盘"
+    "zh": "选择键盘",
+    "zh-Hant": "選擇鍵盤"
   },
   "keyboardPickerHint": {
     "vi": "nhấn phím bên cạnh · ↑↓ rồi return · esc để giữ nguyên",
     "en": "press the key beside it · ↑↓ then return · esc to keep",
-    "zh": "按旁边的键 · ↑↓ 后按 return · esc 保持不变"
+    "zh": "按旁边的键 · ↑↓ 后按 return · esc 保持不变",
+    "zh-Hant": "按旁邊的鍵 · ↑↓ 後按 return · esc 保持不變"
   },
   "shiftPicker": {
     "vi": "nhấn phím chuyển hai lần",
     "en": "double switch key",
-    "zh": "连按两次切换键"
+    "zh": "连按两次切换键",
+    "zh-Hant": "連按兩次切換鍵"
   },
   "shiftPickerHelp": {
     "vi": "trên máy tính, nhấn nhanh phím chuyển hai lần để hiện danh sách mọi bàn phím, rồi nhấn một phím để chọn, kể cả bàn phím ngoài phạm vi xoay vòng. bàn phím trong phạm vi được in đậm và gạch chân.",
     "en": "on a computer, press the switch key twice quickly to list every keyboard, then press a key to pick one, even outside the switch range. keyboards in the range are bold and underlined.",
-    "zh": "在电脑上，快速连按两次切换键可列出所有键盘，再按一个键选择，包括切换范围之外的键盘。范围内的键盘以粗体加下划线显示。"
+    "zh": "在电脑上，快速连按两次切换键可列出所有键盘，再按一个键选择，包括切换范围之外的键盘。范围内的键盘以粗体加下划线显示。",
+    "zh-Hant": "在電腦上，快速連按兩次切換鍵可列出所有鍵盤，再按一個鍵選擇，包括切換範圍之外的鍵盤。範圍內的鍵盤以粗體加底線顯示。"
   },
   "switchKey": {
     "vi": "phím chuyển bàn phím",
     "en": "switch key",
-    "zh": "切换键"
+    "zh": "切换键",
+    "zh-Hant": "切換鍵"
   },
   "switchKeyHelp": {
     "vi": "phím hoặc tổ hợp phím chuyển sang bàn phím tiếp theo trên máy tính, như shift trái, caps lock, fn, hoặc control+option+space. phím mà chương trình khác dùng trước có thể không tới được siêw việt.",
     "en": "the key or combination that moves to the next keyboard on a computer, such as left shift, caps lock, fn, or control+option+space. a key another program takes first may never reach siêw việt.",
-    "zh": "在电脑上切换到下一个键盘的键或组合键，如左 shift、caps lock、fn 或 control+option+space。被其他程序先占用的键可能无法传给 siêw việt。"
+    "zh": "在电脑上切换到下一个键盘的键或组合键，如左 shift、caps lock、fn 或 control+option+space。被其他程序先占用的键可能无法传给 siêw việt。",
+    "zh-Hant": "在電腦上切換到下一個鍵盤的鍵或組合鍵，如左 shift、caps lock、fn 或 control+option+space。被其他程式先佔用的鍵可能無法傳給 siêw việt。"
   },
   "switchKeyRecord": {
     "vi": "ghi phím",
     "en": "record",
-    "zh": "录制"
+    "zh": "录制",
+    "zh-Hant": "錄製"
   },
   "switchKeyRecording": {
     "vi": "nhấn một phím hoặc tổ hợp phím, rồi thả hết…",
     "en": "press a key or combination, then let go of every key…",
-    "zh": "按下一个键或组合键，然后全部松开…"
+    "zh": "按下一个键或组合键，然后全部松开…",
+    "zh-Hant": "按下一個鍵或組合鍵，然後全部鬆開…"
   },
   "switchKeyCancel": {
     "vi": "hủy",
     "en": "cancel",
-    "zh": "取消"
+    "zh": "取消",
+    "zh-Hant": "取消"
   },
   "switchKeyReset": {
     "vi": "dùng shift trái",
     "en": "use left shift",
-    "zh": "使用左 shift"
+    "zh": "使用左 shift",
+    "zh-Hant": "使用左 shift"
   },
   "cursorLeft": {
     "vi": "con trỏ sang trái",
     "en": "cursor left",
-    "zh": "光标左移"
+    "zh": "光标左移",
+    "zh-Hant": "游標左移"
   },
   "cursorRight": {
     "vi": "con trỏ sang phải",
     "en": "cursor right",
-    "zh": "光标右移"
+    "zh": "光标右移",
+    "zh-Hant": "游標右移"
   },
   "cursorUp": {
     "vi": "con trỏ lên",
     "en": "cursor up",
-    "zh": "光标上移"
+    "zh": "光标上移",
+    "zh-Hant": "游標上移"
   },
   "cursorDown": {
     "vi": "con trỏ xuống",
     "en": "cursor down",
-    "zh": "光标下移"
+    "zh": "光标下移",
+    "zh-Hant": "游標下移"
   },
   "arrangementLabel": {
     "vi": "cách xếp phím",
     "en": "key layout",
-    "zh": "键位排列"
+    "zh": "键位排列",
+    "zh-Hant": "鍵位排列"
   },
   "arrangementProfile": {
     "vi": "cách xếp phím cho {name}",
     "en": "key layout for {name}",
-    "zh": "{name} 的键位排列"
+    "zh": "{name} 的键位排列",
+    "zh-Hant": "{name} 的鍵位排列"
   },
   "arrangement.ortholinear": {
     "vi": "thẳng cột",
     "en": "ortholinear",
-    "zh": "直列"
+    "zh": "直列",
+    "zh-Hant": "直列"
   },
   "arrangement.staggered": {
     "vi": "so le",
     "en": "staggered",
-    "zh": "错列"
+    "zh": "错列",
+    "zh-Hant": "錯列"
   },
   "arrangementHelp": {
     "vi": "thẳng cột: phím xếp thành cột thẳng (mặc định). so le: như bàn phím thường; trên điện thoại là bố cục telex của apple.",
     "en": "ortholinear: keys in straight columns (the default). staggered: like a regular keyboard; on phones, apple's telex layout.",
-    "zh": "直列：按键排成整齐的列（默认）。错列：如普通键盘；在手机上为 apple 的 telex 布局。"
+    "zh": "直列：按键排成整齐的列（默认）。错列：如普通键盘；在手机上为 apple 的 telex 布局。",
+    "zh-Hant": "直列：按鍵排成整齊的列（預設）。錯列：如普通鍵盤；在手機上為 apple 的 telex 佈局。"
   },
   "spaceChoice": {
     "vi": "dấu cách: {word}",
     "en": "space: {word}",
-    "zh": "空格：{word}"
+    "zh": "空格：{word}",
+    "zh-Hant": "空格：{word}"
   },
   "installMacNotEnabled": {
     "vi": "macos chưa lưu siêw việt trong danh sách bộ gõ đã bật, nên nó cứ tự chuyển về bàn phím khác. hãy thêm lại siêw việt:",
     "en": "macos has not saved siêw việt among its enabled input sources, so it keeps switching back to another keyboard. add siêw việt again:",
-    "zh": "macos 没有把 siêw việt 保存到已启用的输入法中，所以会不断切换回其他键盘。请重新添加 siêw việt："
+    "zh": "macos 没有把 siêw việt 保存到已启用的输入法中，所以会不断切换回其他键盘。请重新添加 siêw việt：",
+    "zh-Hant": "macos 沒有把 siêw việt 儲存到已啟用的輸入法中，所以會不斷切換回其他鍵盤。請重新新增 siêw việt："
+  },
+  "traditionalChineseLanguage": {
+    "vi": "繁體中文",
+    "en": "繁體中文",
+    "zh": "繁體中文",
+    "zh-Hant": "繁體中文"
+  },
+  "traditionalChinese": {
+    "vi": "tiếng trung phồn thể",
+    "en": "traditional chinese",
+    "zh": "繁体中文",
+    "zh-Hant": "繁體中文"
+  },
+  "keyboardStyle": {
+    "vi": "kiểu bàn phím",
+    "en": "keyboard style",
+    "zh": "键盘样式",
+    "zh-Hant": "鍵盤樣式"
+  },
+  "keyboardStyleHelp": {
+    "vi": "giao diện của bàn phím ios, android và bảng hướng dẫn trên mac.",
+    "en": "how the iOS and Android keyboards and the Mac guide panel look.",
+    "zh": "iOS 和 Android 键盘以及 Mac 指南面板的外观。",
+    "zh-Hant": "iOS 和 Android 鍵盤以及 Mac 指南面板的外觀。"
+  },
+  "customizeStyle": {
+    "vi": "tùy chỉnh",
+    "en": "customize",
+    "zh": "自定义",
+    "zh-Hant": "自訂"
+  },
+  "stylePreset": {
+    "vi": "mẫu",
+    "en": "preset",
+    "zh": "预设",
+    "zh-Hant": "預設"
+  },
+  "presetCustom": {
+    "vi": "tùy chỉnh",
+    "en": "custom",
+    "zh": "自定义",
+    "zh-Hant": "自訂"
+  },
+  "followAppearance": {
+    "vi": "đổi màu theo chế độ sáng/tối",
+    "en": "colors follow light/dark mode",
+    "zh": "颜色随浅色/深色模式变化",
+    "zh-Hant": "顏色隨淺色/深色模式變化"
+  },
+  "editingColors": {
+    "vi": "đang sửa màu",
+    "en": "editing colors for",
+    "zh": "正在编辑的颜色",
+    "zh-Hant": "正在編輯的顏色"
+  },
+  "styleBackground": {
+    "vi": "nền",
+    "en": "background",
+    "zh": "背景",
+    "zh-Hant": "背景"
+  },
+  "backgroundColor": {
+    "vi": "màu nền",
+    "en": "background color",
+    "zh": "背景颜色",
+    "zh-Hant": "背景顏色"
+  },
+  "backgroundFlat": {
+    "vi": "màu trơn",
+    "en": "flat color",
+    "zh": "纯色",
+    "zh-Hant": "純色"
+  },
+  "backgroundImage": {
+    "vi": "ảnh",
+    "en": "image",
+    "zh": "图片",
+    "zh-Hant": "圖片"
+  },
+  "pickImage": {
+    "vi": "chọn ảnh",
+    "en": "choose image",
+    "zh": "选择图片",
+    "zh-Hant": "選擇圖片"
+  },
+  "removeImage": {
+    "vi": "bỏ ảnh",
+    "en": "remove image",
+    "zh": "移除图片",
+    "zh-Hant": "移除圖片"
+  },
+  "imageHelp": {
+    "vi": "kéo ảnh trong bản xem trước để di chuyển; cuộn hoặc chụm hai ngón để đổi cỡ; xoay hai ngón để xoay.",
+    "en": "drag the image in the preview to move it; scroll or pinch to resize; twist two fingers to rotate.",
+    "zh": "在预览中拖动图片来移动；滚动或双指捏合来缩放；双指旋转来旋转。",
+    "zh-Hant": "在預覽中拖動圖片來移動；捲動或雙指捏合來縮放；雙指旋轉來旋轉。"
+  },
+  "imageX": {
+    "vi": "vị trí ngang",
+    "en": "horizontal position",
+    "zh": "水平位置",
+    "zh-Hant": "水平位置"
+  },
+  "imageY": {
+    "vi": "vị trí dọc",
+    "en": "vertical position",
+    "zh": "垂直位置",
+    "zh-Hant": "垂直位置"
+  },
+  "imageScale": {
+    "vi": "cỡ ảnh",
+    "en": "image size",
+    "zh": "图片大小",
+    "zh-Hant": "圖片大小"
+  },
+  "imageRotation": {
+    "vi": "góc xoay",
+    "en": "rotation",
+    "zh": "旋转",
+    "zh-Hant": "旋轉"
+  },
+  "overlayColor": {
+    "vi": "lớp màu phủ nền",
+    "en": "color layer over the background",
+    "zh": "背景上的叠加颜色",
+    "zh-Hant": "背景上的疊加顏色"
+  },
+  "styleKeys": {
+    "vi": "phím",
+    "en": "keys",
+    "zh": "按键",
+    "zh-Hant": "按鍵"
+  },
+  "keyGapX": {
+    "vi": "khoảng cách ngang giữa phím",
+    "en": "horizontal key spacing",
+    "zh": "按键水平间距",
+    "zh-Hant": "按鍵水平間距"
+  },
+  "keyGapY": {
+    "vi": "khoảng cách dọc giữa phím",
+    "en": "vertical key spacing",
+    "zh": "按键垂直间距",
+    "zh-Hant": "按鍵垂直間距"
+  },
+  "keyboardMargin": {
+    "vi": "lề quanh bàn phím",
+    "en": "margin from the keyboard's edge",
+    "zh": "键盘边距",
+    "zh-Hant": "鍵盤邊距"
+  },
+  "keyRadius": {
+    "vi": "bo góc phím",
+    "en": "key corner radius",
+    "zh": "按键圆角",
+    "zh-Hant": "按鍵圓角"
+  },
+  "keyFont": {
+    "vi": "phông chữ",
+    "en": "font",
+    "zh": "字体",
+    "zh-Hant": "字型"
+  },
+  "fontMono": {
+    "vi": "đơn cách",
+    "en": "monospace",
+    "zh": "等宽",
+    "zh-Hant": "等寬"
+  },
+  "fontSystem": {
+    "vi": "hệ thống",
+    "en": "system",
+    "zh": "系统",
+    "zh-Hant": "系統"
+  },
+  "fontSize": {
+    "vi": "cỡ chữ",
+    "en": "font size",
+    "zh": "字号",
+    "zh-Hant": "字號"
+  },
+  "keyColor": {
+    "vi": "màu phím",
+    "en": "key color",
+    "zh": "按键颜色",
+    "zh-Hant": "按鍵顏色"
+  },
+  "keyPressedColor": {
+    "vi": "màu phím khi nhấn",
+    "en": "pressed key color",
+    "zh": "按下时的按键颜色",
+    "zh-Hant": "按下時的按鍵顏色"
+  },
+  "keyTextColor": {
+    "vi": "màu chữ trên phím",
+    "en": "key text color",
+    "zh": "按键文字颜色",
+    "zh-Hant": "按鍵文字顏色"
+  },
+  "keyPressedTextColor": {
+    "vi": "màu chữ khi nhấn",
+    "en": "pressed key text color",
+    "zh": "按下时的文字颜色",
+    "zh-Hant": "按下時的文字顏色"
+  },
+  "keyBorder": {
+    "vi": "viền phím",
+    "en": "key border",
+    "zh": "按键边框",
+    "zh-Hant": "按鍵邊框"
+  },
+  "textStroke": {
+    "vi": "viền chữ",
+    "en": "text outline",
+    "zh": "文字描边",
+    "zh-Hant": "文字描邊"
+  },
+  "keyShadow": {
+    "vi": "bóng phím",
+    "en": "key shadow",
+    "zh": "按键阴影",
+    "zh-Hant": "按鍵陰影"
+  },
+  "shadowBlur": {
+    "vi": "độ nhòe bóng",
+    "en": "shadow blur",
+    "zh": "阴影模糊",
+    "zh-Hant": "陰影模糊"
+  },
+  "shadowOffset": {
+    "vi": "độ lệch bóng",
+    "en": "shadow offset",
+    "zh": "阴影偏移",
+    "zh-Hant": "陰影偏移"
+  },
+  "styleWeight": {
+    "vi": "độ dày",
+    "en": "weight",
+    "zh": "粗细",
+    "zh-Hant": "粗細"
+  },
+  "styleColor": {
+    "vi": "màu",
+    "en": "color",
+    "zh": "颜色",
+    "zh-Hant": "顏色"
+  },
+  "transparency": {
+    "vi": "độ trong suốt",
+    "en": "transparency",
+    "zh": "透明度",
+    "zh-Hant": "透明度"
+  },
+  "hue": {
+    "vi": "sắc độ",
+    "en": "hue",
+    "zh": "色相",
+    "zh-Hant": "色相"
+  },
+  "saturation": {
+    "vi": "độ bão hòa",
+    "en": "saturation",
+    "zh": "饱和度",
+    "zh-Hant": "飽和度"
+  },
+  "brightness": {
+    "vi": "độ sáng",
+    "en": "brightness",
+    "zh": "明度",
+    "zh-Hant": "明度"
+  },
+  "stylePreview": {
+    "vi": "xem trước",
+    "en": "preview",
+    "zh": "预览",
+    "zh-Hant": "預覽"
+  },
+  "previewPhone": {
+    "vi": "điện thoại",
+    "en": "phone",
+    "zh": "手机",
+    "zh-Hant": "手機"
+  },
+  "previewGuide": {
+    "vi": "bảng hướng dẫn mac",
+    "en": "mac guide panel",
+    "zh": "Mac 指南面板",
+    "zh-Hant": "Mac 指南面板"
+  },
+  "decrease": {
+    "vi": "giảm",
+    "en": "decrease",
+    "zh": "减少",
+    "zh-Hant": "減少"
+  },
+  "increase": {
+    "vi": "tăng",
+    "en": "increase",
+    "zh": "增加",
+    "zh-Hant": "增加"
   }
 }

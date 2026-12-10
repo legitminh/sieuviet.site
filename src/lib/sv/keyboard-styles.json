@@ -1,0 +1,45 @@
+{
+  "comment": "Keyboard style presets and limits, shared by the iOS and Android keyboards, the Mac guide panel and the web style editor. Colors are #RRGGBBAA. Sizes are points (dp on Android). scripts/generate-design.py embeds this file in the native apps; copy it to sieuviet.site src/lib/sv/keyboard-styles.json.",
+  "platformDefaults": { "ios": "ios", "macos": "ios", "android": "android", "default": "sieuviet" },
+  "ranges": {
+    "keyGapX": [0, 20, 1],
+    "keyGapY": [0, 24, 1],
+    "margin": [0, 30, 1],
+    "keyRadius": [0, 24, 1],
+    "borderWidth": [0, 6, 0.5],
+    "textStrokeWidth": [0, 6, 0.5],
+    "fontSize": [8, 36, 1],
+    "shadowRadius": [0, 12, 1],
+    "shadowOffsetY": [-6, 6, 1],
+    "imageX": [-2, 2, 0.01],
+    "imageY": [-2, 2, 0.01],
+    "imageScale": [0.1, 10, 0.05],
+    "imageRotation": [-180, 180, 1]
+  },
+  "presets": {
+    "sieuviet": {
+      "font": "mono", "keyGapX": 4, "keyGapY": 6, "margin": 5, "keyRadius": 4, "borderWidth": 1,
+      "textStrokeWidth": 0, "fontSize": 19, "shadowRadius": 0, "shadowOffsetY": 0,
+      "light": { "background": "#FFFFFFFF", "overlay": "#00000000", "key": "#FFFFFFFF", "border": "#333333FF", "text": "#333333FF",
+        "textStroke": "#00000000", "shadow": "#00000000", "pressed": "#333333FF", "pressedText": "#FFFFFFFF" },
+      "dark": { "background": "#000000FF", "overlay": "#00000000", "key": "#000000FF", "border": "#CCCCCCFF", "text": "#CCCCCCFF",
+        "textStroke": "#00000000", "shadow": "#00000000", "pressed": "#CCCCCCFF", "pressedText": "#000000FF" }
+    },
+    "ios": {
+      "font": "system", "keyGapX": 6, "keyGapY": 10, "margin": 3, "keyRadius": 5, "borderWidth": 0,
+      "textStrokeWidth": 0, "fontSize": 22, "shadowRadius": 0, "shadowOffsetY": 1,
+      "light": { "background": "#D2D4DAFF", "overlay": "#00000000", "key": "#FFFFFFFF", "border": "#00000000", "text": "#000000FF",
+        "textStroke": "#00000000", "shadow": "#888A8EFF", "pressed": "#ADB1B9FF", "pressedText": "#000000FF" },
+      "dark": { "background": "#2C2C2EFF", "overlay": "#00000000", "key": "#6B6B6FFF", "border": "#00000000", "text": "#FFFFFFFF",
+        "textStroke": "#00000000", "shadow": "#000000B3", "pressed": "#4A4A4EFF", "pressedText": "#FFFFFFFF" }
+    },
+    "android": {
+      "font": "system", "keyGapX": 6, "keyGapY": 8, "margin": 4, "keyRadius": 8, "borderWidth": 0,
+      "textStrokeWidth": 0, "fontSize": 21, "shadowRadius": 0, "shadowOffsetY": 0,
+      "light": { "background": "#EEF0F4FF", "overlay": "#00000000", "key": "#FFFFFFFF", "border": "#00000000", "text": "#1B1B1FFF",
+        "textStroke": "#00000000", "shadow": "#00000000", "pressed": "#D3D7DFFF", "pressedText": "#1B1B1FFF" },
+      "dark": { "background": "#1B1B1FFF", "overlay": "#00000000", "key": "#3B3B40FF", "border": "#00000000", "text": "#E4E4E8FF",
+        "textStroke": "#00000000", "shadow": "#00000000", "pressed": "#55555BFF", "pressedText": "#FFFFFFFF" }
+    }
+  }
+}

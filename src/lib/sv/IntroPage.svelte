@@ -33,6 +33,16 @@
       cursor: '在手机上，按住空格并拖动来移动光标。轻点 shift 让下一个字母大写，连按两次锁定大写；按住地球键并向外拖动即可选择键盘。',
       modes: 'siêw việt 是默认输出（chàw、cwá）。quốc ngữ 用同样的四步流程把完成的词转换为标准拼写（chào、quá）。习惯 telex 或 VNI 的用户也可以用这两种输入方式。',
       download: '源代码和发行版', source: '源代码', portfolio: 'minh.website'
+    },
+    'zh-Hant': {
+      intro: '按讀音輸入越南語：依次選擇聲母、母音、韻尾和聲調。',
+      try: '試用鍵盤', keyboards: '管理鍵盤', install: '安裝', guide: '工作原理',
+      flow: '每個音節需要四次選擇。每個實體鍵上的標籤會隨當前選擇而變化。',
+      example: 'chào → ch · a · w · huyền（按鍵 j s w f）· muốn → m · uô · n · sắc（按鍵 m o n d）',
+      manage: 'siêw việt 管理一個鍵盤列表。每個鍵盤都有自己的語言、佈局和輸出。按切換鍵（預設輕點左 shift）或地球鍵切換到下一個鍵盤。',
+      cursor: '在手機上，按住空格並拖動來移動游標。輕點 shift 讓下一個字母大寫，連按兩次鎖定大寫；按住地球鍵並向外拖動即可選擇鍵盤。',
+      modes: 'siêw việt 是預設輸出（chàw、cwá）。quốc ngữ 用同樣的四步流程把完成的詞轉換為標準拼寫（chào、quá）。習慣 telex 或 VNI 的使用者也可以用這兩種輸入方式。',
+      download: '原始碼和發行版', source: '原始碼', portfolio: 'minh.website'
     }
   } as const;
   let c = $derived(copy[ui.language]);

@@ -7,15 +7,16 @@
   import TryPage from '$lib/sv/TryPage.svelte';
   import SettingsPage from '$lib/sv/SettingsPage.svelte';
   import SetupPage from '$lib/sv/SetupPage.svelte';
+  import StylePage from '$lib/sv/style/StylePage.svelte';
   import { keyboards } from '$lib/sv/keyboards.svelte';
   import { ui } from '$lib/sv/copy.svelte';
 
-  // One app, three pages plus settings: the website opens on the intro, the native apps on the keyboards.
+  // One app, three pages plus settings (and the keyboard style editor, opened from the keyboards and settings pages): the website opens on the intro, the native apps on the keyboards.
   let page = $state<Page>('intro');
   let ready = $state(false);
   const fromHash = (): Page | null => {
     const hash = location.hash.slice(1);
-    return hash === 'keyboards' || hash === 'try' || hash === 'settings' || hash === 'setup' ? hash : hash === 'intro' ? 'intro' : hash === 'demo' ? 'try' : null;
+    return hash === 'keyboards' || hash === 'try' || hash === 'settings' || hash === 'setup' || hash === 'style' ? hash : hash === 'intro' ? 'intro' : hash === 'demo' ? 'try' : null;
   };
 
   onMount(() => {
@@ -44,6 +45,8 @@
 
 {#if page === 'try' && ready}
   <TryPage {nav} />
+{:else if page === 'style' && ready}
+  <StylePage {nav} />
 {:else}
   <Document>
     {@render nav()}

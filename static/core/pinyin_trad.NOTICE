@@ -1,0 +1,8 @@
+The unmodified pinyin_simp.dict.yaml dictionary is from rime/rime-pinyin-simp,
+https://github.com/rime/rime-pinyin-simp, distributed under Apache License 2.0.
+It is derived from the Android Open Source Project PinyinIME dictionary.
+See the accompanying LICENSE. The app uses this dictionary offline.
+
+pinyin_trad.dict.yaml is a modified version of pinyin_simp.dict.yaml: its words are
+converted to Traditional Chinese characters with OpenCC (https://github.com/BYVoid/OpenCC,
+Apache License 2.0) by scripts/generate-traditional-dictionary.py, keeping each word's pinyin.

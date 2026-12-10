@@ -40,6 +40,17 @@
       useHelp: '以后可以用菜单栏中的输入法菜单、🌐 键或 control-空格切换输入法。', useDone: '正在使用 siêw việt。',
       tryTitle: '试一试', ready: '完成。在任何应用中输入；切换键可以在你的键盘之间切换。',
       try: '试用键盘', manage: '管理键盘', later: '稍后设置'
+    },
+    'zh-Hant': {
+      title: '設定 siêw việt', lead: '三步即可在所有應用中輸入 siêw việt。完成每一步後會自動進入下一步。',
+      addTitle: '把 siêw việt 新增到 macos', open: '開啟鍵盤設定',
+      add: ['按上面的按鈕：系統設定會開啟鍵盤頁面。', '在文字輸入（text input）下，點按輸入法旁邊的編輯…（edit…）。',
+        '點按左下角的 +。', '選擇越南語，再選擇 siêw việt，然後點按新增（add）。'],
+      waiting: '正在等待 macos…', addDone: 'macos 已新增 siêw việt。',
+      useTitle: '使用 siêw việt', use: '立即使用 siêw việt',
+      useHelp: '以後可以用選單欄中的輸入法選單、🌐 鍵或 control-空格切換輸入法。', useDone: '正在使用 siêw việt。',
+      tryTitle: '試一試', ready: '完成。在任何應用中輸入；切換鍵可以在你的鍵盤之間切換。',
+      try: '試用鍵盤', manage: '管理鍵盤', later: '稍後設定'
     }
   } as const;
   let c = $derived(copy[ui.language]);
