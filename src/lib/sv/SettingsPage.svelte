@@ -5,6 +5,7 @@
     type ThemeId } from '@legitminh/keyflow';
   import { t, ui, languages, languageNames } from './copy.svelte';
   import { keyboards, stylePlatforms } from './keyboards.svelte';
+  import AccountSection from './AccountSection.svelte';
   import Tutorial from './tutorials/Tutorial.svelte';
   import SettingsDemo from './tutorials/SettingsDemo.svelte';
   import { tt } from './tutorials/copy';
@@ -24,6 +25,8 @@
 
 <section class="settings">
   <LineText><h1>{t('settings')}</h1></LineText>
+
+  <AccountSection />
 
   <div class="field" role="group" aria-label={t('language')}>
     <span class="label">{t('language')}</span>

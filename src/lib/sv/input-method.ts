@@ -151,6 +151,20 @@ export class CoreInputMethod implements TextInputMethod {
     this.after();
   }
 
+  /** Choose a shortcut word: cancel the composition, delete the trigger's committed part, type the replacement. */
+  replace(composition: TextComposition, deleteBefore: number, text: string) {
+    const instance = core.instance;
+    if (!instance) return;
+    instance.document(snapshot(composition));
+    apply(composition, instance.touch(TouchAction.cancel));
+    composition.cancel();
+    for (let index = 0; index < deleteBefore; index++) composition.deleteBackward();
+    composition.insert(text);
+    instance.document(snapshot(composition));
+    instance.touch(TouchAction.documentChanged);
+    this.after();
+  }
+
   /** The textbox ended the composition itself (caret moved, exit, blur): keep the text as shown. */
   reset() {
     const instance = core.instance;

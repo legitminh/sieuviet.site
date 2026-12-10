@@ -3,6 +3,7 @@
 import { t, ui, isLanguage, type Language } from './copy.svelte';
 import { defaultSwitchKey, parseSwitchKey } from './switch-key';
 import { browserPlatform, normalizeStyle, presetStyle, type KeyboardStyle, type StylePreset } from './keyboard-style';
+import { normalizeAccount, normalizeShortcuts, type Account, type Shortcut } from './shortcuts';
 
 export type KeyboardLanguage = 'vi' | 'en' | 'zh';
 export type InputType = 'ascii+' | 'qwerty' | 'Pinyin' | 'Microsoft Shuangpin';
@@ -46,6 +47,10 @@ export interface KeyboardState {
   /** How the iOS and Android keyboards and the Mac guide panel look (keyboard-style.ts). Its picture is
    *  kept apart (`KeyboardStore.styleImage`) and sent to the host only when it changes, as `keyboardStyleImage`. */
   keyboardStyle: KeyboardStyle;
+  /** The signed-in account (account.svelte.ts), or null. Native hosts keep it out of the keyboard's storage. */
+  account: Account | null;
+  /** The account's shortcut words (shortcuts.ts); always empty while signed out. */
+  shortcuts: Shortcut[];
 }
 /** Hosts whose keyboards draw the keyboard style; the web demo previews it. */
 export const stylePlatforms = ['web', 'ios', 'android', 'macos'];
@@ -128,7 +133,7 @@ function defaults(): KeyboardState {
   const vietnamese = makeProfile('vi', 'Default keyboard');
   return { profiles: [vietnamese, makeProfile('en', 'English')], activeID: vietnamese.id,
     interfaceLanguage: 'vi', switchKey: defaultSwitchKey, shiftTapSeconds: defaultShiftTapSeconds, shiftShuffleRange: defaultShiftShuffleRange,
-    keyboardDragSelection: true, shiftPicker: true, keyboardStyle: normalizeStyle(null, stylePlatform) };
+    keyboardDragSelection: true, shiftPicker: true, keyboardStyle: normalizeStyle(null, stylePlatform), account: null, shortcuts: [] };
 }
 /** Repair any saved or native state into an allowed combination. */
 function normalize(value: Partial<KeyboardState> | null | undefined, base = defaults()): KeyboardState {
@@ -163,7 +168,11 @@ function normalize(value: Partial<KeyboardState> | null | undefined, base = defa
     shiftShuffleRange: validShuffleRange(range) ? range : defaultShiftShuffleRange,
     keyboardDragSelection: value?.keyboardDragSelection !== false,
     shiftPicker: value?.shiftPicker !== false,
-    keyboardStyle: normalizeStyle(value?.keyboardStyle, stylePlatform)
+    keyboardStyle: normalizeStyle(value?.keyboardStyle, stylePlatform),
+    ...(() => {
+      const account = normalizeAccount(value?.account);
+      return { account, shortcuts: account ? normalizeShortcuts(value?.shortcuts) : [] };
+    })()
   };
 }
 
@@ -252,9 +261,23 @@ class KeyboardStore {
     this.state.keyboardStyle.preset = 'custom';
     this.save();
   }
-  /** Ask the native host to do something only it can (open System Settings, select the input source). */
-  action(name: 'openKeyboardSettings' | 'selectInputSource') {
-    window.webkit?.messageHandlers?.sieuviet?.postMessage({ type: 'action', action: name });
+  /** Ask the native host to do something only it can (open System Settings, select the input source,
+   *  open Google's sign-in page in the system's sign-in sheet and hand back the callback URL). */
+  action(name: 'openKeyboardSettings' | 'selectInputSource' | 'signInWithGoogle', detail: Record<string, string> = {}) {
+    const message = { ...detail, type: 'action', action: name };
+    if (window.webkit?.messageHandlers?.sieuviet) window.webkit.messageHandlers.sieuviet.postMessage(message);
+    else if (window.sieuvietAndroid) window.sieuvietAndroid.postMessage(JSON.stringify(message));
+  }
+  /** Sign in (an account) or out (null). Signing out empties the shortcut list. */
+  setAccount(account: Account | null) {
+    this.state.account = account;
+    if (!account) this.state.shortcuts = [];
+    this.save();
+  }
+  setShortcuts(shortcuts: Shortcut[]) {
+    if (!this.state.account) return;
+    this.state.shortcuts = shortcuts;
+    this.save();
   }
   displayName(profile: KeyboardProfile) {
     if (profile.name === 'Default keyboard') return t('defaultKeyboard');

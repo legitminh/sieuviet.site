@@ -9,6 +9,7 @@
   import SetupPage from '$lib/sv/SetupPage.svelte';
   import StylePage from '$lib/sv/style/StylePage.svelte';
   import { keyboards } from '$lib/sv/keyboards.svelte';
+  import { account } from '$lib/sv/account.svelte';
   import { ui } from '$lib/sv/copy.svelte';
 
   // One app, three pages plus settings (and the keyboard style editor, opened from the keyboards and settings pages): the website opens on the intro, the native apps on the keyboards.
@@ -21,6 +22,7 @@
 
   onMount(() => {
     keyboards.load();
+    void account.start();
     page = fromHash() ?? (keyboards.platform === 'web' ? 'intro' : 'keyboards');
     ready = true;
     const sync = () => { const next = fromHash(); if (next) page = next; };

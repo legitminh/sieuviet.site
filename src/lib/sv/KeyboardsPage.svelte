@@ -16,6 +16,7 @@
   import SpaceCursorDemo from './tutorials/SpaceCursorDemo.svelte';
   import PinyinDemo from './tutorials/PinyinDemo.svelte';
   import SwitchKeyField from './SwitchKeyField.svelte';
+  import ShortcutsField from './ShortcutsField.svelte';
   import { isMacLike, modifierOnly, switchKeyShort } from './switch-key';
   import { greeting, quoc, tired } from './tutorials/scripts';
   import { tt } from './tutorials/copy';
@@ -214,6 +215,7 @@
             </SubKeyframe>
           {/if}
         </div>
+        <ShortcutsField {profile} {name} />
       </li>
     {/each}
   </ol>

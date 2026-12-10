@@ -12,6 +12,7 @@
   import TouchKeyboard from './TouchKeyboard.svelte';
   import { KeyboardPicker, pickerKeys } from './keyboard-picker';
   import { switchKeyCodes } from './switch-key';
+  import { applicable, match as matchShortcut } from './shortcuts';
 
   let { nav }: { nav: import('svelte').Snippet<[(() => void)?]> } = $props();
   let editing = $state(false);
@@ -76,6 +77,17 @@
   let view = $derived(core.state);
   let suggestions = $derived(view?.suggestionsEnabled ? view.suggestions : []);
   let loadingDictionary = $derived(view?.language === 'zh' && !view.chineseDictionary);
+  // Signed in, a shortcut word typed on this keyboard offers its replacement ahead of every suggestion.
+  let shortcutList = $derived(keyboards.state.account ? applicable(keyboards.state.shortcuts, keyboards.active, keyboards.state.profiles) : []);
+  let shortcut = $derived(shortcutList.length ? matchShortcut(text.slice(0, text.length - (view?.preview.length ?? 0)), view?.preview ?? '', shortcutList) : null);
+  function chooseShortcut() {
+    editor?.edit((composition) => {
+      const start = composition.marked?.start ?? composition.selectionStart;
+      const preview = composition.marked ? composition.value.slice(composition.marked.start, composition.marked.end) : '';
+      const found = matchShortcut(composition.value.slice(0, start), preview, shortcutList);
+      if (found) method.replace(composition, found.deleteBefore, found.insert);
+    });
+  }
   const wordAtEnd = (value: string) => value.match(/\p{L}+$/u)?.[0] ?? '';
   function toggleSuggestions() {
     keyboards.update(keyboards.active.id, { suggestionsEnabled: !keyboards.active.suggestionsEnabled });
@@ -126,6 +138,10 @@
       <button type="button" class="space-choice" onpointerdown={(event) => event.preventDefault()}
         onclick={() => send(TouchAction.space)}>{t('spaceChoice', { word: view.spaceChoice })}</button>
     {/if}
+    {#if shortcut}
+      <button type="button" class="shortcut" title={t('shortcuts')} onpointerdown={(event) => event.preventDefault()}
+        onclick={chooseShortcut}>↪ {shortcut.shortcut.replacement}</button>
+    {/if}
     {#each suggestions as suggestion, index (index + suggestion)}
       <button type="button" class:first={index === 0} title={index === 0 && view?.language !== 'zh' ? t('acceptSuggestionHelp') : undefined}
         onpointerdown={(event) => event.preventDefault()} onclick={() => send(TouchAction.suggestion, index)}>
@@ -175,6 +191,7 @@
   .suggestions button { flex: 0 0 auto; font: inherit; color: inherit; background: transparent; cursor: pointer; white-space: nowrap;
     border: 1px solid color-mix(in srgb, var(--primary) 25%, transparent); border-radius: 999px; padding: .2rem .65rem; }
   .suggestions button.first { border-color: var(--primary); }
+  .suggestions button.shortcut { border-color: var(--primary); border-style: dashed; font-weight: 700; }
   .suggestions button.space-choice { border-color: var(--primary); font-weight: 700; }
   .suggestions button.toggle { opacity: .7; }
   .suggestions .escaping { flex: 0 0 auto; font-weight: 700; padding: 0 .35rem; }

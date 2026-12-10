@@ -1330,5 +1330,143 @@
     "en": "increase",
     "zh": "增加",
     "zh-Hant": "增加"
+  },
+  "account": {
+    "vi": "tài khoản",
+    "en": "account",
+    "zh": "账户",
+    "zh-Hant": "帳戶"
+  },
+  "accountHelp": {
+    "vi": "không bắt buộc. đăng nhập để lưu từ tắt vào tài khoản và dùng chúng trên mọi thiết bị.",
+    "en": "optional. sign in to keep shortcut words in your account and use them on every device.",
+    "zh": "可选。登录后，快捷词保存在你的账户中，可在每台设备上使用。",
+    "zh-Hant": "可選。登入後，快捷詞保存在你的帳戶中，可在每台裝置上使用。"
+  },
+  "accountsUnavailable": {
+    "vi": "bản này chưa bật đăng nhập.",
+    "en": "sign-in is not set up in this build.",
+    "zh": "此版本尚未启用登录。",
+    "zh-Hant": "此版本尚未啟用登入。"
+  },
+  "email": {
+    "vi": "email",
+    "en": "email",
+    "zh": "电子邮件",
+    "zh-Hant": "電子郵件"
+  },
+  "sendCode": {
+    "vi": "gửi mã đăng nhập",
+    "en": "email me a code",
+    "zh": "发送登录码",
+    "zh-Hant": "傳送登入碼"
+  },
+  "codeSentTo": {
+    "vi": "đã gửi mã tới {email}.",
+    "en": "a code was sent to {email}.",
+    "zh": "登录码已发送至 {email}。",
+    "zh-Hant": "登入碼已傳送至 {email}。"
+  },
+  "signInCode": {
+    "vi": "mã",
+    "en": "code",
+    "zh": "登录码",
+    "zh-Hant": "登入碼"
+  },
+  "signIn": {
+    "vi": "đăng nhập",
+    "en": "sign in",
+    "zh": "登录",
+    "zh-Hant": "登入"
+  },
+  "useAnotherEmail": {
+    "vi": "dùng email khác",
+    "en": "use another email",
+    "zh": "使用其他邮箱",
+    "zh-Hant": "使用其他信箱"
+  },
+  "continueWithGoogle": {
+    "vi": "tiếp tục với Google",
+    "en": "continue with Google",
+    "zh": "使用 Google 继续",
+    "zh-Hant": "使用 Google 繼續"
+  },
+  "signedInAs": {
+    "vi": "đã đăng nhập: {email}",
+    "en": "signed in as {email}",
+    "zh": "已登录：{email}",
+    "zh-Hant": "已登入：{email}"
+  },
+  "signOut": {
+    "vi": "đăng xuất",
+    "en": "sign out",
+    "zh": "退出登录",
+    "zh-Hant": "登出"
+  },
+  "accountFailed": {
+    "vi": "không đăng nhập được",
+    "en": "could not sign in",
+    "zh": "无法登录",
+    "zh-Hant": "無法登入"
+  },
+  "codeFailed": {
+    "vi": "mã không đúng hoặc đã hết hạn",
+    "en": "the code is wrong or expired",
+    "zh": "登录码错误或已过期",
+    "zh-Hant": "登入碼錯誤或已過期"
+  },
+  "syncFailed": {
+    "vi": "không đồng bộ được từ tắt",
+    "en": "could not sync shortcut words",
+    "zh": "无法同步快捷词",
+    "zh-Hant": "無法同步快捷詞"
+  },
+  "duplicateTrigger": {
+    "vi": "bàn phím này đã có từ tắt đó",
+    "en": "this keyboard already has that shortcut",
+    "zh": "此键盘已有该快捷词",
+    "zh-Hant": "此鍵盤已有該快捷詞"
+  },
+  "shortcuts": {
+    "vi": "từ tắt",
+    "en": "shortcut words",
+    "zh": "快捷词",
+    "zh-Hant": "快捷詞"
+  },
+  "shortcutsHelp": {
+    "vi": "gõ từ tắt trên bàn phím này để thấy nội dung thay thế đầu tiên trong gợi ý; chọn nó để thay. nội dung có thể gõ bằng bàn phím bất kỳ.",
+    "en": "type a shortcut on this keyboard and its replacement is the first suggestion; choose it to replace the shortcut. write the replacement with any keyboard.",
+    "zh": "在此键盘上输入快捷词，替换内容会成为第一个建议；选择它即可替换。替换内容可用任何键盘输入。",
+    "zh-Hant": "在此鍵盤上輸入快捷詞，替換內容會成為第一個建議；選擇它即可替換。替換內容可用任何鍵盤輸入。"
+  },
+  "shortcutsSignIn": {
+    "vi": "đăng nhập trong cài đặt để dùng từ tắt.",
+    "en": "sign in under settings to use shortcut words.",
+    "zh": "在设置中登录以使用快捷词。",
+    "zh-Hant": "在設定中登入以使用快捷詞。"
+  },
+  "shortcutTrigger": {
+    "vi": "từ tắt",
+    "en": "shortcut",
+    "zh": "快捷词",
+    "zh-Hant": "快捷詞"
+  },
+  "shortcutReplacement": {
+    "vi": "thay bằng",
+    "en": "replace with",
+    "zh": "替换为",
+    "zh-Hant": "替換為"
+  },
+  "addShortcut": {
+    "vi": "thêm từ tắt",
+    "en": "add shortcut",
+    "zh": "添加快捷词",
+    "zh-Hant": "新增快捷詞"
+  },
+  "removeShortcut": {
+    "vi": "xoá",
+    "en": "remove",
+    "zh": "删除",
+    "zh-Hant": "刪除"
   }
 }
