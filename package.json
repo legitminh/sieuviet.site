@@ -24,7 +24,7 @@
     "wordlist-english": "1.2.1"
   },
   "dependencies": {
-    "@legitminh/keyflow": "file:vendor/legitminh-keyflow-0.26.3.tgz"
+    "@legitminh/keyflow": "file:vendor/legitminh-keyflow-0.27.0.tgz"
   },
   "packageManager": "pnpm@11.0.0"
 }
