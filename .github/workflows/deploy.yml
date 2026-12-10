@@ -51,6 +51,9 @@ jobs:
           BASE_PATH: /sieuviet.site
           SIEUVIET_CORE: vietmoi
           CI: true
+          # Optional sign-in and shortcut words (supabase/README.md); unset, the site builds without accounts.
+          VITE_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
       - uses: actions/configure-pages@v5
         with:
           enablement: true

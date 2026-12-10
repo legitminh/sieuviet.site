@@ -858,5 +858,120 @@
     "vi": "macos chưa lưu siêw việt trong danh sách bộ gõ đã bật, nên nó cứ tự chuyển về bàn phím khác. hãy thêm lại siêw việt:",
     "en": "macos has not saved siêw việt among its enabled input sources, so it keeps switching back to another keyboard. add siêw việt again:",
     "zh": "macos 没有把 siêw việt 保存到已启用的输入法中，所以会不断切换回其他键盘。请重新添加 siêw việt："
+  },
+  "account": {
+    "vi": "tài khoản",
+    "en": "account",
+    "zh": "账户"
+  },
+  "accountHelp": {
+    "vi": "không bắt buộc. đăng nhập để lưu từ tắt vào tài khoản và dùng chúng trên mọi thiết bị.",
+    "en": "optional. sign in to keep shortcut words in your account and use them on every device.",
+    "zh": "可选。登录后，快捷词保存在你的账户中，可在每台设备上使用。"
+  },
+  "accountsUnavailable": {
+    "vi": "bản này chưa bật đăng nhập.",
+    "en": "sign-in is not set up in this build.",
+    "zh": "此版本尚未启用登录。"
+  },
+  "email": {
+    "vi": "email",
+    "en": "email",
+    "zh": "电子邮件"
+  },
+  "sendCode": {
+    "vi": "gửi mã đăng nhập",
+    "en": "email me a code",
+    "zh": "发送登录码"
+  },
+  "codeSentTo": {
+    "vi": "đã gửi mã tới {email}.",
+    "en": "a code was sent to {email}.",
+    "zh": "登录码已发送至 {email}。"
+  },
+  "signInCode": {
+    "vi": "mã",
+    "en": "code",
+    "zh": "登录码"
+  },
+  "signIn": {
+    "vi": "đăng nhập",
+    "en": "sign in",
+    "zh": "登录"
+  },
+  "useAnotherEmail": {
+    "vi": "dùng email khác",
+    "en": "use another email",
+    "zh": "使用其他邮箱"
+  },
+  "continueWithGoogle": {
+    "vi": "tiếp tục với Google",
+    "en": "continue with Google",
+    "zh": "使用 Google 继续"
+  },
+  "signedInAs": {
+    "vi": "đã đăng nhập: {email}",
+    "en": "signed in as {email}",
+    "zh": "已登录：{email}"
+  },
+  "signOut": {
+    "vi": "đăng xuất",
+    "en": "sign out",
+    "zh": "退出登录"
+  },
+  "accountFailed": {
+    "vi": "không đăng nhập được",
+    "en": "could not sign in",
+    "zh": "无法登录"
+  },
+  "codeFailed": {
+    "vi": "mã không đúng hoặc đã hết hạn",
+    "en": "the code is wrong or expired",
+    "zh": "登录码错误或已过期"
+  },
+  "syncFailed": {
+    "vi": "không đồng bộ được từ tắt",
+    "en": "could not sync shortcut words",
+    "zh": "无法同步快捷词"
+  },
+  "duplicateTrigger": {
+    "vi": "bàn phím này đã có từ tắt đó",
+    "en": "this keyboard already has that shortcut",
+    "zh": "此键盘已有该快捷词"
+  },
+  "shortcuts": {
+    "vi": "từ tắt",
+    "en": "shortcut words",
+    "zh": "快捷词"
+  },
+  "shortcutsHelp": {
+    "vi": "gõ từ tắt trên bàn phím này để thấy nội dung thay thế đầu tiên trong gợi ý; chọn nó để thay. nội dung có thể gõ bằng bàn phím bất kỳ.",
+    "en": "type a shortcut on this keyboard and its replacement is the first suggestion; choose it to replace the shortcut. write the replacement with any keyboard.",
+    "zh": "在此键盘上输入快捷词，替换内容会成为第一个建议；选择它即可替换。替换内容可用任何键盘输入。"
+  },
+  "shortcutsSignIn": {
+    "vi": "đăng nhập trong cài đặt để dùng từ tắt.",
+    "en": "sign in under settings to use shortcut words.",
+    "zh": "在设置中登录以使用快捷词。"
+  },
+  "shortcutTrigger": {
+    "vi": "từ tắt",
+    "en": "shortcut",
+    "zh": "快捷词"
+  },
+  "shortcutReplacement": {
+    "vi": "thay bằng",
+    "en": "replace with",
+    "zh": "替换为"
+  },
+  "addShortcut": {
+    "vi": "thêm từ tắt",
+    "en": "add shortcut",
+    "zh": "添加快捷词"
+  },
+  "removeShortcut": {
+    "vi": "xoá",
+    "en": "remove",
+    "zh": "删除"
   }
 }
