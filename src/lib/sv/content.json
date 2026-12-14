@@ -276,10 +276,10 @@
     "zh-Hant": "在其他應用中使用 siêw việt"
   },
   "iosEnableHelp": {
-    "vi": "1. mở cài đặt → cài đặt chung → bàn phím → bàn phím.\n2. chọn thêm bàn phím mới và chọn siêw việt.\n3. trong ô nhập, giữ phím địa cầu và chọn siêw việt.\n\nchọn bố cục và cách viết trong cài đặt của ứng dụng. không cần quyền truy cập đầy đủ.",
-    "en": "1. open settings → general → keyboard → keyboards.\n2. tap add new keyboard and choose siêw việt.\n3. in a text field, hold the globe key and choose siêw việt.\n\nchoose input and output in the app’s settings. full access is not required.",
-    "zh": "1. 打开“设置”→“通用”→“键盘”→“键盘”。\n2. 轻点“添加新键盘”，选择 siêw việt。\n3. 在文本框中按住地球键，选择 siêw việt。\n\n在应用的设置中选择输入和输出。无需“完全访问”。",
-    "zh-Hant": "1. 開啟「設定」→「一般」→「鍵盤」→「鍵盤」。\n2. 點一下「新增鍵盤」，選擇 siêw việt。\n3. 在文字欄位中按住地球鍵，選擇 siêw việt。\n\n在 App 的設定中選擇輸入和輸出。無需「完整取用」。"
+    "vi": "1. mở cài đặt → cài đặt chung → bàn phím → bàn phím.\n2. chọn thêm bàn phím mới và chọn siêw việt.\n3. trong ô nhập, giữ phím địa cầu và chọn siêw việt.\n\nchọn bố cục và cách viết trong cài đặt của ứng dụng. bật quyền truy cập đầy đủ nếu muốn có rung phản hồi; bàn phím vẫn không dùng mạng.",
+    "en": "1. open settings → general → keyboard → keyboards.\n2. tap add new keyboard and choose siêw việt.\n3. in a text field, hold the globe key and choose siêw việt.\n\nchoose input and output in the app’s settings. turn on full access for haptic feedback; the keyboard still never uses the network.",
+    "zh": "1. 打开“设置”→“通用”→“键盘”→“键盘”。\n2. 轻点“添加新键盘”，选择 siêw việt。\n3. 在文本框中按住地球键，选择 siêw việt。\n\n在应用的设置中选择输入和输出。开启“完全访问”可获得触感反馈；键盘仍不会联网。",
+    "zh-Hant": "1. 開啟「設定」→「一般」→「鍵盤」→「鍵盤」。\n2. 點一下「新增鍵盤」，選擇 siêw việt。\n3. 在文字欄位中按住地球鍵，選擇 siêw việt。\n\n在 App 的設定中選擇輸入和輸出。開啟「完整取用」可獲得觸覺回饋；鍵盤仍不會連網。"
   },
   "openSettings": {
     "vi": "mở cài đặt",
@@ -312,7 +312,7 @@
     "zh-Hant": "用於切換的第二個輸入框"
   },
   "practiceHelp": {
-    "vi": "âm đầu → âm chính → âm cuối → thanh\nđể gõ má, chọn m → a → ∅ → sắc. để gõ phở, chọn f → ơ → ∅ → hỏi với cách viết quốc ngữ.",
+    "vi": "âm đầu → âm chính → âm cuối → thanh\nđể gõ má, chọn m → a → ∅ → sắc. để gõ ⟦phở⟧, chọn f → ơ → ∅ → hỏi với cách viết quốc ngữ.",
     "en": "initial → vowel → final → tone\nfor má, choose m → a → ∅ → sắc. for phở, choose f → ơ → ∅ → hỏi with quốc ngữ output.",
     "zh": "声母 → 元音 → 韵尾 → 声调\n输入 má：选择 m → a → ∅ → sắc。输入 phở（quốc ngữ 输出）：选择 f → ơ → ∅ → hỏi。",
     "zh-Hant": "聲母 → 母音 → 韻尾 → 聲調\n輸入 má：選擇 m → a → ∅ → sắc。輸入 phở（quốc ngữ 輸出）：選擇 f → ơ → ∅ → hỏi。"
@@ -324,10 +324,10 @@
     "zh-Hant": "在 android 設定中啟用 siêw việt，然後將其選為鍵盤。可離線使用。"
   },
   "iosSettingsHelp": {
-    "vi": "bàn phím đọc lựa chọn đã lưu khi mở. không cần quyền truy cập đầy đủ.",
-    "en": "the keyboard loads your saved choices when it opens. full access is not required.",
-    "zh": "键盘打开时会读取你保存的选择。无需“完全访问”。",
-    "zh-Hant": "鍵盤開啟時會讀取你儲存的選擇。無需「完整取用」。"
+    "vi": "bàn phím đọc lựa chọn đã lưu khi mở. quyền truy cập đầy đủ chỉ để bật rung phản hồi.",
+    "en": "the keyboard loads your saved choices when it opens. full access only turns on haptic feedback.",
+    "zh": "键盘打开时会读取你保存的选择。“完全访问”仅用于开启触感反馈。",
+    "zh-Hant": "鍵盤開啟時會讀取你儲存的選擇。「完整取用」僅用於開啟觸覺回饋。"
   },
   "settingsHelp": {
     "vi": "thay đổi có hiệu lực khi bạn quay lại ô nhập.\n\nbàn phím không lưu nội dung bạn gõ và không kết nối máy chủ.",
@@ -1330,5 +1330,143 @@
     "en": "increase",
     "zh": "增加",
     "zh-Hant": "增加"
+  },
+  "account": {
+    "vi": "tài khoản",
+    "en": "account",
+    "zh": "账户",
+    "zh-Hant": "帳戶"
+  },
+  "accountHelp": {
+    "vi": "không bắt buộc. đăng nhập để lưu từ tắt vào tài khoản và dùng chúng trên mọi thiết bị.",
+    "en": "optional. sign in to keep shortcut words in your account and use them on every device.",
+    "zh": "可选。登录后，快捷词保存在你的账户中，可在每台设备上使用。",
+    "zh-Hant": "可選。登入後，快捷詞保存在你的帳戶中，可在每台裝置上使用。"
+  },
+  "accountsUnavailable": {
+    "vi": "bản này chưa bật đăng nhập.",
+    "en": "sign-in is not set up in this build.",
+    "zh": "此版本尚未启用登录。",
+    "zh-Hant": "此版本尚未啟用登入。"
+  },
+  "email": {
+    "vi": "email",
+    "en": "email",
+    "zh": "电子邮件",
+    "zh-Hant": "電子郵件"
+  },
+  "sendCode": {
+    "vi": "gửi mã đăng nhập",
+    "en": "email me a code",
+    "zh": "发送登录码",
+    "zh-Hant": "傳送登入碼"
+  },
+  "codeSentTo": {
+    "vi": "đã gửi mã tới {email}.",
+    "en": "a code was sent to {email}.",
+    "zh": "登录码已发送至 {email}。",
+    "zh-Hant": "登入碼已傳送至 {email}。"
+  },
+  "signInCode": {
+    "vi": "mã",
+    "en": "code",
+    "zh": "登录码",
+    "zh-Hant": "登入碼"
+  },
+  "signIn": {
+    "vi": "đăng nhập",
+    "en": "sign in",
+    "zh": "登录",
+    "zh-Hant": "登入"
+  },
+  "useAnotherEmail": {
+    "vi": "dùng email khác",
+    "en": "use another email",
+    "zh": "使用其他邮箱",
+    "zh-Hant": "使用其他信箱"
+  },
+  "continueWithGoogle": {
+    "vi": "tiếp tục với Google",
+    "en": "continue with Google",
+    "zh": "使用 Google 继续",
+    "zh-Hant": "使用 Google 繼續"
+  },
+  "signedInAs": {
+    "vi": "đã đăng nhập: {email}",
+    "en": "signed in as {email}",
+    "zh": "已登录：{email}",
+    "zh-Hant": "已登入：{email}"
+  },
+  "signOut": {
+    "vi": "đăng xuất",
+    "en": "sign out",
+    "zh": "退出登录",
+    "zh-Hant": "登出"
+  },
+  "accountFailed": {
+    "vi": "không đăng nhập được",
+    "en": "could not sign in",
+    "zh": "无法登录",
+    "zh-Hant": "無法登入"
+  },
+  "codeFailed": {
+    "vi": "mã không đúng hoặc đã hết hạn",
+    "en": "the code is wrong or expired",
+    "zh": "登录码错误或已过期",
+    "zh-Hant": "登入碼錯誤或已過期"
+  },
+  "syncFailed": {
+    "vi": "không đồng bộ được từ tắt",
+    "en": "could not sync shortcut words",
+    "zh": "无法同步快捷词",
+    "zh-Hant": "無法同步快捷詞"
+  },
+  "duplicateTrigger": {
+    "vi": "bàn phím này đã có từ tắt đó",
+    "en": "this keyboard already has that shortcut",
+    "zh": "此键盘已有该快捷词",
+    "zh-Hant": "此鍵盤已有該快捷詞"
+  },
+  "shortcuts": {
+    "vi": "từ tắt",
+    "en": "shortcut words",
+    "zh": "快捷词",
+    "zh-Hant": "快捷詞"
+  },
+  "shortcutsHelp": {
+    "vi": "gõ từ tắt trên bàn phím này để thấy nội dung thay thế đầu tiên trong gợi ý; chọn nó để thay. nội dung có thể gõ bằng bàn phím bất kỳ.",
+    "en": "type a shortcut on this keyboard and its replacement is the first suggestion; choose it to replace the shortcut. write the replacement with any keyboard.",
+    "zh": "在此键盘上输入快捷词，替换内容会成为第一个建议；选择它即可替换。替换内容可用任何键盘输入。",
+    "zh-Hant": "在此鍵盤上輸入快捷詞，替換內容會成為第一個建議；選擇它即可替換。替換內容可用任何鍵盤輸入。"
+  },
+  "shortcutsSignIn": {
+    "vi": "đăng nhập trong cài đặt để dùng từ tắt.",
+    "en": "sign in under settings to use shortcut words.",
+    "zh": "在设置中登录以使用快捷词。",
+    "zh-Hant": "在設定中登入以使用快捷詞。"
+  },
+  "shortcutTrigger": {
+    "vi": "từ tắt",
+    "en": "shortcut",
+    "zh": "快捷词",
+    "zh-Hant": "快捷詞"
+  },
+  "shortcutReplacement": {
+    "vi": "thay bằng",
+    "en": "replace with",
+    "zh": "替换为",
+    "zh-Hant": "替換為"
+  },
+  "addShortcut": {
+    "vi": "thêm từ tắt",
+    "en": "add shortcut",
+    "zh": "添加快捷词",
+    "zh-Hant": "新增快捷詞"
+  },
+  "removeShortcut": {
+    "vi": "xoá",
+    "en": "remove",
+    "zh": "删除",
+    "zh-Hant": "刪除"
   }
 }

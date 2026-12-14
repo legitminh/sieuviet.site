@@ -12,7 +12,7 @@ const idle = (run: (deadline: { timeRemaining(): number }) => void) =>
   typeof requestIdleCallback === 'function' ? requestIdleCallback(run, { timeout: 500 })
     : setTimeout(() => { const end = performance.now() + 8; run({ timeRemaining: () => end - performance.now() }); }, 16);
 
-class CoreStore {
+export class CoreStore {
   /** The rendered keyboard: labels, suggestions, composition. Null until the core has loaded. */
   state = $state.raw<CoreState | null>(null);
   failed = $state(false);
@@ -39,7 +39,7 @@ class CoreStore {
   refresh() { if (this.instance) this.state = this.instance.state(); }
 
   /** Hand the keyboard list to the core, and fetch only the dictionaries it needs. */
-  configure(keyboards: KeyboardState) {
+  configure(keyboards: Pick<KeyboardState, 'profiles' | 'activeID' | 'interfaceLanguage' | 'shiftTapSeconds' | 'shiftShuffleRange' | 'switchKey'>) {
     const core = this.instance;
     if (!core) return;
     core.configure(keyboards.profiles, keyboards.activeID, keyboards.interfaceLanguage, keyboards.shiftTapSeconds,

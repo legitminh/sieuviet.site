@@ -10,12 +10,14 @@
   import { tt, type TutorialKey } from './copy';
   import Controls from './Controls.svelte';
 
-  let { keyboard, script, title = '', controls = true }: {
+  let { keyboard, script, title = '', controls = true, glide = false }: {
     keyboard: DemoKeyboard;
     script: DemoStep[];
     /** A short heading over this keyboard, when several are compared. */
     title?: string;
     controls?: boolean;
+    /** One finger slides through the keys without lifting, leaving its trail. */
+    glide?: boolean;
   } = $props();
 
   let session: DemoSession | null = null;
@@ -30,6 +32,7 @@
   let timer: ReturnType<typeof setTimeout> | undefined;
   let board = $state<HTMLElement>();
   let dot = $state<{ x: number; y: number } | null>(null);
+  let trail = $state<{ x: number; y: number }[]>([]);
   const keys = new Map<string, HTMLElement>();
 
   const mark = $derived(script.find((step): step is { literal: string } => 'literal' in step)?.literal);
@@ -72,6 +75,7 @@
     const box = board.getBoundingClientRect(), rect = node.getBoundingClientRect();
     // Just below the key's centre, so the label it is about to press stays readable.
     dot = { x: rect.left - box.left + rect.width * .62, y: rect.top - box.top + rect.height * .95 };
+    if (glide) trail = [...trail, dot];
   }
   function press() {
     const step = script[index];
@@ -87,6 +91,7 @@
     session?.reset();
     index = 0;
     aim = null;
+    trail = [];
     sync();
   }
   /** One step: aim, press, then the next; after the last, a pause and the next pass. */
@@ -124,7 +129,7 @@
       if (!prefersReducedMotion()) play();
       else { aim = plan(script[0]); void place(); }
     }, (error) => { console.error('tutorial demo failed', error); failed = true; });
-    const resize = () => void place();
+    const resize = () => { trail = []; void place(); };
     addEventListener('resize', resize);
     return () => { alive = false; pause(); removeEventListener('resize', resize); };
   });
@@ -143,7 +148,7 @@
 <div class="typing-demo" aria-hidden={!controls ? 'true' : undefined}>
   {#if title}<p class="title">{title}</p>{/if}
   {#if failed}<p class="note">{tt('failed')}</p>
-  {:else if !view}<p class="note">{tt('loading')}</p>
+  {:else if !view}<p class="note loading" class:controls>{tt('loading')}</p>
   {:else}
     <p class="text" aria-label={tt('typed')}>{text}<u>{marked}</u><span class="caret"></span></p>
     <p class="caption" aria-live="off">{aim?.caption ?? ' '}</p>
@@ -165,6 +170,9 @@
         <span class="key space" class:aim={aim?.position === 'space'} class:down={pressed === 'space'} use:register={'space'}>{tt('spaceLabel')}</span>
         {#if mark}<span class="key" class:aim={aim?.position === 'mark'} class:down={pressed === 'mark'} use:register={'mark'}>{mark}</span>{/if}
       </div>
+      {#if glide && trail.length > 1}
+        <svg class="trail" aria-hidden="true"><polyline points={trail.map(({ x, y }) => `${x},${y}`).join(' ')} /></svg>
+      {/if}
       {#if dot}<span class="finger" style:left="{dot.x}px" style:top="{dot.y}px"></span>{/if}
     </div>
     {#if controls}<Controls {playing} toggle={() => playing ? pause() : play()} restart={() => { pause(); restartText(); play(); }} {step} />{/if}
@@ -175,6 +183,9 @@
   .typing-demo { display: flex; flex-direction: column; gap: .35rem; min-width: 0; }
   .title { margin: 0; font-weight: 700; font-size: .9em; }
   .note { margin: 0; opacity: .7; }
+  /* Room for the keyboard to come, so a page that opens further down does not move when it arrives. */
+  .loading { min-height: 234px; }
+  .loading.controls { min-height: calc(240px + var(--min-box)); }
   .text { margin: 0; min-height: 1.5em; padding: .3rem .5rem; border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
     border-radius: 4px; font: 400 18px/1.4 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
   .text u { text-underline-offset: .2em; }
@@ -198,6 +209,8 @@
   .finger { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; pointer-events: none;
     background: color-mix(in srgb, var(--primary) 30%, transparent); border: 2px solid var(--primary);
     transition: left .4s cubic-bezier(.3,.7,.2,1), top .4s cubic-bezier(.3,.7,.2,1); }
+  .trail { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+  .trail polyline { fill: none; stroke: var(--primary); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; opacity: .35; }
   @keyframes blink { 50% { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .finger { transition: none; } .caret { animation: none; } }
   @media (max-width: 430px) { .key { height: 30px; font-size: 12px; } .row, .board { gap: 3px; --gap: 3px; } }

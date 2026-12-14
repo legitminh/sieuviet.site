@@ -19,6 +19,11 @@ const typed: Record<string, { greeting: string; quoc: string; tired: string }> =
 
 /** "xin chào việt nam": four syllables through every phase (chào is ch · a · w, its /w/ offglide). */
 export const greeting = (inputMode: string): DemoStep[] => typed[inputMode] ? keys(typed[inputMode].greeting) : roundGreeting;
+/** "của" is c · uô · ∅ · hỏi, "xin chào" two syllables in one glide. */
+export const cua: DemoStep[] = syllable(['c'], ['uô'], none, 'hỏi');
+export const hello: DemoStep[] = [...syllable(['x'], ['i'], ['n'], 'ngang'), ...syllable(['ch'], ['a'], ['w'], 'huyền')];
+/** Shuangpin zhong: zh is on v, then ong (with iong) on s. */
+export const zhong: DemoStep[] = [{ pick: ['zh'] }, { pick: ['ong', 'ong iong', 'iong ong'] }];
 const roundGreeting: DemoStep[] = [
   ...syllable(['x'], ['i'], ['n'], 'ngang'),
   ...syllable(['ch'], ['a'], ['w'], 'huyền'),

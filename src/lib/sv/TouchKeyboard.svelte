@@ -17,19 +17,21 @@
   // offset row by row like a physical keyboard when staggered (no Shift).
   import { onDestroy } from 'svelte';
   import { TouchAction, type CoreKey, type ShiftedKey } from './core/bridge';
-  import { core } from './core/core.svelte';
+  import { core as pageCore, type CoreStore } from './core/core.svelte';
   import { keyboards } from './keyboards.svelte';
   import { t } from './copy.svelte';
   import MobileSpaceKey from './MobileSpaceKey.svelte';
   import MobileDeleteKey from './MobileDeleteKey.svelte';
 
-  let { send, pressed = new Set<string>(), computer = false }: {
+  let { send, pressed = new Set<string>(), computer = false, core = pageCore }: {
     /** Sends a touch to the core through the textbox. */
     send: (action: TouchAction, argument?: number, text?: string) => void;
     /** Physical keys held down, by position, to light their on-screen keys. */
     pressed?: Set<string>;
     /** A computer: draw the guide (character keys only) instead of the touch keyboard. */
     computer?: boolean;
+    /** The core this keyboard shows and types with; the page's own by default. A guide's core has one keyboard and no list. */
+    core?: CoreStore;
   } = $props();
 
   let view = $derived(core.state);
@@ -191,7 +193,7 @@
   let frame = 0;
   let list = $state<HTMLElement>();
   let pickerRows: HTMLElement[] = $state([]);
-  let dragAvailable = $derived(keyboards.state.keyboardDragSelection && keyboards.state.profiles.length > 1);
+  let dragAvailable = $derived(core === pageCore && keyboards.state.keyboardDragSelection && keyboards.state.profiles.length > 1);
 
   function globeDown(event: PointerEvent) {
     event.preventDefault();

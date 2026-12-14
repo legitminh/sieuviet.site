@@ -3,7 +3,7 @@
 // returns the edits to make. Nothing here decides how anything is typed.
 import type { KeyInput, TextComposition, TextInputMethod } from '@legitminh/keyflow';
 import { TouchAction, KeyFlags, SwitchResult, type DocumentOperation, type DocumentSnapshot } from './core/bridge';
-import { core } from './core/core.svelte';
+import { core as pageCore, type CoreStore } from './core/core.svelte';
 import { doubleShiftSeconds } from './keyboard-picker';
 import { defaultSwitchKey, isModifierCode, otherModifiersHeld, switchKeyCodes } from './switch-key';
 
@@ -57,23 +57,25 @@ export class CoreInputMethod implements TextInputMethod {
 
   /** `onkeyboard` follows a switch: the core moved to another keyboard in the list.
    * `onpicker` follows a double switch (when `pickerEnabled`): return to `from` and list every keyboard.
-   * `switchKey` is the configured switch key's spec (see switch-key.ts). */
+   * `switchKey` is the configured switch key's spec (see switch-key.ts).
+   * `core` is the core that types: the page's own, or a guide's (see guide/practice.svelte.ts). */
   constructor(private onkeyboard: (id: string) => void, private onpicker?: (from: string) => void,
-    private pickerEnabled: () => boolean = () => false, private switchKey: () => string = () => defaultSwitchKey) {}
+    private pickerEnabled: () => boolean = () => false, private switchKey: () => string = () => defaultSwitchKey,
+    private core: CoreStore = pageCore) {}
 
   private after() {
-    core.refresh();
-    const state = core.state;
+    this.core.refresh();
+    const state = this.core.state;
     if (state) this.onkeyboard(state.keyboard);
-    core.pump();
+    this.core.pump();
   }
 
   /** One key down or up for the switch key detector; returns the core's answer. */
   private observe(code: string, down: boolean, flags: { shiftKey?: boolean; ctrlKey?: boolean; altKey?: boolean; metaKey?: boolean },
     composition: TextComposition, seconds = performance.now() / 1000) {
-    const instance = core.instance!;
+    const instance = this.core.instance!;
     if (down) this.held.add(code); else this.held.delete(code);
-    const before = core.state?.keyboard;
+    const before = this.core.state?.keyboard;
     instance.document(snapshot(composition));
     const { result, operations } = instance.observe(code, down, otherModifiersHeld(this.switchKey(), flags), seconds);
     apply(composition, operations);
@@ -92,12 +94,12 @@ export class CoreInputMethod implements TextInputMethod {
 
   /** A key the page sees only through its native host (Fn on macOS). */
   native(code: string, down: boolean, composition: TextComposition) {
-    if (!core.instance) return;
+    if (!this.core.instance) return;
     this.observe(code, down, {}, composition);
   }
 
   key(type: 'keydown' | 'keyup', input: KeyInput, composition: TextComposition): boolean {
-    const instance = core.instance;
+    const instance = this.core.instance;
     if (!instance) return false;
     const id = input.code || input.key;
     const position = keyPosition(input.code, input.key);
@@ -144,16 +146,30 @@ export class CoreInputMethod implements TextInputMethod {
 
   /** An on-screen keyboard action (see TouchAction), applied to the textbox. */
   touch(composition: TextComposition, action: TouchAction, argument = 0, text = '') {
-    const instance = core.instance;
+    const instance = this.core.instance;
     if (!instance) return;
     instance.document(snapshot(composition));
     apply(composition, instance.touch(action, argument, text));
     this.after();
   }
 
+  /** Choose a shortcut word: cancel the composition, delete the trigger's committed part, type the replacement. */
+  replace(composition: TextComposition, deleteBefore: number, text: string) {
+    const instance = this.core.instance;
+    if (!instance) return;
+    instance.document(snapshot(composition));
+    apply(composition, instance.touch(TouchAction.cancel));
+    composition.cancel();
+    for (let index = 0; index < deleteBefore; index++) composition.deleteBackward();
+    composition.insert(text);
+    instance.document(snapshot(composition));
+    instance.touch(TouchAction.documentChanged);
+    this.after();
+  }
+
   /** The textbox ended the composition itself (caret moved, exit, blur): keep the text as shown. */
   reset() {
-    const instance = core.instance;
+    const instance = this.core.instance;
     if (!instance) return;
     // The textbox already kept the marked text; the session only needs to forget it.
     instance.touch(TouchAction.finish);
