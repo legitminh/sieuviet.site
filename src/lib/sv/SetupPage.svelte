@@ -1,7 +1,7 @@
 <script lang="ts">
   import { Button, LineText } from '@legitminh/keyflow';
   import { keyboards } from './keyboards.svelte';
-  import { ui } from './copy.svelte';
+  import { localized } from './copy.svelte';
   import type { Page } from './Nav.svelte';
 
   // First-run setup in the Mac app: the app reports whether macOS has siêw việt among its
@@ -52,8 +52,8 @@
       tryTitle: '試一試', ready: '完成。在任何應用中輸入；切換鍵可以在你的鍵盤之間切換。',
       try: '試用鍵盤', manage: '管理鍵盤', later: '稍後設定'
     }
-  } as const;
-  let c = $derived(copy[ui.language]);
+  };
+  let c = $derived(localized(copy));
   let enabled = $derived(keyboards.setup?.enabled ?? false);
   let selected = $derived(keyboards.setup?.selected ?? false);
   /** 0: add to macOS, 1: use it, 2: try it. */

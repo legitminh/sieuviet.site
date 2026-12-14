@@ -1,0 +1,14 @@
+/* On paper: the whole document instead of one screen of it, black on white, without controls.
+   Keyflow holds the page to the screen's height and writes its colors on the element, hence !important. */
+@media print {
+  @page { margin: 18mm 16mm; }
+  :root { --primary: #000 !important; --background: #fff !important; --min-box: 40px !important; background: #fff !important; }
+  body, .keyflow, [data-keyflow-scroll-viewport], [data-keyflow-scroll-world] {
+    display: block !important; height: auto !important; min-height: 0 !important; overflow: visible !important; padding: 0 !important;
+  }
+  .sv-nav, .keyflow > :not([data-keyflow-scroll-viewport]) { display: none !important; }
+  [data-keyflow-must-view] { opacity: 1 !important; }
+  /* Keyflow buttons print as their words alone, without the keypath. */
+  button > .button, button > .button > .content { background: none !important; }
+  button > .button > :not(.content) { display: none !important; }
+}

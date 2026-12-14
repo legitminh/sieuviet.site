@@ -5,6 +5,8 @@
 import { SieuvietCore, TouchAction, type CoreKey, type CoreState, type DocumentOperation } from '../core/bridge';
 
 export interface DemoKeyboard {
+  /** A Chinese keyboard; Vietnamese otherwise. */
+  chinese?: boolean;
   inputType: string;
   inputMode: string;
   outputType: string;
@@ -38,7 +40,7 @@ export class DemoSession {
     return session;
   }
   configure(keyboard: DemoKeyboard) {
-    this.core.configure([{ id: demoID, name: 'demo', language: 'vi', inputType: keyboard.inputType, outputType: keyboard.outputType,
+    this.core.configure([{ id: demoID, name: 'demo', language: keyboard.chinese ? 'zh' : 'vi', inputType: keyboard.inputType, outputType: keyboard.outputType,
       inputMode: keyboard.inputMode, suggestionsEnabled: false, adaptivePunctuation: keyboard.adaptivePunctuation !== false,
       arrangement: keyboard.arrangement }], demoID, 'en', 0.2);
     this.reset();

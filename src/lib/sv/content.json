@@ -276,10 +276,10 @@
     "zh-Hant": "在其他應用中使用 siêw việt"
   },
   "iosEnableHelp": {
-    "vi": "1. mở cài đặt → cài đặt chung → bàn phím → bàn phím.\n2. chọn thêm bàn phím mới và chọn siêw việt.\n3. trong ô nhập, giữ phím địa cầu và chọn siêw việt.\n\nchọn bố cục và cách viết trong cài đặt của ứng dụng. không cần quyền truy cập đầy đủ.",
-    "en": "1. open settings → general → keyboard → keyboards.\n2. tap add new keyboard and choose siêw việt.\n3. in a text field, hold the globe key and choose siêw việt.\n\nchoose input and output in the app’s settings. full access is not required.",
-    "zh": "1. 打开“设置”→“通用”→“键盘”→“键盘”。\n2. 轻点“添加新键盘”，选择 siêw việt。\n3. 在文本框中按住地球键，选择 siêw việt。\n\n在应用的设置中选择输入和输出。无需“完全访问”。",
-    "zh-Hant": "1. 開啟「設定」→「一般」→「鍵盤」→「鍵盤」。\n2. 點一下「新增鍵盤」，選擇 siêw việt。\n3. 在文字欄位中按住地球鍵，選擇 siêw việt。\n\n在 App 的設定中選擇輸入和輸出。無需「完整取用」。"
+    "vi": "1. mở cài đặt → cài đặt chung → bàn phím → bàn phím.\n2. chọn thêm bàn phím mới và chọn siêw việt.\n3. trong ô nhập, giữ phím địa cầu và chọn siêw việt.\n\nchọn bố cục và cách viết trong cài đặt của ứng dụng. bật quyền truy cập đầy đủ nếu muốn có rung phản hồi; bàn phím vẫn không dùng mạng.",
+    "en": "1. open settings → general → keyboard → keyboards.\n2. tap add new keyboard and choose siêw việt.\n3. in a text field, hold the globe key and choose siêw việt.\n\nchoose input and output in the app’s settings. turn on full access for haptic feedback; the keyboard still never uses the network.",
+    "zh": "1. 打开“设置”→“通用”→“键盘”→“键盘”。\n2. 轻点“添加新键盘”，选择 siêw việt。\n3. 在文本框中按住地球键，选择 siêw việt。\n\n在应用的设置中选择输入和输出。开启“完全访问”可获得触感反馈；键盘仍不会联网。",
+    "zh-Hant": "1. 開啟「設定」→「一般」→「鍵盤」→「鍵盤」。\n2. 點一下「新增鍵盤」，選擇 siêw việt。\n3. 在文字欄位中按住地球鍵，選擇 siêw việt。\n\n在 App 的設定中選擇輸入和輸出。開啟「完整取用」可獲得觸覺回饋；鍵盤仍不會連網。"
   },
   "openSettings": {
     "vi": "mở cài đặt",
@@ -312,7 +312,7 @@
     "zh-Hant": "用於切換的第二個輸入框"
   },
   "practiceHelp": {
-    "vi": "âm đầu → âm chính → âm cuối → thanh\nđể gõ má, chọn m → a → ∅ → sắc. để gõ phở, chọn f → ơ → ∅ → hỏi với cách viết quốc ngữ.",
+    "vi": "âm đầu → âm chính → âm cuối → thanh\nđể gõ má, chọn m → a → ∅ → sắc. để gõ ⟦phở⟧, chọn f → ơ → ∅ → hỏi với cách viết quốc ngữ.",
     "en": "initial → vowel → final → tone\nfor má, choose m → a → ∅ → sắc. for phở, choose f → ơ → ∅ → hỏi with quốc ngữ output.",
     "zh": "声母 → 元音 → 韵尾 → 声调\n输入 má：选择 m → a → ∅ → sắc。输入 phở（quốc ngữ 输出）：选择 f → ơ → ∅ → hỏi。",
     "zh-Hant": "聲母 → 母音 → 韻尾 → 聲調\n輸入 má：選擇 m → a → ∅ → sắc。輸入 phở（quốc ngữ 輸出）：選擇 f → ơ → ∅ → hỏi。"
@@ -324,10 +324,10 @@
     "zh-Hant": "在 android 設定中啟用 siêw việt，然後將其選為鍵盤。可離線使用。"
   },
   "iosSettingsHelp": {
-    "vi": "bàn phím đọc lựa chọn đã lưu khi mở. không cần quyền truy cập đầy đủ.",
-    "en": "the keyboard loads your saved choices when it opens. full access is not required.",
-    "zh": "键盘打开时会读取你保存的选择。无需“完全访问”。",
-    "zh-Hant": "鍵盤開啟時會讀取你儲存的選擇。無需「完整取用」。"
+    "vi": "bàn phím đọc lựa chọn đã lưu khi mở. quyền truy cập đầy đủ chỉ để bật rung phản hồi.",
+    "en": "the keyboard loads your saved choices when it opens. full access only turns on haptic feedback.",
+    "zh": "键盘打开时会读取你保存的选择。“完全访问”仅用于开启触感反馈。",
+    "zh-Hant": "鍵盤開啟時會讀取你儲存的選擇。「完整取用」僅用於開啟觸覺回饋。"
   },
   "settingsHelp": {
     "vi": "thay đổi có hiệu lực khi bạn quay lại ô nhập.\n\nbàn phím không lưu nội dung bạn gõ và không kết nối máy chủ.",

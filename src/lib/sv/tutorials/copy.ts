@@ -1,9 +1,9 @@
 // Tutorial copy, kept apart from the shared content.json so the tutorials can grow
-// without touching the catalog every app reads. Same three languages, same rules:
+// without touching the catalog every app reads. Same languages, same rules:
 // lowercase, short sentences, the interface language picks the text.
-import { ui, type Language } from '../copy.svelte';
+import { say, type Text } from '../copy.svelte';
 
-const copy = {
+export const copy = {
   tutorial: { vi: 'hướng dẫn', en: 'tutorial', zh: '教程', 'zh-Hant': '教程' },
   tutorialFor: { vi: 'hướng dẫn: {name}', en: 'tutorial: {name}', zh: '教程：{name}', 'zh-Hant': '教程：{name}' },
   play: { vi: 'phát', en: 'play', zh: '播放', 'zh-Hant': '播放' },
@@ -43,7 +43,7 @@ const copy = {
     'zh-Hant': 'ascii+ 佈局讓每個鍵都留在 qwerty 鍵盤上的位置。鍵上的標籤顯示它此刻選擇什麼。'
   },
   modeSieuviet: {
-    vi: 'kiểu nhập siêw việt chọn theo âm: mỗi âm một lựa chọn. "quốc" là c · uô · c; khi viết ra quốc ngữ, dấu cách chọn "quốc" (các phím thanh vẫn viết cuốc, cuộc…).',
+    vi: 'kiểu nhập siêw việt chọn theo âm: mỗi âm một lựa chọn. "⟦quốc⟧" là c · uô · c; khi viết ra quốc ngữ, dấu cách chọn "⟦quốc⟧" (các phím thanh vẫn viết cuốc, cuộc…).',
     en: 'siêw việt input picks by sound: one choice per sound. "quốc" is c · uô · c; when writing quốc ngữ, space chooses "quốc" (the tone keys still write cuốc, cuộc…).',
     zh: 'siêw việt 输入按读音选择：每个音一次选择。“quốc” 是 c · uô · c；输出 quốc ngữ 时，空格选择 “quốc”（声调键仍写出 cuốc、cuộc…）。',
     'zh-Hant': 'siêw việt 輸入按讀音選擇：每個音一次選擇。「quốc」 是 c · uô · c；輸出 quốc ngữ 時，空格選擇 「quốc」（聲調鍵仍寫出 cuốc、cuộc…）。'
@@ -55,7 +55,7 @@ const copy = {
     'zh-Hant': 'siêw việt 輸出按你選擇的讀音書寫：c · uô · c · sắc → cuốc，c · wa · ∅ · sắc → cwá，ch · a · w · huyền → chàw。'
   },
   outputQuocNgu: {
-    vi: 'cách viết quốc ngữ đổi mỗi từ đã xong sang chính tả chuẩn: c · wa · ∅ · sắc → quá, ch · a · w · huyền → chào. riêng "quốc" là ngoại lệ: sau c · uô · c, dấu cách chọn "quốc". phần chưa xong vẫn hiện theo âm.',
+    vi: 'cách viết quốc ngữ đổi mỗi từ đã xong sang chính tả chuẩn: c · wa · ∅ · sắc → ⟦quá⟧, ch · a · w · huyền → ⟦chào⟧. riêng "⟦quốc⟧" là ngoại lệ: sau c · uô · c, dấu cách chọn "⟦quốc⟧". phần chưa xong vẫn hiện theo âm.',
     en: 'quốc ngữ output turns each finished word into standard spelling: c · wa · ∅ · sắc → quá, ch · a · w · huyền → chào. "quốc" is the exception: after c · uô · c, space chooses "quốc". unfinished text stays phonetic.',
     zh: 'quốc ngữ 输出把每个完成的词转换为标准拼写：c · wa · ∅ · sắc → quá，ch · a · w · huyền → chào。“quốc” 是例外：在 c · uô · c 之后，空格选择 “quốc”。未完成的部分仍按读音显示。',
     'zh-Hant': 'quốc ngữ 輸出把每個完成的詞轉換為標準拼寫：c · wa · ∅ · sắc → quá，ch · a · w · huyền → chào。「quốc」 是例外：在 c · uô · c 之後，空格選擇 「quốc」。未完成的部分仍按讀音顯示。'
@@ -100,19 +100,19 @@ const copy = {
     'zh-Hant': '在電腦上，錯列的鍵盤提示像真實鍵盤一樣逐行錯開：a 行錯開四分之一鍵，z 行四分之三鍵。在手機上，錯列就是 apple 的 telex 佈局，用地球鍵代替表情鍵，並有 apple 的 123 和 #+= 頁。'
   },
   modeCompare: {
-    vi: 'cùng từ "quốc" với mỗi kiểu nhập.',
+    vi: 'cùng từ "⟦quốc⟧" với mỗi kiểu nhập.',
     en: 'the word "quốc" with each kind of input.',
     zh: '同一个词 “quốc”，每种输入方式。',
     'zh-Hant': '同一個詞 「quốc」，每種輸入方式。'
   },
   modeTelex: {
-    vi: 'telex gõ chữ viết tự do: aa → â, aw → ă, ow → ơ, uw → ư, dd → đ, rồi s f r x j cho dấu, z bỏ dấu. "quốc" là quoocs. vẫn viết ra siêw việt hoặc quốc ngữ.',
+    vi: 'telex gõ chữ viết tự do: aa → â, aw → ă, ow → ơ, uw → ư, dd → đ, rồi s f r x j cho dấu, z bỏ dấu. "⟦quốc⟧" là quoocs. vẫn viết ra siêw việt hoặc quốc ngữ.',
     en: 'telex types written letters freely: aa → â, aw → ă, ow → ơ, uw → ư, dd → đ, then s f r x j for tones and z to remove one. "quốc" is quoocs. it still writes siêw việt or quốc ngữ.',
     zh: 'telex 自由输入书写字母：aa → â，aw → ă，ow → ơ，uw → ư，dd → đ，再用 s f r x j 加声调，z 去掉。“quốc” 是 quoocs。仍可输出 siêw việt 或 quốc ngữ。',
     'zh-Hant': 'telex 自由輸入書寫字母：aa → â，aw → ă，ow → ơ，uw → ư，dd → đ，再用 s f r x j 加聲調，z 去掉。「quốc」 是 quoocs。仍可輸出 siêw việt 或 quốc ngữ。'
   },
   modeVni: {
-    vi: 'VNI dùng số: 6 → â ê ô, 7 → ơ ư, 8 → ă, 9 → đ, 1–5 là sắc huyền hỏi ngã nặng, 0 bỏ dấu. "quốc" là quo61c. vẫn viết ra siêw việt hoặc quốc ngữ.',
+    vi: 'VNI dùng số: 6 → â ê ô, 7 → ơ ư, 8 → ă, 9 → đ, 1–5 là sắc huyền hỏi ngã nặng, 0 bỏ dấu. "⟦quốc⟧" là quo61c. vẫn viết ra siêw việt hoặc quốc ngữ.',
     en: 'VNI uses digits: 6 → â ê ô, 7 → ơ ư, 8 → ă, 9 → đ, 1–5 for sắc huyền hỏi ngã nặng, 0 to remove a tone. "quốc" is quo61c. it still writes siêw việt or quốc ngữ.',
     zh: 'VNI 用数字：6 → â ê ô，7 → ơ ư，8 → ă，9 → đ，1–5 为 sắc huyền hỏi ngã nặng，0 去掉声调。“quốc” 是 quo61c。仍可输出 siêw việt 或 quốc ngữ。',
     'zh-Hant': 'VNI 用數字：6 → â ê ô，7 → ơ ư，8 → ă，9 → đ，1–5 為 sắc huyền hỏi ngã nặng，0 去掉聲調。「quốc」 是 quo61c。仍可輸出 siêw việt 或 quốc ngữ。'
@@ -237,12 +237,9 @@ const copy = {
     zh: '同时缩放所有按钮和间距。每次按下都按当前大小相乘，所以每一步感觉一样。默认 {size} px。',
     'zh-Hant': '同時縮放所有按鈕和間距。每次按下都按當前大小相乘，所以每一步感覺一樣。預設 {size} px。'
   }
-} satisfies Record<string, Record<Language, string>>;
+} satisfies Record<string, Text>;
 
 export type TutorialKey = keyof typeof copy;
 
 /** Tutorial text in the interface language, with {name} values filled in. */
-export function tt(key: TutorialKey, values: Record<string, string> = {}) {
-  const entry: Record<Language, string> = copy[key];
-  return (entry[ui.language] ?? entry.en).replace(/\{(\w+)\}/g, (_, name: string) => values[name] ?? `{${name}}`);
-}
+export const tt = (key: TutorialKey, values: Record<string, string> = {}) => say(copy[key], values);
