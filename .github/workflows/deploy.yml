@@ -1,75 +1,27 @@
 name: deploy site
-
+# Puts site/, the finished build that the app's repository pushes here, on GitHub Pages.
 on:
   push:
     branches: [main]
   workflow_dispatch:
-  # vietmoi's web-core workflow sends this when the shared engine changes on main.
-  repository_dispatch:
-    types: [core-changed]
-
 permissions:
   contents: read
   pages: write
   id-token: write
-
 concurrency:
   group: pages
   cancel-in-progress: true
-
 jobs:
-  build:
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v4
-      # Build the WebAssembly core from the latest vietmoi main so the demo always types like the apps.
-      - uses: actions/checkout@v4
-        with:
-          repository: legitminh/vietmoi
-          path: vietmoi
-      - uses: actions/cache@v4
-        with:
-          path: |
-            ~/.swift-wasm
-            ~/.swiftpm
-            ~/.config/swiftpm
-          key: swift-wasm-6.4.2-${{ runner.os }}
-      - if: hashFiles('vietmoi/scripts/build-wasm.py') != ''
-        run: vietmoi/scripts/install-swift-wasm.sh
-      - if: hashFiles('vietmoi/scripts/build-wasm.py') != ''
-        run: python3 vietmoi/scripts/build-wasm.py --output static/core
-      - if: hashFiles('vietmoi/scripts/build-wasm.py') != ''
-        run: node vietmoi/Web/Tests/smoke.mjs static/core/sieuviet.wasm static/core/pinyin_simp.txt
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm check && pnpm build
-        env:
-          BASE_PATH: /sieuviet.site
-          SIEUVIET_CORE: vietmoi
-          CI: true
-          # Optional sign-in and shortcut words (supabase/README.md); unset, the site builds without accounts.
-          VITE_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
-          VITE_SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
-      - uses: actions/configure-pages@v5
-        with:
-          enablement: true
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: build
   deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
+    runs-on: ubuntu-24.04
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: deploy
-        id: deployment
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
         uses: actions/deploy-pages@v4
