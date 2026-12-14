@@ -1,8 +1,0 @@
-/* The intro, the guides and the converter are pages to read: book-sized text in Keyflow's full-height
-   lines and buttons. Sizes follow the reader's own box size. */
-.sv-reading { --reading-size: calc(var(--min-box) * .4); font-size: var(--reading-size); line-height: 1.55; }
-.sv-reading button { font-size: inherit; line-height: calc(var(--min-box) * .8); }
-.sv-reading .line.line { margin-inline: 0; max-width: none; }
-.sv-reading p { margin: .7em 0; max-width: 64ch; line-height: 1.6; }
-.sv-reading h2 { font-size: 1.5em; line-height: 1.25; }
-.sv-reading .actions, .sv-reading .flow-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.25em; min-height: var(--min-box); }
