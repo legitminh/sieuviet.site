@@ -214,5 +214,6 @@ export class SieuvietCore {
   /** Runs one queued completion job; returns whether more remain. */
   idle() { return this.wasm.sv_idle() === 1; }
   /** Hand a downloaded dictionary to the core: Chinese pinyin table or English word list. */
-  load(kind: 'zh' | 'en', text: string) { this.wasm.sv_load(kind === 'zh' ? 0 : 1, this.write(text)); }
+  /** Dictionaries: 0 Simplified Chinese, 1 English words, 2 Traditional Chinese. */
+  load(kind: 'zh' | 'zh-Hant' | 'en', text: string) { this.wasm.sv_load(kind === 'zh' ? 0 : kind === 'zh-Hant' ? 2 : 1, this.write(text)); }
 }

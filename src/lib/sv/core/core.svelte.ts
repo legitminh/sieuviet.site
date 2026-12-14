@@ -4,8 +4,9 @@ import { base } from '$app/paths';
 import { SieuvietCore, type CoreState } from './bridge';
 import type { KeyboardState } from '../keyboards.svelte';
 
-type Dictionary = 'zh' | 'en';
-const dictionaryFiles: Record<Dictionary, string> = { zh: 'pinyin_simp.txt', en: 'english.txt' };
+/** zh: Simplified Chinese, zh-Hant: Traditional Chinese (fetched only for a Traditional Chinese keyboard), en: English words. */
+type Dictionary = 'zh' | 'zh-Hant' | 'en';
+const dictionaryFiles: Record<Dictionary, string> = { zh: 'pinyin_simp.txt', 'zh-Hant': 'pinyin_trad.txt', en: 'english.txt' };
 
 const idle = (run: (deadline: { timeRemaining(): number }) => void) =>
   typeof requestIdleCallback === 'function' ? requestIdleCallback(run, { timeout: 500 })
@@ -43,7 +44,8 @@ class CoreStore {
     if (!core) return;
     core.configure(keyboards.profiles, keyboards.activeID, keyboards.interfaceLanguage, keyboards.shiftTapSeconds,
       keyboards.shiftShuffleRange, keyboards.switchKey);
-    if (keyboards.profiles.some((profile) => profile.language === 'zh')) this.fetchDictionary('zh');
+    if (keyboards.profiles.some((profile) => profile.language === 'zh' && profile.outputType !== 'Traditional Chinese')) this.fetchDictionary('zh');
+    if (keyboards.profiles.some((profile) => profile.language === 'zh' && profile.outputType === 'Traditional Chinese')) this.fetchDictionary('zh-Hant');
     if (keyboards.profiles.some((profile) => profile.language === 'en' && profile.suggestionsEnabled)) this.fetchDictionary('en');
     this.refresh();
     this.pump();
