@@ -3,19 +3,24 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link href="./_app/immutable/entry/start.Bj6IOZ68.js" rel="modulepreload">
-		<link href="./_app/immutable/chunks/AuKRWKEl.js" rel="modulepreload">
+    <script>
+      // The iOS app's page reaches the bottom edge of the screen, so it needs the safe-area sizes.
+      if (window.__SIEUVIET_NATIVE__ && window.__SIEUVIET_NATIVE__.platform === 'ios')
+        document.querySelector('meta[name=viewport]').content += ', viewport-fit=cover';
+    </script>
+    <link href="./_app/immutable/entry/start.DHkDKtCh.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BnL_5GTN.js" rel="modulepreload">
 		<link href="./_app/immutable/chunks/BjSu7vP7.js" rel="modulepreload">
 		<link href="./_app/immutable/chunks/CQcDe3DA.js" rel="modulepreload">
-		<link href="./_app/immutable/entry/app.ZHj7tXYs.js" rel="modulepreload">
+		<link href="./_app/immutable/entry/app.SCIo4SvG.js" rel="modulepreload">
 		<link href="./_app/immutable/chunks/d4_ubCy5.js" rel="modulepreload">
-		<link href="./_app/immutable/nodes/0.ClKRpxdV.js" rel="modulepreload">
-		<link href="./_app/immutable/chunks/CPZI1xKP.js" rel="modulepreload">
-		<link href="./_app/immutable/chunks/CRDketSH.js" rel="modulepreload">
-		<link href="./_app/immutable/nodes/3.BFGAHHht.js" rel="modulepreload">
-		<link href="./_app/immutable/chunks/BTXqLhcd.js" rel="modulepreload">
+		<link href="./_app/immutable/nodes/0.Baz4-lft.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CQAA07oe.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/luwPjt6R.js" rel="modulepreload">
+		<link href="./_app/immutable/nodes/3.C0qXO7ms.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/Au7IPScR.js" rel="modulepreload">
 		<!--7ke6fz--><!----><title>siêw việt · chính sách quyền riêng tư</title>
-		<link href="./_app/immutable/assets/0.C2nvJJ9c.css" rel="stylesheet">
+		<link href="./_app/immutable/assets/0.Cb4FSsLG.css" rel="stylesheet">
 		<link href="./_app/immutable/assets/PrivacyPage.CrpmhEN0.css" rel="stylesheet">
 		<link href="./_app/immutable/assets/3.Dpz1foAr.css" rel="stylesheet">
   </head>
@@ -24,7 +29,7 @@
 			
 			<script>
 				{
-					__sveltekit_n44jj2 = {
+					__sveltekit_19m61pa = {
 						base: new URL(".", location).pathname.slice(0, -1),
 						assets: "/sieuviet.site"
 					};
@@ -32,8 +37,8 @@
 					const element = document.currentScript.parentElement;
 
 					Promise.all([
-						import("./_app/immutable/entry/start.Bj6IOZ68.js"),
-						import("./_app/immutable/entry/app.ZHj7tXYs.js")
+						import("./_app/immutable/entry/start.DHkDKtCh.js"),
+						import("./_app/immutable/entry/app.SCIo4SvG.js")
 					]).then(([kit, app]) => {
 						kit.start(app, element, {
 							node_ids: [0, 3],

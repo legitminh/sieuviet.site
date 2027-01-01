@@ -3,23 +3,28 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link href="/sieuviet.site/_app/immutable/entry/start.Bj6IOZ68.js" rel="modulepreload">
-		<link href="/sieuviet.site/_app/immutable/chunks/AuKRWKEl.js" rel="modulepreload">
+    <script>
+      // The iOS app's page reaches the bottom edge of the screen, so it needs the safe-area sizes.
+      if (window.__SIEUVIET_NATIVE__ && window.__SIEUVIET_NATIVE__.platform === 'ios')
+        document.querySelector('meta[name=viewport]').content += ', viewport-fit=cover';
+    </script>
+    <link href="/sieuviet.site/_app/immutable/entry/start.DHkDKtCh.js" rel="modulepreload">
+		<link href="/sieuviet.site/_app/immutable/chunks/BnL_5GTN.js" rel="modulepreload">
 		<link href="/sieuviet.site/_app/immutable/chunks/BjSu7vP7.js" rel="modulepreload">
 		<link href="/sieuviet.site/_app/immutable/chunks/CQcDe3DA.js" rel="modulepreload">
-		<link href="/sieuviet.site/_app/immutable/entry/app.ZHj7tXYs.js" rel="modulepreload">
+		<link href="/sieuviet.site/_app/immutable/entry/app.SCIo4SvG.js" rel="modulepreload">
 		<link href="/sieuviet.site/_app/immutable/chunks/d4_ubCy5.js" rel="modulepreload">
-		<link href="/sieuviet.site/_app/immutable/nodes/0.ClKRpxdV.js" rel="modulepreload">
-		<link href="/sieuviet.site/_app/immutable/chunks/CPZI1xKP.js" rel="modulepreload">
-		<link href="/sieuviet.site/_app/immutable/chunks/CRDketSH.js" rel="modulepreload">
+		<link href="/sieuviet.site/_app/immutable/nodes/0.Baz4-lft.js" rel="modulepreload">
+		<link href="/sieuviet.site/_app/immutable/chunks/CQAA07oe.js" rel="modulepreload">
+		<link href="/sieuviet.site/_app/immutable/chunks/luwPjt6R.js" rel="modulepreload">
 		
-		<link href="/sieuviet.site/_app/immutable/assets/0.C2nvJJ9c.css" rel="stylesheet">
+		<link href="/sieuviet.site/_app/immutable/assets/0.Cb4FSsLG.css" rel="stylesheet">
   </head>
   <body data-sveltekit-preload-data="hover">
     <div style="display: contents">
 			<script>
 				{
-					__sveltekit_n44jj2 = {
+					__sveltekit_19m61pa = {
 						base: "/sieuviet.site",
 						assets: "/sieuviet.site"
 					};
@@ -27,8 +32,8 @@
 					const element = document.currentScript.parentElement;
 
 					Promise.all([
-						import("/sieuviet.site/_app/immutable/entry/start.Bj6IOZ68.js"),
-						import("/sieuviet.site/_app/immutable/entry/app.ZHj7tXYs.js")
+						import("/sieuviet.site/_app/immutable/entry/start.DHkDKtCh.js"),
+						import("/sieuviet.site/_app/immutable/entry/app.SCIo4SvG.js")
 					]).then(([kit, app]) => {
 						kit.start(app, element);
 					});
