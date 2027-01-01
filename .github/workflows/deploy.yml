@@ -1,5 +1,6 @@
 name: deploy site
-# Puts site/, the finished build that the app's repository pushes here, on GitHub Pages.
+# Puts site/, the finished build that the app's repository pushes here, on GitHub Pages, with the files its
+# install page offers (site/downloads.json) in downloads/. They come from this repository's releases, so git never holds them.
 on:
   push:
     branches: [main]
@@ -19,6 +20,18 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: fetch the downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          [ -f site/downloads.json ] || exit 0
+          mkdir -p site/downloads
+          jq -r '.[] | select(.files) | .tag as $tag | .files[] | [$tag, .file, .sha256] | @tsv' site/downloads.json > "$RUNNER_TEMP/files.tsv"
+          while IFS=$'\t' read -r tag file sha256; do
+            gh release download "$tag" --pattern "$file" --dir site/downloads
+            echo "$sha256  site/downloads/$file" | sha256sum --check --strict
+          done < "$RUNNER_TEMP/files.tsv"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
