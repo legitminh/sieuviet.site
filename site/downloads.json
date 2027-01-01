@@ -1,12 +1,12 @@
 {
   "macos": {
-    "version": "0.16.0",
-    "tag": "v0.16.0",
+    "version": "0.20.0",
+    "tag": "v0.20.0-macos",
     "files": [
       {
         "arch": "universal",
-        "file": "sieuviet-0.16.0-macos-universal.zip",
-        "sha256": "873cfb605c3eb0663c7ab8b3e453de4ed1752d9ac3fd76f6b18a7ca1526ded02"
+        "file": "sieuviet-0.20.0-macos.pkg",
+        "sha256": "25bcaee29bb73cac5590d4b397deacd72dd766b316b8dc9234e611e3d702f5a0"
       }
     ]
   },
