@@ -1,0 +1,61 @@
+{
+  "macos": {
+    "version": "0.16.0",
+    "tag": "v0.16.0",
+    "files": [
+      {
+        "arch": "universal",
+        "file": "sieuviet-0.16.0-macos-universal.zip",
+        "sha256": "873cfb605c3eb0663c7ab8b3e453de4ed1752d9ac3fd76f6b18a7ca1526ded02"
+      }
+    ]
+  },
+  "windows": {
+    "version": "0.16.0",
+    "tag": "v0.16.0",
+    "files": [
+      {
+        "arch": "x64",
+        "file": "sieuviet-0.16.0-windows-x64.zip",
+        "sha256": "b0d970a2628f1a6fe8982f7cf545666ae713b497b9163baf0a297a5f8b7dc28b"
+      },
+      {
+        "arch": "arm64",
+        "file": "sieuviet-0.16.0-windows-arm64.zip",
+        "sha256": "0ffd26187b517a19e4b4576411bf7d66a43b8da5e8e8a3fd085098345d555e09"
+      }
+    ]
+  },
+  "linux": {
+    "version": "0.16.0",
+    "tag": "v0.16.0",
+    "files": [
+      {
+        "arch": "x64",
+        "file": "sieuviet-0.16.0-ubuntu-26.04-amd64.deb",
+        "sha256": "e12b55ae302fd3f8d67efd5e84165bcb0017c0b643c8212cec40e6edd2bc405e"
+      },
+      {
+        "arch": "arm64",
+        "file": "sieuviet-0.16.0-ubuntu-26.04-arm64.deb",
+        "sha256": "91e1a1bba86174f53777affc445fd00a43dc62b3064e746b7ab0f2af8c05d5d6"
+      }
+    ]
+  },
+  "ios": {
+    "version": "0.18.1",
+    "store": "https://apps.apple.com/app/id6853319033",
+    "published": false
+  },
+  "android": {
+    "version": "0.18.1",
+    "tag": "v0.18.1-android",
+    "files": [
+      {
+        "arch": "universal",
+        "file": "sieuviet-0.18.1-android.apk",
+        "sha256": "7d281847f58b2e8648c189d20f95478218ed8616ef1c44f3ed020d4a90aca39d"
+      }
+    ]
+  }
+}
