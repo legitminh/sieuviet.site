@@ -1,44 +1,44 @@
 {
   "macos": {
-    "version": "0.21.0",
-    "tag": "v0.21.0",
+    "version": "0.22.0",
+    "tag": "v0.22.0",
     "files": [
       {
         "arch": "universal",
-        "file": "sieuviet-0.21.0-macos.pkg",
-        "sha256": "f056844341e007e55ac2c16b4f7992455032fd345f3b4f66dd1b7ece37c0d711"
+        "file": "sieuviet-0.22.0-macos.pkg",
+        "sha256": "5633468276cdce1a7db5747c06e083b032464ca32570ee351b9fab82c630e798"
       }
     ]
   },
   "windows": {
-    "version": "0.21.0",
-    "tag": "v0.21.0",
+    "version": "0.22.0",
+    "tag": "v0.22.0",
     "files": [
       {
         "arch": "x64",
-        "file": "sieuviet-0.21.0-windows-x64.zip",
-        "sha256": "5c3b4bdde82b671df24f39b87807935b18a99c19e93fa22756d830dce33274b0"
+        "file": "sieuviet-0.22.0-windows-x64.zip",
+        "sha256": "7fb9eaba95317eb5c1571c2947bb35a2331f73eefee109a567174c7a697d3e7d"
       },
       {
         "arch": "arm64",
-        "file": "sieuviet-0.21.0-windows-arm64.zip",
-        "sha256": "3c3db549e3baf86b064a369e2098164fcfc6dff825afcfe040b4abf55e12ce88"
+        "file": "sieuviet-0.22.0-windows-arm64.zip",
+        "sha256": "8a77004c2c9f6a86e689868a41b195220c68edee69e1953fee55848fa7881308"
       }
     ]
   },
   "linux": {
-    "version": "0.21.0",
-    "tag": "v0.21.0",
+    "version": "0.22.0",
+    "tag": "v0.22.0",
     "files": [
       {
         "arch": "x64",
-        "file": "sieuviet-0.21.0-ubuntu-26.04-amd64.deb",
-        "sha256": "8b764c0f4d7a45155e5b3e5c4fe8890a8e71771ae71589e7880530bcde81de40"
+        "file": "sieuviet-0.22.0-ubuntu-26.04-amd64.deb",
+        "sha256": "c779a02f7a253c47959b7cc424dd02f509e9b72af1fee4cc500c34cbc3f17450"
       },
       {
         "arch": "arm64",
-        "file": "sieuviet-0.21.0-ubuntu-26.04-arm64.deb",
-        "sha256": "d1a9762f5ee90cec89aede31ea4b721a4442da7eaf3f1ec6ee8b51ffc8c253f6"
+        "file": "sieuviet-0.22.0-ubuntu-26.04-arm64.deb",
+        "sha256": "739868d705418973ff01d9b0ee20f5d4052f59cc8d0c3a50e88ac252366b44d7"
       }
     ]
   },
